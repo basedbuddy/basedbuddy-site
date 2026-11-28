@@ -62,6 +62,12 @@ export const sections = {
     description: 'Find me, follow along, or say hello.',
     href: '/links',
   },
+  basedLinks: {
+    number: '06',
+    title: 'Based Links',
+    description: 'The tools I would point a friend to on Base.',
+    href: '/based-links',
+  },
 } satisfies Record<string, SectionMeta>
 
 /** The four tiles on the landing page. */
@@ -79,6 +85,7 @@ export const nav = [
   sections.writing,
   sections.life,
   sections.links,
+  sections.basedLinks,
 ].map(({ title, href }) => ({ label: title, href }))
 
 /* -------------------------------------------------------------------------- */
@@ -375,3 +382,378 @@ export const links: LinkItem[] = [
 export const featuredLinks = links.filter((link) =>
   ['X', 'Telegram', 'Discord', 'GitHub'].includes(link.label),
 )
+
+/* -------------------------------------------------------------------------- */
+/* Based Links                                                                */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * To add a tool to /based-links, add one entry to the right category below.
+ * `logo` is a path under /public. Leave it out to show a letter badge instead.
+ */
+export type BasedLink = {
+  name: string
+  logo?: string
+  description: string
+  website: string
+  /** Defaults to "Website". */
+  websiteLabel?: string
+  /** X profile. Cards without one only show the first button. */
+  x?: string
+}
+
+export type BasedSocialIcon = 'x' | 'discord' | 'github' | 'reddit' | 'linkedin'
+
+export type BasedSocial = {
+  label: string
+  href: string
+  icon: BasedSocialIcon
+}
+
+type BasedLinkCategoryBase = {
+  /** Anchor id used by the jump links. */
+  id: string
+  /** Small mono label shown above the heading. */
+  label: string
+  title: string
+  intro?: string
+}
+
+export type BasedLinkCategory =
+  | (BasedLinkCategoryBase & { layout: 'cards'; links: BasedLink[] })
+  | (BasedLinkCategoryBase & { layout: 'pills'; links: BasedSocial[] })
+
+export const basedLinks: BasedLinkCategory[] = [
+  {
+    id: 'wallets',
+    label: 'Hold',
+    title: 'Wallets',
+    intro:
+      'There are other compatible wallets out there, but from experience these are the ones I would suggest.',
+    layout: 'cards',
+    links: [
+      {
+        name: 'Coinbase Wallet',
+        logo: '/logos/coinbase-wallet-logo.jpg',
+        description:
+          'The native wallet for Base and the easiest place to start. It is built by the team behind Base, and you can connect it to your Coinbase account.',
+        website: 'https://www.coinbase.com/wallet',
+        x: 'https://x.com/coinbasewallet',
+      },
+      {
+        name: 'Rabby',
+        logo: '/logos/rabby-logo.jpg',
+        description:
+          'The best EVM wallet if you are into DeFi. You can see and manage your positions right from the wallet, so claiming, harvesting, unstaking and pulling LP are all a few clicks away. It also previews what a transaction will do before you sign it.',
+        website: 'https://rabby.io',
+        x: 'https://x.com/Rabby_io',
+      },
+      {
+        name: 'Ledger',
+        logo: '/logos/ledger-logo.png',
+        description:
+          'A hardware wallet that keeps your keys offline, so nothing moves without you confirming on the device. It is the one I would use for anything you cannot afford to lose, and it pairs with wallets like Rabby.',
+        website: 'https://www.ledger.com',
+        x: 'https://x.com/Ledger',
+      },
+    ],
+  },
+  {
+    id: 'get-onto-base',
+    label: 'Onramp',
+    title: 'Get onto Base',
+    layout: 'cards',
+    links: [
+      {
+        name: 'Coinbase',
+        logo: '/logos/coinbase-logo.png',
+        description:
+          'The easiest way to get onto Base if you are new. Buy crypto, then withdraw to your wallet and select the Base network. Always double check the network before you hit send.',
+        website: 'https://www.coinbase.com',
+        x: 'https://x.com/Coinbase',
+      },
+      {
+        name: 'Relay',
+        logo: '/logos/relay-logo.jpg',
+        description:
+          'The bridge I always use to get onto Base. Low fees, and it is fast, usually done in seconds instead of minutes. It also handles Solana to Base.',
+        website: 'https://relay.link',
+        x: 'https://x.com/RelayProtocol',
+      },
+      {
+        name: 'deBridge',
+        logo: '/logos/debridge-logo.png',
+        description:
+          'A solid second option that moves assets between Base, Solana and other major chains. This is the one to reach for when you are coming over from Solana.',
+        website: 'https://debridge.com',
+        x: 'https://x.com/debridge',
+      },
+    ],
+  },
+  {
+    id: 'swap-and-trade',
+    label: 'Trade',
+    title: 'Swap and trade',
+    layout: 'cards',
+    links: [
+      {
+        name: 'Aero',
+        logo: '/logos/aero-logo.png',
+        description:
+          'The go-to DEX on Base, formerly Aerodrome. Swap, provide liquidity and earn, all in one place.',
+        website: 'https://app.aero.xyz/swap',
+        websiteLabel: 'Open app',
+        x: 'https://x.com/aeroxyz',
+      },
+      {
+        name: 'Uniswap',
+        logo: '/logos/uniswap-logo.jpg',
+        description:
+          'The most recognized DEX in crypto and a safe, familiar place to swap on Base.',
+        website: 'https://app.uniswap.org',
+        websiteLabel: 'Open app',
+        x: 'https://x.com/Uniswap',
+      },
+      {
+        name: 'SushiSwap',
+        logo: '/logos/sushiswap-logo.jpg',
+        description:
+          'A long running multichain DEX with Base support and cross-chain swaps.',
+        website: 'https://www.sushi.com',
+        x: 'https://x.com/SushiSwap',
+      },
+    ],
+  },
+  {
+    id: 'explorers-and-analytics',
+    label: 'Inspect',
+    title: 'Explorers and analytics',
+    layout: 'cards',
+    links: [
+      {
+        name: 'Basescan',
+        logo: '/logos/basescan-logo.png',
+        description:
+          'The Base explorer from the Etherscan team. If you have ever used Etherscan, you already know how to use it.',
+        website: 'https://basescan.org',
+      },
+      {
+        name: 'Blockscout',
+        logo: '/logos/blockscout-logo.jpg',
+        description:
+          'An open source explorer for Base. A solid second option for looking up transactions, wallets and contracts.',
+        website: 'https://base.blockscout.com',
+        x: 'https://x.com/blockscout',
+      },
+      {
+        name: 'DefiLlama',
+        logo: '/logos/defillama-logo.jpg',
+        description:
+          'The easiest way to see what is happening in DeFi. TVL, volume, fees and yields in one clean place.',
+        website: 'https://defillama.com',
+        x: 'https://x.com/DefiLlama',
+      },
+      {
+        name: 'Dune',
+        logo: '/logos/dune-logo.png',
+        description:
+          'Custom dashboards built on onchain data. It is more technical than DefiLlama, but it is powerful once you learn it.',
+        website: 'https://dune.com',
+        x: 'https://x.com/Dune',
+      },
+    ],
+  },
+  {
+    id: 'safety',
+    label: 'Protect',
+    title: 'Safety',
+    layout: 'cards',
+    links: [
+      {
+        name: 'Revoke.cash',
+        logo: '/logos/revokecash-logo.png',
+        description:
+          'The tool I would use to see what your wallet has already approved and cancel anything you do not recognize. Most drains start with an approval nobody remembers giving, so run it regularly.',
+        website: 'https://revoke.cash',
+        x: 'https://x.com/RevokeCash',
+      },
+      {
+        name: 'GoPlus',
+        logo: '/logos/goplus-logo.png',
+        description:
+          'Check a token before you buy it. It scans for common red flags so you are not finding out after the fact.',
+        website: 'https://gopluslabs.io',
+        x: 'https://x.com/GoplusSecurity',
+      },
+    ],
+  },
+  {
+    id: 'learn-and-build',
+    label: 'Learn',
+    title: 'Learn and build',
+    layout: 'cards',
+    links: [
+      {
+        name: 'Base',
+        logo: '/logos/base-logo.png',
+        description:
+          'The home of Base. Browse projects built on the network, find builder resources, and see the Base Ecosystem Fund.',
+        website: 'https://www.base.org',
+        x: 'https://x.com/base',
+      },
+      {
+        name: 'Base Docs',
+        logo: '/logos/base-logo.png',
+        description:
+          'The official docs for building on Base. If you want to learn how it works or build your own app, start here.',
+        website: 'https://docs.base.org',
+        x: 'https://x.com/base',
+      },
+    ],
+  },
+  {
+    id: 'nft-marketplaces',
+    label: 'Collect',
+    title: 'NFT marketplaces',
+    layout: 'cards',
+    links: [
+      {
+        name: 'OpenSea',
+        logo: '/logos/opensea-logo.png',
+        description:
+          'The NFT marketplace I use for Base. Buy, sell and browse Base NFTs in one place.',
+        website: 'https://opensea.io',
+        x: 'https://x.com/opensea',
+      },
+      {
+        name: 'Rarible',
+        logo: '/logos/rarible-logo.jpg',
+        description:
+          'Another place to trade and discover NFTs on Base, with creator tools if you want to launch your own.',
+        website: 'https://rarible.com',
+        x: 'https://x.com/rarible',
+      },
+    ],
+  },
+  {
+    id: 'basenames',
+    label: 'Identity',
+    title: 'Basenames',
+    layout: 'cards',
+    links: [
+      {
+        name: 'Basenames',
+        logo: '/logos/base-logo.png',
+        description:
+          'Your name on Base. Register a human-readable name like buddy.base.eth for your wallet, so people can send to a name instead of a long address. It is onchain and built on the same tech as ENS.',
+        website: 'https://www.base.org/names',
+        websiteLabel: 'Get a name',
+        x: 'https://x.com/base',
+      },
+    ],
+  },
+  {
+    id: 'socials',
+    label: 'Social',
+    title: 'Socials',
+    layout: 'cards',
+    links: [
+      {
+        name: 'Farcaster',
+        logo: '/logos/farcaster-logo.png',
+        description:
+          'A decentralized social network where you own your account and identity. It is where a lot of Base builders hang out and share what they are working on.',
+        website: 'https://farcaster.xyz',
+        x: 'https://x.com/farcaster_xyz',
+      },
+    ],
+  },
+  {
+    id: 'base-tokens',
+    label: 'Track',
+    title: 'Base tokens',
+    layout: 'cards',
+    links: [
+      {
+        name: 'DexScreener',
+        logo: '/logos/dexscreener-logo.jpg',
+        description:
+          'Live charts, volume and liquidity for tokens on Base. I check it before I touch anything new, since it shows what is actually trading.',
+        website: 'https://dexscreener.com/base',
+        websiteLabel: 'Open Base page',
+        x: 'https://x.com/dexscreener',
+      },
+    ],
+  },
+  {
+    id: 'base-socials',
+    label: 'Follow',
+    title: 'Base socials',
+    layout: 'pills',
+    links: [
+      { label: 'X', href: 'https://x.com/base', icon: 'x' },
+      { label: 'Build on Base', href: 'https://x.com/buildonbase', icon: 'x' },
+      { label: 'Baseposting', href: 'https://x.com/baseposting', icon: 'x' },
+      {
+        label: 'Discord',
+        href: 'https://discord.gg/buildonbase',
+        icon: 'discord',
+      },
+      { label: 'GitHub', href: 'https://github.com/base-org', icon: 'github' },
+      { label: 'Reddit', href: 'https://reddit.com/r/base', icon: 'reddit' },
+      {
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/company/buildonbase',
+        icon: 'linkedin',
+      },
+    ],
+  },
+  {
+    id: 'builder',
+    label: 'Build',
+    title: 'Builder',
+    layout: 'cards',
+    links: [
+      {
+        name: 'Builder Grant Program',
+        logo: '/logos/base-logo.png',
+        description:
+          'Building on Base? Apply for a grant of up to $5,000 plus support from the Base team.',
+        website: 'https://forms.gle/urqjBJYJjR6Vqqre6',
+        websiteLabel: 'Apply',
+      },
+      {
+        name: 'Base Ecosystem Fund',
+        logo: '/logos/base-logo.png',
+        description:
+          'Pre-seed and seed funding from Base and Coinbase Ventures for teams building onchain businesses.',
+        website: 'https://www.base.org/ecosystem-fund',
+        websiteLabel: 'Learn more',
+      },
+      {
+        name: 'Base Batches',
+        logo: '/logos/base-logo.png',
+        description:
+          'A virtual accelerator for early-stage teams, ending in a demo day in front of investors.',
+        website: 'https://www.base.org/batches',
+        websiteLabel: 'Learn more',
+      },
+      {
+        name: 'Builder Quests',
+        logo: '/logos/base-logo.png',
+        description:
+          'Themed build challenges with rewards. Follow @buildonbase to see the next one.',
+        website: 'https://x.com/buildonbase',
+        websiteLabel: 'Follow',
+      },
+      {
+        name: 'Builder Codes',
+        logo: '/logos/base-logo.png',
+        description:
+          "Tag your app's transactions so Base can see the activity you are driving. It is the first step toward grants.",
+        website: 'https://docs.base.org/specifications/builder-codes/overview',
+        websiteLabel: 'Learn more',
+      },
+    ],
+  },
+]

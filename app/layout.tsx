@@ -22,7 +22,7 @@ const geistMono = localFont({
 
 const title = 'Based Buddy'
 const description =
-  'From the Patch to OnChain. Building and learning in public on Base.'
+  'From the Patch to Onchain. Building and learning in public on Base.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://basedbuddy.dev'),

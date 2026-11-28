@@ -117,7 +117,7 @@ export async function renderOgImage() {
                   letterSpacing: '-0.01em',
                 }}
               >
-                From the Patch to OnChain.
+                From the Patch to Onchain.
               </div>
               <div
                 style={{
