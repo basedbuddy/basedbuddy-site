@@ -93,7 +93,8 @@ export const nav = [
 /* -------------------------------------------------------------------------- */
 
 export type CardData = {
-  tag: string
+  /** Optional. Cards without a tag show no badge. */
+  tag?: string
   title: string
   description: string
   /** Optional. Cards without a destination show no arrow and are not links. */
@@ -119,7 +120,6 @@ export const onchainCards: CardData[] = [
 /** Placeholders shown after any real offchain items. Remove once shipped. */
 export const offchainPlaceholders: CardData[] = [
   {
-    tag: 'COMING SOON',
     title: 'Mini Games',
     description: 'Small, quick games built for the fun of it.',
     entries: [
