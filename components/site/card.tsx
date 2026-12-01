@@ -30,6 +30,36 @@ function CardBody({ tag, title, description, href }: CardData) {
   )
 }
 
+function CardEntries({ entries }: { entries: NonNullable<CardData['entries']> }) {
+  return (
+    <ul className="mt-6 border-t border-line">
+      {entries.map((entry) => (
+        <li key={entry.href} className="border-b border-line">
+          <Link
+            href={entry.href}
+            className="group/entry flex items-center justify-between gap-4 py-4 transition-colors hover:text-brand focus-visible:text-brand"
+          >
+            <span>
+              <span className="block text-lg font-bold tracking-[-0.02em] text-fg transition-colors group-hover/entry:text-brand">
+                {entry.title}
+              </span>
+              {entry.description && (
+                <span className="mt-1 block text-sm text-dim">
+                  {entry.description}
+                </span>
+              )}
+            </span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-5 shrink-0 text-fg transition-transform duration-300 group-hover/entry:-translate-y-0.5 group-hover/entry:translate-x-0.5 group-hover/entry:text-brand"
+            />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function Card(card: CardData) {
   const { href } = card
 
@@ -37,6 +67,9 @@ export function Card(card: CardData) {
     return (
       <article className={base}>
         <CardBody {...card} />
+        {card.entries && card.entries.length > 0 && (
+          <CardEntries entries={card.entries} />
+        )}
       </article>
     )
   }

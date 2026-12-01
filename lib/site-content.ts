@@ -98,6 +98,8 @@ export type CardData = {
   description: string
   /** Optional. Cards without a destination show no arrow and are not links. */
   href?: string
+  /** Optional items listed inside a card without its own href, such as games. */
+  entries?: { title: string; description?: string; href: string }[]
 }
 
 export const onchainCards: CardData[] = [
@@ -120,6 +122,13 @@ export const offchainPlaceholders: CardData[] = [
     tag: 'COMING SOON',
     title: 'Mini Games',
     description: 'Small, quick games built for the fun of it.',
+    entries: [
+      {
+        title: 'Base IQ',
+        description: 'How well do you really know Base? 🟦',
+        href: '/offchain/base-iq',
+      },
+    ],
   },
   {
     tag: 'COMING SOON',
