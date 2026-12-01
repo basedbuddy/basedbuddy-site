@@ -17,8 +17,8 @@ import { cn } from '@/lib/utils'
 function tweetUrl(mode: Mode, final: FinalResult, roundId: string) {
   const text =
     mode === 'daily'
-      ? `I scored ${final.score} on today's Base IQ Daily Challenge on @Based_Buddy 🟦 Can you beat me?`
-      : `I scored ${final.score} Base IQ and reached ${final.tierReached} on @Based_Buddy's Base IQ 🟦 Can you beat me?`
+      ? `I scored ${final.score} on today's Base IQ Daily Challenge on @Based_Buddy 🟦\n\nCan you beat me?`
+      : `I scored ${final.score} Base IQ and reached ${final.tierReached} on @Based_Buddy's Base IQ 🟦\n\nCan you beat me?`
   const params = new URLSearchParams({ text, url: shareUrl(roundId) })
   return `https://twitter.com/intent/tweet?${params.toString()}`
 }
