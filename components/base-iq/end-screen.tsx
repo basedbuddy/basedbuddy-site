@@ -1,8 +1,9 @@
 'use client'
 
+import { useEffect } from 'react'
 import { BrandIcon } from '@/components/site/brand-icons'
 import { useDailyCountdown } from '@/lib/base-iq/client'
-import { shareUrl } from '@/lib/base-iq/paths'
+import { BASE_IQ_PATH, cardPath, shareUrl } from '@/lib/base-iq/paths'
 import {
   START_LIVES,
   formatCountdown,
@@ -48,6 +49,16 @@ export function EndScreen({
 }) {
   const countdown = useDailyCountdown()
   const isDaily = mode === 'daily'
+
+  // Warm the card image and share page caches before X's crawler asks for them.
+  useEffect(() => {
+    const card = new Image()
+    card.decoding = 'async'
+    card.src = cardPath(roundId)
+    fetch(`${BASE_IQ_PATH}/share/${encodeURIComponent(roundId)}`, {
+      credentials: 'omit',
+    }).catch(() => {})
+  }, [roundId])
 
   return (
     <div className="mx-auto w-full max-w-2xl animate-fade-in">

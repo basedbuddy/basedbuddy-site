@@ -19,6 +19,7 @@ import { START_LIVES, formatScore, formatSeconds } from '@/lib/base-iq/rules'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
+export const maxDuration = 15
 
 const WIDTH = 1200
 const HEIGHT = 675
@@ -41,7 +42,7 @@ type CardData = {
 async function avatarDataUrl(url: string | null) {
   if (!url) return null
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(4000) })
+    const response = await fetch(url, { signal: AbortSignal.timeout(1500) })
     if (!response.ok) return null
     const type = response.headers.get('content-type') ?? 'image/jpeg'
     if (!type.startsWith('image/')) return null
@@ -69,17 +70,23 @@ async function loadCard(roundId: string | null): Promise<CardData | null> {
     const admin = createAdminClient()
     const round = await getRound(admin, roundId)
     if (!round) return null
-    const [{ data: player }, board] = await Promise.all([
-      admin
-        .from('players')
-        .select('x_handle, avatar_url')
-        .eq('id', round.player_id)
-        .maybeSingle(),
+    const playerLookup = admin
+      .from('players')
+      .select('x_handle, avatar_url')
+      .eq('id', round.player_id)
+      .maybeSingle()
+      .then(({ data }) => data)
+    const avatarLookup = playerLookup.then((player) =>
+      avatarDataUrl((player?.avatar_url as string | null) ?? null),
+    )
+    const [player, avatar, board] = await Promise.all([
+      playerLookup,
+      avatarLookup,
       fetchBoard(admin).catch(() => []),
     ])
     return {
       handle: (player?.x_handle as string | null) ?? null,
-      avatar: (player?.avatar_url as string | null) ?? null,
+      avatar,
       round,
       rank: rankFor(board, round.player_id, round.mode),
     }
@@ -129,7 +136,7 @@ export async function GET(request: NextRequest) {
     readFile(join(assetsDir, 'Geist-Regular.woff')),
     readFile(join(assetsDir, 'GeistMono-Medium.woff')),
   ])
-  const avatar = await avatarDataUrl(card?.avatar ?? null)
+  const avatar = card?.avatar ?? null
 
   const round = card?.round
   const isDaily = round?.mode === 'daily'
@@ -331,7 +338,7 @@ export async function GET(request: NextRequest) {
         { name: 'Geist Mono', data: geistMono, weight: 500, style: 'normal' },
       ],
       headers: {
-        'Cache-Control': 'public, max-age=60, s-maxage=300',
+        'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400',
       },
     },
   )
