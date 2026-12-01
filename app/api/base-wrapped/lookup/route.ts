@@ -5,11 +5,14 @@ import {
   jsonError,
 } from '@/lib/base-iq/server/supabase'
 import {
+  AlchemyError,
   fetchFirstActivity,
   fetchSentTransactions,
-  isBlockscoutConfigured,
-} from '@/lib/base-wrapped/server/blockscout'
+  isAlchemyConfigured,
+  type CallCounter,
+} from '@/lib/base-wrapped/server/alchemy'
 import {
+  CREDITS_PER_CALL,
   WrappedError,
   addCredits,
   callerIp,
@@ -22,7 +25,6 @@ import {
 import {
   computeStats,
   formatWalletAge,
-  periodRange,
 } from '@/lib/base-wrapped/server/stats'
 import {
   ERROR_MESSAGES,
@@ -38,6 +40,14 @@ export const maxDuration = 60
 
 const noStore = { 'Cache-Control': 'no-store' }
 
+/** Supabase errors carry a short message; anything else is logged without details. */
+function safeMessage(error: unknown) {
+  if (error && typeof error === 'object' && 'message' in error) {
+    return String((error as { message: unknown }).message).slice(0, 200)
+  }
+  return 'Unexpected lookup error'
+}
+
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams
   const rawWallet = params.get('wallet')?.trim()
@@ -48,8 +58,8 @@ export async function GET(request: NextRequest) {
   }
   const wallet = rawWallet.toLowerCase()
 
-  if (!isBaseIqConfigured() || !isBlockscoutConfigured()) {
-    console.error('[base-wrapped] lookup is missing Supabase or Blockscout configuration')
+  if (!isBaseIqConfigured() || !isAlchemyConfigured()) {
+    console.error('[base-wrapped] lookup is missing Supabase or Alchemy configuration')
     return jsonError(503, ERROR_MESSAGES.busy)
   }
 
@@ -62,12 +72,17 @@ export async function GET(request: NextRequest) {
     await enforceRateLimit(admin, hashIp(callerIp(request)))
     await enforceCreditBudget(admin)
 
-    const trackCall = () => addCredits(admin)
-    const { start } = periodRange(period)
-    const [{ transactions, truncated }, firstActivity] = await Promise.all([
-      fetchSentTransactions(wallet, start, trackCall),
-      fetchFirstActivity(wallet, trackCall),
-    ])
+    const counter: CallCounter = { calls: 0 }
+    let fetched
+    try {
+      fetched = await Promise.all([
+        fetchSentTransactions(wallet, period, counter),
+        fetchFirstActivity(wallet, counter),
+      ])
+    } finally {
+      await addCredits(admin, counter.calls * CREDITS_PER_CALL)
+    }
+    const [{ transactions, truncated }, firstActivity] = fetched
 
     const stats = computeStats(wallet, period, transactions)
     if (stats.totalTxs === 0) {
@@ -92,7 +107,10 @@ export async function GET(request: NextRequest) {
         error.status === 429 ? ERROR_MESSAGES.rateLimited : ERROR_MESSAGES.busy,
       )
     }
-    console.error('[base-wrapped] lookup', error)
+    console.error(
+      '[base-wrapped] lookup',
+      error instanceof AlchemyError ? error.message : safeMessage(error),
+    )
     return jsonError(500, ERROR_MESSAGES.generic)
   }
 }

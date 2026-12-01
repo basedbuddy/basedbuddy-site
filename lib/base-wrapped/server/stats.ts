@@ -1,8 +1,9 @@
 import 'server-only'
 
+import { KNOWN_APPS } from '../known-apps'
 import { shortAddress, type Period, type TopApp } from '../shared'
 import { tierFor, type Tier } from '../tiers'
-import type { BlockscoutTx } from './blockscout'
+import type { WalletTx } from './alchemy'
 
 const DAY_MS = 86_400_000
 
@@ -61,40 +62,45 @@ export type ComputedStats = {
 export function computeStats(
   wallet: string,
   period: Period,
-  transactions: BlockscoutTx[],
+  transactions: WalletTx[],
 ): ComputedStats {
   const { start, end } = periodRange(period)
+  const inPeriod = transactions.filter((tx) => {
+    const ms = Date.parse(tx.timestamp)
+    if (!Number.isFinite(ms)) return false
+    return start === null || end === null || (ms >= start && ms < end)
+  })
+
+  // Zero value calls are almost always contract calls, while plain ETH sends to people carry value.
+  const zeroValueTargets = new Set(
+    inPeriod.filter((tx) => tx.zeroValue && tx.to).map((tx) => tx.to as string),
+  )
+
   const days = new Set<string>()
   const months = new Map<string, number>()
   const apps = new Map<string, TopApp>()
-  let totalTxs = 0
 
-  for (const tx of transactions) {
-    if (tx.status !== 'ok') continue
-    const ms = Date.parse(tx.timestamp)
-    if (!Number.isFinite(ms)) continue
-    if (start !== null && end !== null && (ms < start || ms >= end)) continue
-
-    totalTxs += 1
-    const day = dayKey(ms)
+  for (const tx of inPeriod) {
+    const day = dayKey(Date.parse(tx.timestamp))
     days.add(day)
     const month = day.slice(0, 7)
     months.set(month, (months.get(month) ?? 0) + 1)
 
-    const to = tx.to
-    const address = to?.hash?.toLowerCase()
-    if (!to?.is_contract || !address || address === wallet) continue
-    const app = apps.get(address)
+    const address = tx.to
+    if (!address || address === wallet) continue
+    const knownName = KNOWN_APPS[address]
+    if (!knownName && !zeroValueTargets.has(address)) continue
+
+    const key = knownName ?? address
+    const app = apps.get(key)
     if (app) {
       app.count += 1
     } else {
-      apps.set(address, {
-        address,
-        label: to.name?.trim() || shortAddress(address),
-        count: 1,
-      })
+      apps.set(key, { address, label: knownName ?? shortAddress(address), count: 1 })
     }
   }
+
+  const totalTxs = inPeriod.length
 
   let busiestKey: string | null = null
   for (const [key, count] of months) {
