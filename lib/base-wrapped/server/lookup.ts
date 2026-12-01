@@ -9,8 +9,11 @@ const CURRENT_TTL_MS = 6 * HOUR_MS
 const PAST_TTL_MS = 7 * 24 * HOUR_MS
 
 export const LOOKUPS_PER_HOUR = 10
-export const DAILY_CREDIT_LIMIT = 90_000
-export const CREDITS_PER_CALL = 20
+/** Alchemy compute units. */
+export const DAILY_CREDIT_LIMIT = 800_000
+export const CREDITS_PER_CALL = 120
+/** Six calls: up to five pages plus the first activity lookup. */
+export const ESTIMATED_LOOKUP_CREDITS = 6 * CREDITS_PER_CALL
 
 export class WrappedError extends Error {
   constructor(
@@ -91,23 +94,27 @@ export async function enforceRateLimit(admin: AdminClient, ipHash: string) {
   if (insertError) throw insertError
 }
 
-/** Throws a 503 when today's Blockscout credit budget is spent. */
-export async function enforceCreditBudget(admin: AdminClient) {
+/** Throws a 503 when this lookup would push today's Alchemy compute unit budget over the limit. */
+export async function enforceCreditBudget(
+  admin: AdminClient,
+  estimated = ESTIMATED_LOOKUP_CREDITS,
+) {
   const { data, error } = await admin
     .from('base_wrapped_usage')
     .select('credits')
     .eq('day', utcDay())
     .maybeSingle()
   if (error) throw error
-  if (((data?.credits as number | undefined) ?? 0) >= DAILY_CREDIT_LIMIT) {
+  if (((data?.credits as number | undefined) ?? 0) + estimated > DAILY_CREDIT_LIMIT) {
     throw new WrappedError(503, 'busy')
   }
 }
 
-export async function addCredits(admin: AdminClient, credits = CREDITS_PER_CALL) {
+export async function addCredits(admin: AdminClient, credits: number) {
+  if (credits <= 0) return
   const { error } = await admin.rpc('base_wrapped_add_credits', {
     p_day: utcDay(),
     p_credits: credits,
   })
-  if (error) console.error('[base-wrapped] credits', error)
+  if (error) console.error('[base-wrapped] credits', error.message)
 }

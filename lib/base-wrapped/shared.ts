@@ -7,9 +7,9 @@ export const PERIODS = ['2026', '2025', '2024', '2023', 'all'] as const
 export type Period = (typeof PERIODS)[number]
 export const DEFAULT_PERIOD: Period = '2026'
 
-/** Pages fetched at most per lookup, 50 transactions each. */
-export const MAX_PAGES = 100
-export const PAGE_SIZE = 50
+/** Pages fetched at most per lookup, 1,000 transactions each. */
+export const MAX_PAGES = 5
+export const PAGE_SIZE = 1000
 export const TRUNCATED_LIMIT = MAX_PAGES * PAGE_SIZE
 
 const WALLET = /^0x[a-fA-F0-9]{40}$/
