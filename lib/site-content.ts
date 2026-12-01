@@ -131,9 +131,15 @@ export const offchainPlaceholders: CardData[] = [
     ],
   },
   {
-    tag: 'COMING SOON',
     title: 'Quick Tools',
     description: 'Tiny utilities that solve one small problem well.',
+    entries: [
+      {
+        title: 'Base Wrapped',
+        description: "See your wallet's year on Base.",
+        href: '/offchain/base-wrapped',
+      },
+    ],
   },
 ]
 
