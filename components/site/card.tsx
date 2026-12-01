@@ -46,10 +46,10 @@ function CardEntries({ entries }: { entries: NonNullable<CardData['entries']> })
         <li key={entry.href} className="border-b border-line">
           <Link
             href={entry.href}
-            className="group/entry flex items-center justify-between gap-4 py-4 transition-colors hover:text-brand focus-visible:text-brand"
+            className="group/entry flex items-center justify-between gap-4 border-l-2 border-brand bg-brand/[0.06] px-4 py-4 transition-colors duration-300 hover:bg-brand/[0.12] focus-visible:bg-brand/[0.12]"
           >
             <span>
-              <span className="block text-lg font-bold tracking-[-0.02em] text-fg transition-colors group-hover/entry:text-brand">
+              <span className="block text-lg font-bold tracking-[-0.02em] text-brand">
                 {entry.title}
               </span>
               {entry.description && (
@@ -60,7 +60,7 @@ function CardEntries({ entries }: { entries: NonNullable<CardData['entries']> })
             </span>
             <ArrowUpRight
               aria-hidden="true"
-              className="size-5 shrink-0 text-fg transition-transform duration-300 group-hover/entry:-translate-y-0.5 group-hover/entry:translate-x-0.5 group-hover/entry:text-brand"
+              className="size-5 shrink-0 text-brand transition-transform duration-300 ease-out group-hover/entry:-translate-y-1 group-hover/entry:translate-x-1 group-focus-visible/entry:-translate-y-1 group-focus-visible/entry:translate-x-1 motion-reduce:transition-none"
             />
           </Link>
         </li>
