@@ -715,64 +715,496 @@ export const pieces: Piece[] = [
         slug: 'ethereum-and-smart-contracts',
         title: 'Ethereum and smart contracts',
         summary: 'Money becomes programmable.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Bitcoin does one thing, and it does it on purpose. It moves money. But a young programmer named Vitalik Buterin started to wonder whether that was too small an idea.`,
+          },
+          {
+            type: 'p',
+            content: `Buterin learned about Bitcoin from his father at 17, and co-founded Bitcoin Magazine in 2011. He spent years writing about it and working on projects built on top of it. He was inspired by the shortcomings he ran into when trying to build applications on the Bitcoin blockchain. Bitcoin was like a calculator that could only do one calculation. He wanted a computer.`,
+          },
+          {
+            type: 'p',
+            content: `So in late 2013, at just 19, he wrote a white paper outlining a platform for smart contracts and decentralized applications. The idea was simple to state. Instead of a blockchain that only tracks who owns what, build one that can run programs, and let anyone write them.`,
+          },
+          {
+            type: 'p',
+            content: `To explain what that means, I want to go back to a name from Chapter 5. Nick Szabo, the cypherpunk behind bit gold, also came up with the idea of a "smart contract" back in the 1990s. His favorite example was the vending machine. He called the humble vending machine a primitive ancestor of smart contracts. Think about it. You put in coins, press a button, and the machine hands over your snack. Nobody checks your credentials. There's no clerk and no negotiation. The machine has no choice but to deliver once the right amount goes in. The rules are built into the machine itself.`,
+          },
+          {
+            type: 'p',
+            content: `Szabo's idea was that contracts could work the same way, with the terms written as code and the code enforcing them. He just didn't have anywhere to run it. A smart contract needs a computer that nobody owns and nobody can switch off, and in the 1990s, that didn't exist. Blockchains made it possible. Ethereum is the first one built for the job.`,
+          },
+          {
+            type: 'p',
+            content: `Here's how it works in plain terms. Bitcoin is a ledger, a record of who owns what. Ethereum is described as a distributed state machine, which means it tracks not just balances but also programs and what they currently hold. Every node runs the same code, using something called the Ethereum Virtual Machine, so the results are identical everywhere. Once you deploy a smart contract, it sits on the network like a vending machine on a sidewalk. Anyone can use it, and it does exactly what it was written to do.`,
+          },
+          {
+            type: 'p',
+            content: `A quick example. Say a group wants to raise money for a project, with a rule that if the goal isn't met by a certain date, everyone gets their money back. Normally you'd need a trusted person to hold the cash. With a smart contract, the contract holds it, and the code returns the funds automatically if the goal isn't hit. Nobody can run off with the money, because nobody holds it.`,
+          },
+          {
+            type: 'p',
+            content: `There's one more piece, and it's clever. If anyone can run any program on a shared computer, what stops someone from running one that never ends? Ethereum's answer is gas. Gas is the unit that measures the computational effort of each operation, with simple steps costing little and expensive ones, like writing to storage, costing more. You pay for gas in the network's own currency, ether. If a program runs out of gas, it stops. It's the same logic as the vending machine. Nothing happens until you pay.`,
+          },
+          {
+            type: 'p',
+            content: `The project came together quickly. Buterin announced the idea at the North American Bitcoin Conference in Miami in January 2014, and he dropped out of university after winning a $100,000 Thiel Fellowship. Co-founders joined, including Gavin Wood and Joseph Lubin. To pay for the work, the team did something new. In a 42 day sale in the summer of 2014, they raised around 31,000 bitcoin, worth about $18 million at the time, in return for ether. That crowdsale was an early example of what would later become a craze, and we'll get to it in the next chapter. The network officially launched on July 30, 2015, with the mining of its genesis block.`,
+          },
+          {
+            type: 'p',
+            content: `I want to be fair about the debate, because it's a real one. Many Bitcoin supporters have always argued that simplicity is a feature. A system that does one thing has fewer ways to break, and money is the last place you want surprises. Ethereum supporters answer that a blockchain people can build on will always attract more creativity than one that can't. Both camps have a point, and the tradeoff is real. When code controls money, a mistake in the code can cost people money, and on a blockchain, mistakes are hard to undo. We'll see exactly how that played out when we get to DAOs.`,
+          },
+          {
+            type: 'p',
+            content: `There's also the energy question I promised in Chapter 8. Ethereum started out with miners, just like Bitcoin. But on September 15, 2022, it did something that had been planned for years. In an upgrade called The Merge, it switched to proof of stake, and according to the Ethereum Foundation, that cut its energy use by 99.95 percent. Instead of miners, the network is secured by validators who put up ether as collateral. Whether that's a better design is still debated, mostly around who ends up with the most influence, but the energy numbers aren't in dispute. One more thing to note: The Merge didn't make Ethereum cheaper or faster to use. That problem stayed, and it's one we'll come back to in the chapter on scaling.`,
+          },
+          {
+            type: 'p',
+            content: `For now, here's the point I'd like you to take away. Bitcoin showed that strangers could agree on who owns what. Ethereum asked a bigger question: what if strangers could agree on what a program does? That opened the door to everything in the rest of this part of the book, including a fundraising craze that nobody saw coming.`,
+          },
+        ],
       },
       {
         slug: 'ico-fever',
         title: 'ICO fever',
         summary: '2017, the first big wave.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Here's a puzzle. Say you have an idea for an open network that nobody will own. Who pays for it to get built?`,
+          },
+          {
+            type: 'p',
+            content: `The old answer is venture capital. Investors give you money and, in return, they own a piece of your company. But what if there's no company? What if the whole point is a network that belongs to everyone who uses it? Crypto came up with its own answer, and the answer was tokens.`,
+          },
+          {
+            type: 'p',
+            content: `The idea goes back to the early days. In July 2013, a developer named J.R. Willett announced a token sale for a project called Mastercoin, which is widely considered the first ICO, with coins selling at 100 per bitcoin. The sale brought in several thousand bitcoin, and it inspired the project we covered last chapter. You'll remember that Ethereum funded itself in the summer of 2014 by selling ether for bitcoin and raising about $18 million.`,
+          },
+          {
+            type: 'p',
+            content: `ICO stands for initial coin offering. Think of it as part Kickstarter and part stock offering, minus the paperwork. A team writes a whitepaper describing what they plan to build, sells tokens to raise money, and the buyers hope the project succeeds and the tokens become valuable.`,
+          },
+          {
+            type: 'p',
+            content: `For a while, it stayed small. From 2014 through the end of 2016, a total of about $295 million was raised through ICOs. Then something made it very easy to do.`,
+          },
+          {
+            type: 'p',
+            content: `In November 2015, Fabian Vogelsteller and Vitalik Buterin created ERC-20, a standard interface for tokens. It's just a shared set of rules, but it matters a lot. Any ERC-20 token works with Ethereum wallets right away. Before that, launching a token meant building your own system from scratch. After it, a developer could create one with a small amount of code. It was like a franchise template for money. That ease is also why critics worried that it had become too easy to raise funds, because a lot of tokens were barely more than copies of the same code.`,
+          },
+          {
+            type: 'p',
+            content: `Then came 2017, when it exploded. Estimates of the total vary by who counted, from about $3.5 billion to more than $6 billion, but either way it was a huge jump. For much of the year, at least one ICO was held every day. One analysis found that ICOs raised roughly $4.5 billion over 14 months while blockchain startups raised only about $1.3 billion from traditional venture capital. For a stretch, this strange new method was bigger than the old one.`,
+          },
+          {
+            type: 'p',
+            content: `The numbers got wild. Bancor raised $153 million in just three hours in June 2017. Filecoin raised $257 million that September, and EOS ran a sale for about a year that pulled in more than $4 billion. All of that started with a document and a website. People were sending money to teams that hadn't built anything yet.`,
+          },
+          {
+            type: 'p',
+            content: `The rush also strained the network. Some of the bigger sales jammed up Ethereum, because so many people were sending transactions at the same moment that the blockchain couldn't keep up. Remember that, because it comes back when we get to scaling.`,
+          },
+          {
+            type: 'p',
+            content: `And then there's the part you probably expect, the scams. When it's this easy to raise money, it's also easy to raise money and disappear. One study by an advisory firm called Satis Group looked at the larger ICOs of 2017 and concluded that about 78 percent were identified scams. I want to be fair about that number. The same study found that those scams took in only about 11 percent of the money raised, because investors were better at spotting them than the headline suggests. And the method was criticized, since another analysis by the Wall Street Journal found roughly one fifth of ICOs were scams. So the honest summary is that estimates run from one in five to four in five, and nobody has a perfect count. What's not in dispute is that plenty of people lost money, and some projects, like Tezos, faced a class action lawsuit that was settled for $25 million after investors alleged securities violations.`,
+          },
+          {
+            type: 'p',
+            content: `Regulators noticed. In July 2017, the SEC concluded that the tokens sold by a project called The DAO were securities, which meant federal securities laws could apply. Remember The DAO, because we'll meet it again in Chapter 14. Then, on September 4, 2017, China announced an immediate ban on ICO funding. Supporters of ICOs said they were being treated like stocks when they were closer to presales of software, and that rules would crush innovation. Regulators answered that a sale with promises of profit looks like a security no matter what you call it. Both arguments are still around today.`,
+          },
+          {
+            type: 'p',
+            content: `So what lasted? The wild west period faded through 2018. But not everything from it vanished. Some of today's top crypto projects started with money raised in ICOs, and Filecoin, Tezos and Polkadot are all examples. The bigger legacy might be the idea itself. After the ICO boom, people understood that a token could represent almost anything, a vote, a piece of a network, a share of the income, a ticket, a bit of art. That idea of putting things onchain stuck around long after the hype went away.`,
+          },
+          {
+            type: 'p',
+            content: `The craze also taught the space a hard lesson. Raising money before building anything is a recipe for trouble. Later fundraising models tried to fix that, with tokens launching on exchanges or onchain markets where the public could see what was happening. We'll keep following that thread.`,
+          },
+          {
+            type: 'p',
+            content: `Now, for the next chapter. While the world was busy with tokens, a handful of developers started building something with them, a financial system that runs on code. It had no tellers, no branches and no hours. And in one summer, it exploded.`,
+          },
+        ],
       },
       {
         slug: 'defi-summer',
         title: 'DeFi summer',
         summary: 'Lending, swaps, and yield for anyone.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Think about what a bank actually does. It lets you save money and earn interest, it lends to people who need it, and it helps people swap one currency for another. Now imagine each of those jobs written as a smart contract, an open program sitting on a blockchain that anyone with a wallet can use, any hour of the day, with no application and no one to say no. That's decentralized finance, or DeFi. It's the idea from Chapter 9, applied to money.`,
+          },
+          {
+            type: 'p',
+            content: `The pieces came together slowly, starting with a lending system. A Danish entrepreneur named Rune Christensen formed MakerDAO in 2014, and its stablecoin, DAI, launched on Ethereum on December 18, 2017. The idea was clever. You lock up crypto as collateral, and the system lets you borrow DAI against it. Because crypto prices swing, it demands more than you borrow. The lender might ask for $600 of ETH when loaning out 400 tokens of a dollar-linked stablecoin. No loan officer decides. The code does. We'll spend the whole next chapter on stablecoins, so I'll leave DAI there for now.`,
+          },
+          {
+            type: 'p',
+            content: `The second piece came from someone who had no business building it. Hayden Adams was a former mechanical engineer who wanted a "real project" to stay motivated, and he stumbled onto an idea from Vitalik Buterin about automated market making, even though he was unfamiliar with finance and markets. Think about how an exchange normally works. Buyers and sellers post orders, and a market maker keeps both sides stocked. Adams built something simpler. Instead of matching a buy order to a sell order, Uniswap uses pools of tokens and a formula to set the price. If lots of people buy a token from the pool, its price rises. If they sell it back, the price drops. Regular people can deposit tokens into the pool and earn a share of the trading fees. It's like a currency exchange booth that never closes, is run by math, and is stocked by anyone who wants to earn a little on the side.`,
+          },
+          {
+            type: 'p',
+            content: `Adams launched it on November 2, 2018. He announced it to his roughly 200 followers. That's about as quiet as a launch gets.`,
+          },
+          {
+            type: 'p',
+            content: `Over the next year or so, more of these building blocks appeared, and people started calling them money legos, because you could stack one on top of another. Lend on this one, trade on that one, use the receipt from the first as collateral on the third. Nobody had to ask permission, because the code was open to everyone.`,
+          },
+          {
+            type: 'p',
+            content: `Then came the summer of 2020, and a single idea lit the fuse.`,
+          },
+          {
+            type: 'p',
+            content: `On June 15, 2020, a lending protocol called Compound began distributing its governance token, COMP, to people who used it. The concept is called liquidity mining, which pays users in tokens for supplying the money the system needs. The result was immediate. The total value locked in Compound jumped from about $100 million to more than $600 million within days. By June 20, it had overtaken MakerDAO to become the largest DeFi protocol. Overall, the value locked across DeFi doubled to $2 billion in just three weeks.`,
+          },
+          {
+            type: 'p',
+            content: `That's where yield farming came from. People started moving funds from one protocol to the next, chasing whichever one paid the best rewards, like farmers rotating crops. Some made real money. Some chased numbers that dried up within days.`,
+          },
+          {
+            type: 'p',
+            content: `I want to be fair about whether that growth was real. Skeptics asked a good question. If money comes in only because a token is being handed out, what happens when the rewards stop? Supporters called it a clever growth hack, pointing out that it got real users into a brand new system and put governance in the hands of the people actually using it. Both views have merit. A lot of the money was chasing rewards, and a lot of the users stayed to learn how the system worked.`,
+          },
+          {
+            type: 'p',
+            content: `September brought more chaos. A copycat called SushiSwap copied Uniswap's code and offered token rewards to lure its liquidity away. It was the saga that gave us the terms "vampire mining" and "rug pull." A few days later, Uniswap answered. It launched its own token, UNI, and rewarded every wallet that had used the exchange by September 1, 2020 with 400 UNI. There were no forms and no tasks. At launch, that batch of tokens was worth more than $1,200, and some called it a "stimulus for Ethereum users." By the end of that month, DeFi protocols broke $10 billion in total value locked. Remember that in February it had only just passed $1 billion.`,
+          },
+          {
+            type: 'p',
+            content: `Now the less fun part. Open code means open to attackers, too. A new tool called a flash loan let someone borrow a huge amount with no collateral, as long as they paid it back within the same transaction. In February 2020, two flash loan exploits on a lending platform called bZx cost users nearly $1 million. More followed. One report found DeFi made up 45 percent of all crypto thefts and hacks in the first half of 2020, with over $50 million lost. There was some debate about the cause. One voice in the industry argued that flash loans aren't the real problem, since the real issue is poorly constructed projects. I think that's fair. The loan was just the tool, and the weakness was already in the code. Either way, people lost money, and the lesson was clear. When code is the bank, a bug is a bank robbery.`,
+          },
+          {
+            type: 'p',
+            content: `So what did DeFi summer leave behind? The hype cooled, as hype does. But the machinery stayed. Automated exchanges, open lending markets and tokens handed to users kept running, and they became the foundation for much of what came next. It also pushed lots of new people onto Ethereum at the same time, and that crowded the network and made it expensive to use. We'll get to that when we reach scaling.`,
+          },
+          {
+            type: 'p',
+            content: `For now, notice something about the money at the center of all this. Nearly everything in DeFi was priced in dollar-linked tokens, because nobody wants to lend in something that swings 10 percent overnight. That's where we go next.`,
+          },
+        ],
       },
       {
         slug: 'stablecoins',
         title: 'Stablecoins',
         summary: 'Digital dollars that move anywhere.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Try paying rent in something that can move 10 percent before dinner. That's the problem with using Bitcoin or ETH as everyday money. Prices swing too much to quote a salary, price a loan, or write a contract. The fix sounds almost too simple: make a token that's worth one dollar. Always. That's a stablecoin, and by the time DeFi was running, nearly everything on it was priced in one.`,
+          },
+          {
+            type: 'p',
+            content: `There are three basic ways to hold the line. The first is to keep real dollars in a bank and issue one token for each. The second is to lock up crypto and issue fewer tokens than the crypto is worth, which is how DAI works. The third is to skip the collateral and use code and incentives to nudge the price back to a dollar, which is called algorithmic. Each one has a story, and the third one has a very sad ending.`,
+          },
+          {
+            type: 'p',
+            content: `The first one starts in 2014. A project called Realcoin was announced in July 2014 by co-founders Brock Pierce, Reeve Collins and Craig Sellars. The first tokens were issued on October 6, 2014, on the Bitcoin blockchain through the Omni Layer protocol, and a few weeks later it was renamed Tether. Remember Mastercoin from the ICO chapter? Same plumbing. In January 2015, the exchange Bitfinex enabled trading of Tether. That mattered because traders needed a dollar stand-in they could move around at crypto speed, without waiting on a bank.`,
+          },
+          {
+            type: 'p',
+            content: `Tether grew into the largest stablecoin by far, and it was also the most argued over. I'll lay out both sides. In 2021, Bitfinex and Tether settled with the New York Attorney General, paying $18.5 million and admitting no wrongdoing, and agreed to provide quarterly reports on what backs Tether. The attorney general's office said that for several months in 2017 Tether had no access to banking anywhere in the world, and that $700 million was moved from the Tether reserve to the exchange's balance sheet. Tether's side was that it has never refused a redemption to a customer. Both things can be true. Tether kept working, and its early disclosures weren't good enough. That gap is why people kept asking what was really in the vault.`,
+          },
+          {
+            type: 'p',
+            content: `The second fiat-backed coin took a different approach on purpose. Circle announced USDC on May 15, 2018, and it launched that September through a consortium called Centre. The pitch was transparency. Centre reserved the right to have certified public auditors review reserves monthly. Now you had two flavors of the same idea, and you could judge them by how much they showed you.`,
+          },
+          {
+            type: 'p',
+            content: `The second way to make a stablecoin is DAI, and we met it in the last chapter. It has no bank account behind it. It has locked-up crypto. That's more decentralized, and it's also riskier, and 2020 showed how. On March 12, the day people call Black Thursday, ETH fell 43 percent, its largest single-day loss, and the Maker system ended up with $4.5 million worth of DAI backed by nothing. I want to flag that sources differ on the size of the drop, with some saying 30 percent over 24 hours and others 43 percent in one day. The shape of the story is the same either way. The network clogged, prices lagged, and liquidations went wrong. A few days later, MakerDAO's governance approved adding USDC as collateral. That fixed the stability problem, and it was very controversial because USDC is centralized. To me that's the whole debate in one decision. Do you want a coin that's purely decentralized, or one that holds its peg when the world panics?`,
+          },
+          {
+            type: 'p',
+            content: `Meanwhile, demand exploded. The total stablecoin supply grew from about $5 billion at the start of 2020 to around $20.2 billion by mid October, with Tether making up roughly 79 percent. Part of that was DeFi, where people parked stablecoins to earn yield. Part of it was derivatives venues, which required traders to put up stablecoins as collateral. Stablecoins stopped being a trader's tool and started becoming the money of the whole crypto economy.`,
+          },
+          {
+            type: 'p',
+            content: `Then came the third kind, and its collapse is the most important lesson in the chapter. TerraUSD, or UST, was algorithmic. Every time a UST was minted, a dollar's worth of its sister token Luna was burned, and the reverse when UST was redeemed. If UST slipped under a dollar, traders could swap it for a dollar of Luna and profit, which pushed the price back up. It worked, until it didn't. A run on a lending protocol called Anchor, which had promised high yields to UST depositors, helped kick off a collapse in May 2022 that wiped out $50 billion in valuation in three days. By May 13 the Terra chain had been shut down. People still argue over the cause. Many critics blamed the structure and the fast growth without proper funds to back it, while some said a deliberate attack may have helped trigger the depeg. What isn't disputed is the design lesson. When the only thing holding a peg is confidence, a loss of confidence takes the coin down with it. We'll come back to the wider damage when we reach the long winter.`,
+          },
+          {
+            type: 'p',
+            content: `The fiat-backed coins had their own scare. In March 2023, Circle announced it couldn't withdraw $3.3 billion of USDC reserves, around 8 percent, from the failed Silicon Valley Bank. USDC fell below 87 cents. DAI, which was backed by more than 50 percent USDC, hit similar lows. The difference from Terra is that there was real money behind it. USDC regained its peg four days later. A coin can be fully backed and still depend on the bank holding the dollars.`,
+          },
+          {
+            type: 'p',
+            content: `So which kind wins? I don't think there's a clean answer. Fiat-backed coins are simple and dominant, but you trust an issuer and a bank. Crypto-backed coins trust code, but they've had to lean on the centralized kind to stay steady. Algorithmic coins had the boldest idea and the worst failure. Each one trades something for something else, and it's good to know which you're holding.`,
+          },
+          {
+            type: 'p',
+            content: `The big picture is that stablecoins found something blockchains were bad at, which was holding still. A dollar token you can send anywhere in minutes, at any hour, is useful far beyond trading, and later in the book we'll see how much of the world's payments start to move that way. But not every token had to be worth a dollar. Some were worth whatever a community decided they were, and that's where we go next.`,
+          },
+        ],
       },
       {
         slug: 'nfts-and-culture',
         title: 'NFTs and culture',
         summary: 'Ownership goes mainstream.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Take a dollar bill. Any dollar bill. If you trade yours for mine, neither of us has gained or lost anything, because they're interchangeable. Economists call that fungible. Now think about a signed baseball, or a concert ticket for row 4, seat 12. Those aren't interchangeable. Each one is a specific thing, and ownership of that specific thing matters. For most of crypto's life, tokens were the dollar bill kind. A non-fungible token, or NFT, is the ticket kind. It's a record on a blockchain that says this particular item belongs to this particular wallet, and nobody can quietly change that.`,
+          },
+          {
+            type: 'p',
+            content: `The first notable experiment arrived in June 2017. Two Canadian software developers, Matt Hall and John Watkinson, released CryptoPunks as one of the first NFTs on Ethereum. The collection was a set of 10,000 unique characters, 24 by 24 pixel portraits with different hats, glasses and faces. They released 9,000 on June 23, 2017, and kept 1,000 in case it became a thing, and anyone with an Ethereum wallet could claim one for free. They built the idea as a nod to the cypherpunk movement that drove the early days of crypto. Nobody thought of a pixel face as a million-dollar asset at the time. Prices skyrocketed with the 2021 boom, leading to several sales in excess of $1 million for a single Punk.`,
+          },
+          {
+            type: 'p',
+            content: `The first time the broader world noticed NFTs, though, was because of cats. CryptoKitties launched on November 28, 2017, and sales went from 1,500 kittens on launch day to more than 52,000 on December 10. You could buy, collect and breed digital cats, and each one's traits were stored on Ethereum. The team behind it spent about three months building a token standard called ERC-721, which made digital items verifiably scarce. That standard is still the template most NFT collections use today.`,
+          },
+          {
+            type: 'p',
+            content: `The cats also taught everyone a lesson about Ethereum. Network requests jumped sixfold in the first week of December alone, and many feared the whole network would grind to a halt. The game raised its breeding fee at least twice because of the congestion, from about 90 cents to about $6.69. A game about virtual cats had clogged a global computer. I'll come back to that when we get to scaling, because it was the earliest hint of a problem that would get a lot bigger.`,
+          },
+          {
+            type: 'p',
+            content: `Then things went quiet for a couple of years. Artists and collectors kept building, and a small community kept trading. And then 2021 happened.`,
+          },
+          {
+            type: 'p',
+            content: `The moment people point to is March 11, 2021. Christie's sold a digital collage by an artist named Beeple, "Everydays: The First 5000 Days," for $69.4 million, the first time a major auction house offered a digital-only artwork with an NFT as proof of authenticity. The piece was a composite of 5,000 drawings, made one a day over more than 13 years. In the final two hours, bidding went from nearly $14 million to over $69 million. Whatever you think about it, that sale made the world look.`,
+          },
+          {
+            type: 'p',
+            content: `Then came the collections. Bored Ape Yacht Club launched in April 2021 at 0.08 ether each, around $190 at the time. The art mattered, but the real idea was membership. Owning an ape got you access to a private online club, exclusive in-person events, and commercial rights to the image. People began using their NFTs as profile pictures, a kind of badge that said which community you belonged to. Sources disagree on how fast the collection sold out, with accounts ranging from 12 hours to about a week, but everyone agrees it went quickly. Within months, the apes had spawned more collections, and holders were being handed free extra NFTs along the way.`,
+          },
+          {
+            type: 'p',
+            content: `Here's how big the wave was. NFT sales volume reached about $24.9 billion in 2021, compared with just $94.9 million the year before, according to DappRadar. Different trackers give different numbers, with some putting it lower and some higher, so treat the exact figure loosely. The direction isn't in doubt.`,
+          },
+          {
+            type: 'p',
+            content: `I want to be fair to the skeptics, because they asked good questions. The first was simple. Why pay for something that anyone can screenshot? Supporters answer that owning the original has always been about more than having a copy, since you can print a poster of the Mona Lisa and it's still not the Mona Lisa. The skeptics have a fair point back, which is that a blockchain record proves who owns the token, and not necessarily that the buyer has any legal claim to the art. That's why the rights part of the Bored Ape deal was such a big selling point.`,
+          },
+          {
+            type: 'p',
+            content: `The second question was whether the numbers were real. A lot of volume came from people trading with themselves. Some marketplaces offered token incentives for trading, and billions of dollars of wash trading had to be filtered out of the data. One analytics firm estimated that 46 percent of total NFT trading volume in 2022 was likely wash trading. That's an estimate, and methods differ. But it's a reason to be careful with headline figures from that era.`,
+          },
+          {
+            type: 'p',
+            content: `And then the music slowed. OpenSea's volume peaked at about $5.8 billion in January 2022 and fell to $3.1 billion by May. From March through June, the combined NFT market cap fell 40 percent while trading volume fell 66 percent, alongside the wider crypto collapse that followed Terra. Prices dropped hard. Many collections that had felt unstoppable became quiet. We'll cover that stretch properly in the long winter chapter.`,
+          },
+          {
+            type: 'p',
+            content: `So what was left? A lot more than the charts suggest. Artists found a way to sell directly to people who cared about their work. Games learned that players could really own what they earned. And a whole new idea took hold, that a token can be a membership key, a ticket, a badge, or a seat at the table. The point wasn't really the pictures. It was the proof that you belong.`,
+          },
+          {
+            type: 'p',
+            content: `That last idea leads somewhere bigger. If a token can prove you belong to a group, what happens when the group wants to run itself? That's next.`,
+          },
+        ],
       },
       {
         slug: 'daos-and-community',
         title: 'DAOs and community',
         summary: 'Organizing without a boss.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Picture a neighborhood club that pools money to do something together. Someone has to hold the cash, someone has to count the votes, and everybody has to trust both of them. Now imagine the rules were written into a smart contract, the money sat inside that contract, and a spend only went through if the members voted yes. That's a decentralized autonomous organization, or DAO, an organization governed by rules encoded in smart contracts, with no central executive running it. Once the contract is live on Ethereum, no one can change the rules except by a vote. It's the Chapter 9 idea, aimed at teams instead of transactions.`,
+          },
+          {
+            type: 'p',
+            content: `The first big attempt is the one I've been foreshadowing. In 2016, a project simply called The DAO was built as a kind of venture fund run entirely by its token holders. German developer Christoph Jentzsch released the open source code, and The DAO launched on April 30, 2016, with a token sale. The crowd poured in. By the third week it had raised over $150 million worth of ETH from more than 11,000 participants, one of the largest crowdfunding campaigns in history. That's a year after Ethereum itself launched.`,
+          },
+          {
+            type: 'p',
+            content: `Then, on June 17, 2016, an anonymous attacker exploited a smart contract vulnerability and siphoned 3,641,694 ETH out of The DAO, roughly one third of what it had raised. The bug was a reentrancy flaw, which let the attacker withdraw funds repeatedly before the contract updated its balance. Think of an ATM that keeps paying out before it subtracts your first withdrawal. At the time the stolen ETH was worth somewhere between $50 and $60 million, depending on the source.`,
+          },
+          {
+            type: 'p',
+            content: `What happened next is one of the most argued-about decisions in crypto. The attacker's funds were stuck in a withdrawal delay, which bought the community time to debate. One side said the rules are the rules, and rewriting history to undo a theft breaks the promise that nobody can change the ledger. The other side said this was an obvious attack on a fragile experiment, and that standing by while a third of the money vanished would sink the whole network. On July 20, 2016, the Ethereum hard fork was implemented, and those who refused to accept a rollback of the blockchain's history kept the original chain, now known as Ethereum Classic. Both chains still exist. I think the honest summary is that Ethereum chose its community over a strict reading of "code is law," and the people who disagreed built something to match their view. Remember the SEC report on The DAO from the ICO chapter? That's the same project.`,
+          },
+          {
+            type: 'p',
+            content: `The hack left a mark. For years, DAOs were treated as a cautionary tale. Then DeFi summer arrived, and governance tokens brought them back. When Compound and Uniswap handed users tokens that let them vote, those protocols became DAOs in practice, with treasuries and proposals and votes. The typical setup is two layers. Members signal their preferences in a gasless vote, often on a tool called Snapshot, and then a multi-signature wallet such as Safe, which requires several keyholders to approve, carries out the decision. In April 2024, a single on-chain vote moved $165 million from Uniswap's treasury into a two-year grants program. A group of strangers, a vote, and real money moved.`,
+          },
+          {
+            type: 'p',
+            content: `The story that made DAOs a household word, though, was a lot sillier and a lot more human. In November 2021, a rare first printing of the US Constitution was going up for auction at Sotheby's. ConstitutionDAO raised over $47 million through crypto crowdfunding in less than a week. An ad-hoc group of over 17,000 donors pitched in to buy the copy collectively. Strangers on Discord and Twitter had a goal, a wallet and a countdown. They lost. The winning bid was $43.2 million from a hedge fund billionaire. The group had promised refunds if they lost, and they kept that promise. The DAO said it had raised capital, bid at Sotheby's, and when it lost made full refunds available as promised. Even in failure, it did what it said it would do.`,
+          },
+          {
+            type: 'p',
+            content: `Now for the hard questions. Does a DAO actually work the way the pitch says? The research is not flattering. A Harvard Business School summary of one study found voter participation hovered around 6.3 percent, far below shareholder voting in public companies, with voting power more concentrated than at traditional firms. Another analysis found the top decile of voters controlling over 76 percent of total voting power. In practice, a small number of large holders, often called whales, can decide most votes.`,
+          },
+          {
+            type: 'p',
+            content: `There's a reasonable defense. Small holders have little reason to study every proposal, and plenty of ordinary shareholders skip their ballots too. Many DAOs have responded with delegation, which lets you hand your vote to someone you trust. So the experiment isn't over. But it's fair to say that decentralized in name and decentralized in practice aren't always the same thing.`,
+          },
+          {
+            type: 'p',
+            content: `There's also a legal side. In 2021, Wyoming became the first state to let DAOs register as a type of limited liability company. Aimed at crypto collectives, the law recognizes the smart contract as the main governing document. It's an attempt to answer a plain question that The DAO's investors never had an answer to, which is who is responsible when something goes wrong.`,
+          },
+          {
+            type: 'p',
+            content: `One last thing about cost. Every vote that happens on Ethereum itself costs gas, and researchers studying DAO governance noted that running votes on a busy chain is surprisingly expensive. That's why so many communities moved their voting off-chain. It's a small example of a big pattern. Every NFT mint, every swap, every vote was competing for the same limited space. That's the problem we turn to next.`,
+          },
+        ],
       },
       {
         slug: 'scaling-up',
         title: 'Scaling up',
         summary: 'Why blockchains got congested and how L2s fixed it.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Think of a blockchain as a single-lane road where every car has to be checked by every toll booth in the country. That's the cost of having no central authority. Thousands of computers all verify every transaction, and that's what makes the record trustworthy. It's also why the road is narrow. The Bitcoin blockchain can process only around 7 transactions per second. Vitalik Buterin put Ethereum's throughput at around 15 per second in 2020. Visa handles thousands. That gap is the scaling problem.`,
+          },
+          {
+            type: 'p',
+            content: `The usual way to describe it is the trilemma, an idea popularized by Vitalik Buterin: a blockchain wants to be secure, scalable and decentralized, and getting all three at once is extremely difficult. Bitcoin leans toward security and decentralization. Some other chains lean toward speed, and Solana, for example, focuses on scalability and security, and its community accepts the cost to decentralization. Neither choice is wrong, and each one is a trade.`,
+          },
+          {
+            type: 'p',
+            content: `On Ethereum, the narrow road started to hurt in 2020. After DeFi summer, blocks were consistently about 95 percent full or more, and in March 2021 they averaged 97 to 98 percent full. When a road is full, drivers bid against each other to get through, and that bidding is what gas fees are. In February 2021 the average transaction fee hit a record $17.67, and using some complex DeFi protocols cost more than $1,000. Daily averages went on to peak above $50 that spring. For all of 2021, the average gas fee rose from about $4.09 to $26.89. Remember CryptoKitties, where a fee near a dollar was a crisis? This was the same problem at a far larger scale. A $200 swap that costs $30 is a bad deal, and a $20 mint that costs $50 locks out most of the world.`,
+          },
+          {
+            type: 'p',
+            content: `I want to be fair to the other side. High fees weren't a bug in a narrow sense. They meant demand, and some people argued that expensive block space is what pays for security. That's a real argument. It's also true that a network only regular people can afford to use isn't doing the job we set for it back in Chapter 1. Both things were true at once.`,
+          },
+          {
+            type: 'p',
+            content: `So how do you add room without breaking the trade? There were a few answers.`,
+          },
+          {
+            type: 'p',
+            content: `The first is to make the road bigger, with larger blocks or faster hardware. That works, and it's the path some chains take, but it asks more of the computers verifying everything, and that tends to reduce how many people can run one.`,
+          },
+          {
+            type: 'p',
+            content: `The second is to take small payments off the main road. Bitcoin's version is the Lightning Network. Joseph Poon and Thaddeus Dryja published its white paper in February 2015. Picture a bar tab. Two people open a channel by locking funds on the main chain, trade back and forth as often as they like without touching it, and settle the final balance at the end. The beta launched in March 2018. It works well for payments. The tradeoffs are real, though, including liquidity dynamics that make channels tricky to manage.`,
+          },
+          {
+            type: 'p',
+            content: `The third is the one that reshaped Ethereum, and it's called a rollup. Imagine a court clerk. Instead of every case going to the national supreme court, thousands are handled locally, and the clerk sends up one compressed record that the high court can check if anyone objects. A rollup does that for transactions. It runs them on a separate network, called layer 2, bundles them up, and posts the compressed data to Ethereum, which acts as the judge. Ethereum keeps the security, and the layer 2 provides the space.`,
+          },
+          {
+            type: 'p',
+            content: `In October 2020, Buterin laid out what he called a rollup-centric roadmap for Ethereum. The idea was that Ethereum itself would focus on being the secure base, and rollups would carry the traffic. He estimated that with rollups fully implemented and the planned upgrades, the network could theoretically process 100,000 transactions per second. That's a theoretical ceiling, not a promise, but it was a very different picture from 15.`,
+          },
+          {
+            type: 'p',
+            content: `There are two main flavors. Optimistic rollups assume transactions are valid unless someone proves otherwise. Zero-knowledge, or ZK, rollups attach a mathematical proof that each batch is correct. Optimistic rollups can take about a week for withdrawals, while ZK rollups are much faster. So why did the optimistic kind go first? At the time, ZK rollups weren't yet capable of supporting general-purpose EVM computation, so the optimistic variety was the one available.`,
+          },
+          {
+            type: 'p',
+            content: `The first big ones arrived in 2021. Arbitrum went live on mainnet for developers in May 2021 and opened publicly on August 31, 2021. The same day, its developer raised $120 million in a Series B. Within two weeks, the total value locked on Arbitrum reached $2.2 billion. Optimism, a rival built on the same basic idea, launched around then too. Early versions had rough edges, including a short outage on Arbitrum in September 2021. But people could finally do DeFi without a fee that cost more than the trade.`,
+          },
+          {
+            type: 'p',
+            content: `The biggest step came in March 2024. The Dencun upgrade activated on March 13, 2024. Its headline feature was a new kind of data space called blobs, designed so that rollups could post their data to Ethereum far more cheaply. The effect was dramatic. Starknet's fees fell from over $6 to about $0.04, and other layer 2 networks saw fees drop to a few cents. One caveat matters here. The upgrade primarily focused on reducing layer 2 fees, not fees on the main chain. The cheap road is the new one, and the old one is still pricey when it's busy.`,
+          },
+          {
+            type: 'p',
+            content: `None of this ends the debate. There are now many layer 2 networks, which means funds and users are spread across them, and moving between them requires bridges, which are another thing to trust. And in a sign of how fast this field moves, Vitalik Buterin has since noted that layer 2s have decentralized far slower than anticipated while the base layer advanced. The roadmap that looked settled in 2020 is still being rewritten. That's a fair summary of scaling in general. It's an ongoing project, and the road keeps getting widened while people drive on it.`,
+          },
+          {
+            type: 'p',
+            content: `There's one more twist. The new roads opened right around the moment traffic fell off. The party of 2021 ended, and the years that followed tested everything we've covered in this part. That's next.`,
+          },
+        ],
       },
       {
         slug: 'the-long-winter',
         title: 'The long winter',
         summary: 'What survived the crashes and why builders stayed.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Every boom in this book so far ended the same way, and I've pointed at it more than once. Crypto runs in cycles, and the quiet stretch after a crash got its own name, a crypto winter. There's no official definition, since no one declares one, but the pattern is easy to spot. Media interest fades, retail participants leave, and hiring freezes across the industry. The industry has been through a few, and each one taught a different lesson.`,
+          },
+          {
+            type: 'p',
+            content: `Start with the one that followed the ICO boom. On December 17, 2017, Bitcoin hit an all-time high of $20,000. By December 2018 it was bottoming out around $3,200. That's a loss of about 84 percent. Regulators were paying attention and the ICO market had been full of fraud, as we saw in Chapter 10. One commentator at the time argued the whole thing was a bust, pointing out that crypto had sucked up $30 billion in ICO money in two years without delivering a user base beyond speculators. It took 36 months for Bitcoin to retest its previous high. There was an earlier winter in 2014 too, tied to the failure of Mt. Gox, the exchange that stopped all withdrawals that February. I'll come back to that one in the next chapter.`,
+          },
+          {
+            type: 'p',
+            content: `The big one came after the peak of 2021. On November 10, 2021, the total crypto market capitalization touched $3.1 trillion, with Bitcoin at $69,000 and ETH near $4,900. Then the air went out of the room. Part of it was outside crypto. Rising interest rates, vanishing risk appetite and corporate collapses all weighed on prices. A good chunk of crypto's gain had come from stimulus money looking for somewhere to go, and as that money tightened, risk assets of all kinds fell. Bitcoin's drop even tracked large tech stocks. The bigger damage, though, came from inside the industry.`,
+          },
+          {
+            type: 'p',
+            content: `You've already seen the first domino. In May, Terra's stablecoin lost its peg and took a roughly $50 billion ecosystem with it. The next dominoes were lenders. A company called Celsius took customers' deposits and paid them high yields, offering interest rates as high as 18 percent and amassing more than $20 billion in assets. That sounds like DeFi, but it wasn't. It was a company acting like a bank, taking in deposits and lending them out, with none of the transparency of a smart contract. On June 12, Celsius paused customer withdrawals, citing extreme market conditions. In nine days, total crypto market cap fell from $1.3 trillion to under $900 billion.`,
+          },
+          {
+            type: 'p',
+            content: `The damage spread through the web of loans. Voyager Digital froze withdrawals on July 1 after a hedge fund called Three Arrows Capital defaulted on a $650 million loan from it, and filed for bankruptcy days later. Celsius itself filed for Chapter 11 on July 13. Three major firms went under in about three weeks. If this sounds like a bank run, that's because it was one, the same dynamic from Chapter 3, just with new names. When everyone asks for their money at once, a lender that has lent it out can't give it back.`,
+          },
+          {
+            type: 'p',
+            content: `Then came November. On November 2, CoinDesk reported on the balance sheet of Alameda Research, a trading firm closely tied to the exchange FTX. A big part of it consisted of FTT, a token FTX had created itself. The report noted $3.66 billion worth of unlocked FTT. On November 6, the CEO of rival exchange Binance announced it would sell all of its FTT, and the price dropped sharply. On November 8, FTX stopped allowing customers to take money out. A rescue deal with Binance fell through, and on November 11, FTX and Alameda filed for bankruptcy, and founder Sam Bankman-Fried resigned as CEO. Reports said FTX had lent customer deposits to Alameda to help it meet its liabilities. Criminal charges followed. By year's end, Bitcoin was under $18,000, and the entire crypto market was worth about $850 billion.`,
+          },
+          {
+            type: 'p',
+            content: `Here's where I want to be fair, because there are two honest readings. Skeptics say this proves their point. A market with that much leverage, thin oversight and so many promises of easy yield was bound to break, and a total market cap that large was never really backed by $3 trillion of value. One Bloomberg writer made a version of that argument, noting that market cap just multiplies a token's last price by its supply. Defenders say something narrower and still important. Look at what actually failed. It wasn't Bitcoin's network or Ethereum's code. It was Terra, a stablecoin with an unsound design, and Celsius, Voyager and FTX, companies that held other people's money and made decisions behind closed doors. The open protocols kept running through all of it. Both views have evidence behind them.`,
+          },
+          {
+            type: 'p',
+            content: `So what was left? Quite a lot. In September, in the middle of the crash, Ethereum completed the Merge, cutting its energy use. Layer 2 networks kept growing, as we saw in the scaling chapter. And builders kept building. According to one developer report, the total number of monthly active Web3 developers rose 5.4 percent to more than 23,300 over the year despite a near 70 percent drop in crypto prices. 2022 also saw 61,127 new Web3 developers, the most ever recorded. The picture got harder the next year. The number of monthly active crypto developers fell 25 percent in 2023, with newcomers down 53 percent, though seasoned builders showed more resilience. That's a sobering number, and it also tells a story. The people who left were mostly the ones who came for prices. The ones who stayed came for the technology.`,
+          },
+          {
+            type: 'p',
+            content: `If there's one lesson in this chapter, it's a plain one. Almost every collapse in this part had the same root, which was trusting an intermediary with your coins. An exchange, a lender, a company with a nice yield. Mt. Gox did it in 2014, and FTX did it in 2022. The technology was built so you wouldn't have to do that, and a lot of people did it anyway.`,
+          },
+          {
+            type: 'p',
+            content: `Which raises an obvious question. If the trouble keeps coming from places that hold other people's coins, what does it take to hold your own? That's next.`,
+          },
+        ],
       },
       {
         slug: 'self-custody',
         title: 'Self custody',
         summary: 'Your keys, your coins.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Here's something that trips people up about crypto. Your wallet doesn't actually hold your coins. The coins live on the blockchain, as entries in the shared ledger. What the wallet holds is a key, a long secret number that proves you're allowed to move what's assigned to your address. Anyone with access to your private key can access the funds in that account, no matter who they are. Think of a safe deposit box with one key that can't be duplicated or replaced. If you hold it, you hold the contents. If somebody else holds it, you're relying on them.`,
+          },
+          {
+            type: 'p',
+            content: `That's the whole idea behind self custody. It's the thing the earliest chapters promised, money that doesn't need a bank, and it comes with a catch. If you're the bank, nobody else is responsible when something goes wrong.`,
+          },
+          {
+            type: 'p',
+            content: `The lesson got its first big public test in 2014. Mt. Gox, the exchange from the early days, handled over 70 percent of all Bitcoin transactions worldwide by early 2014. On February 7, 2014, it stopped all bitcoin withdrawals, claiming an increase in withdrawals was creating technical problems. Two and a half weeks later the website went offline. It filed for bankruptcy on February 28, 2014, unable to account for some 850,000 bitcoins. That was approximately 7 percent of all bitcoins at the time. The cause is still argued about. Some observers accused the company of fraud, while other commentators said it had the best intentions but was just poorly managed. About 200,000 of the missing coins turned up later in an old wallet. The customers who had trusted it with their coins mostly didn't get them back.`,
+          },
+          {
+            type: 'p',
+            content: `Out of that came a slogan. "Not your keys, not your coins" crystallized across Andreas Antonopoulos's speaking and teaching between roughly 2014 and 2016. After the Bitfinex hack in August 2016, he repeated the call, saying he wanted simple users not to leave money on custodial exchanges. I want to be careful about where exactly the phrase started, since accounts differ on the date and place, but the idea is easy to state. If an exchange holds your keys, what you own is a promise from the exchange. Then came Celsius and FTX, which we covered in the last chapter, and the slogan stopped sounding like an opinion.`,
+          },
+          {
+            type: 'p',
+            content: `So how do you hold your own keys safely? The first answer was hardware. On July 29, 2014, the Trezor Model One launched, introducing the hardware wallet to the world. Its design pattern, offline key storage, recovery seed backups and on-device confirmation before signing, now shows up across much of the hardware wallet market. Picture a calculator that does one job. Your computer asks it to approve a payment, you check the details on its own little screen, and you press a button. The key never leaves the device, so even a computer full of malware can't take it.`,
+          },
+          {
+            type: 'p',
+            content: `The second answer was the seed phrase. Remember how awkward it used to be to back up a wallet? Before mnemonic standards became widespread, wallet backup involved private keys, wallet files, or other implementation-specific formats. BIP39 was introduced in 2013 by Marek Palatinus, Pavol Rusnak, Aaron Voisine and Sean Bowe to standardize a way to turn a wallet's secret into words. The result is a string of 12 to 24 English words, each drawn from a fixed list of 2,048 terms. That phrase can rebuild every address your wallet has ever made, on any compatible wallet. It's the master key, written in plain language.`,
+          },
+          {
+            type: 'p',
+            content: `And that's both the genius and the danger. Whoever has the words has the money. No legitimate support team will ever ask for your seed phrase, and anyone who has it can move your crypto. A website, a chat message or a "verification" form asking you to type it in is a scam. A huge share of crypto theft comes down to this single mistake.`,
+          },
+          {
+            type: 'p',
+            content: `The other danger is losing the words yourself, and the numbers here are sobering, though estimates vary. Chainalysis estimated in 2017 that between 2.78 million and 3.79 million bitcoins were already gone for good. A later estimate put it near 3.7 million, about 20 percent of the supply then in circulation. Other analysts give higher or lower numbers, so treat all of them as rough. The stories behind them are what stick. Programmer Stefan Thomas had only two password guesses left on an encrypted drive holding the keys to 7,002 bitcoin. James Howells's hard drive went into a Welsh landfill in 2013 carrying around 7,500 bitcoin. The numbers differ by source, from 7,500 to 8,000. And when the founder of a Canadian exchange died, he took with him the private keys to around $190 million worth of crypto.`,
+          },
+          {
+            type: 'p',
+            content: `This is where the debate gets interesting, and I think both sides are right about something. The self-custody camp points out that every big exchange collapse hurt people who trusted a middleman. The other camp argues that "not your keys, not your coins" is a poor rule for ordinary people. One writer called it a disaster for adoption, since most people aren't going to be their own bank and a regulated custodian that can reset a password and answer a phone is a real feature. Losing your own keys is permanent, and a failed exchange sometimes pays something back. I'd say it depends on how much you hold, how careful you are, and how much you trust the company in question.`,
+          },
+          {
+            type: 'p',
+            content: `The third answer is to change the design, so that a single lost word list isn't the end. In March 2023, the ERC-4337 EntryPoint contract was deployed to Ethereum Mainnet, and it has since facilitated the creation of over 26 million smart wallets. The idea is called account abstraction, and it turns a wallet into a smart contract, which means it can follow rules you set. That can include pre-approved accounts that can authorize a new device if you lose yours, a feature called social recovery, as well as transfer limits. It also lets keys be stored in the security hardware built into a standard smartphone. Remember the multi-signature wallets DAOs use? This brings that kind of protection to individuals. The aim is to keep the ownership and lose the 24-word cliff.`,
+          },
+          {
+            type: 'p',
+            content: `That brings us to the end of the build out. In a little over a decade, we went from a single coin to a whole stack, with a way to move money, a way to program it, a way to trade it, a way to collect and vote with it, and a way to hold it. We also watched most of it break at least once. What we've built is still unfinished, and the next part is about who shows up to use it. That's where we go next.`,
+          },
+        ],
       },
       // Part 4, Where it's going
       {
