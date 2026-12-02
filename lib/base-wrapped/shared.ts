@@ -81,8 +81,17 @@ export function formatStreak(days: number) {
 
 export const tierName = (tier: Tier) => TIER_NAMES[tier]
 
-export const cardPath = (wallet: string, period: Period) =>
-  `/api/base-wrapped/card?wallet=${encodeURIComponent(wallet)}&period=${period}`
+/** Card images are cached by URL, so the version (computedAt in epoch ms) makes a new lookup load a new image. */
+export function cardPath(wallet: string, period: Period, version?: number) {
+  const path = `/api/base-wrapped/card?wallet=${encodeURIComponent(wallet)}&period=${period}`
+  return version !== undefined && Number.isFinite(version) ? `${path}&v=${version}` : path
+}
+
+/** Epoch milliseconds of a result's computedAt, or undefined when it is missing or invalid. */
+export function cardVersion(result: Pick<WrappedResult, 'computedAt'> | null | undefined) {
+  const version = result?.computedAt ? Date.parse(result.computedAt) : Number.NaN
+  return Number.isFinite(version) ? version : undefined
+}
 
 export const sharePath = (wallet: string, period: Period) =>
   `${BASE_WRAPPED_PATH}/share/${encodeURIComponent(wallet)}/${period}`
