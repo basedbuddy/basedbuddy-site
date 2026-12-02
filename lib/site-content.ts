@@ -209,8 +209,56 @@ export const pieces: Piece[] = [
         slug: 'money-before-money',
         title: 'Money before money',
         summary: 'Barter, gold, and how we got to paper.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Before we talk about Bitcoin, we have to talk about money, because Bitcoin only makes sense once you understand the problem it was built to solve. And that problem is much older than computers.`,
+          },
+          {
+            type: 'p',
+            content: `Let's start at the very beginning. Before there was money, there was trade. You had something I wanted, I had something you wanted, and we swapped. That's barter, and it works fine in a small village where everyone knows everyone.`,
+          },
+          {
+            type: 'p',
+            content: `The trouble shows up fast. Say I have a goat and I need a pair of sandals. The sandal maker doesn't want a goat. He wants bread. So now I have to find a baker who wants a goat, trade for bread, then go back to the sandal maker. Economists call this the double coincidence of wants. In plain English, it means both sides have to want exactly what the other has, at exactly the same time. That almost never happens, and every missed trade is lost time and lost value.`,
+          },
+          {
+            type: 'p',
+            content: `So people did something smart. They picked one thing that everybody agreed was worth having, and they traded in that instead. Shells, salt, cattle, beads, all of them have been used as money somewhere in history. Whatever the item was, it had to do three jobs. It had to work as a way to pay for things, a way to measure what things are worth, and a way to save value for later. Money has always been those three jobs, and every form of money since has been judged on how well it does them.`,
+          },
+          {
+            type: 'p',
+            content: `Not every item did them well. Cattle are valuable, but you can't split a cow to buy a loaf of bread, and the cow can die. Salt is useful, but it dissolves. Shells are easy to carry, but anyone who finds a beach full of them gets rich overnight. A good money has to be easy to carry, easy to divide, hard to fake, and hard to make more of.`,
+          },
+          {
+            type: 'p',
+            content: `That last part matters more than anything else in this book, so hold onto it. Money works when it is scarce. If anyone can make more of it whenever they like, it stops being worth anything.`,
+          },
+          {
+            type: 'p',
+            content: `This is why metals won. Gold and silver don't rust, they split into small pieces and melt back together, they're easy to recognize, and you can't just dig up more whenever you feel like it. Around 600 BCE, the kingdom of Lydia, in what is now Turkey, started stamping metal into standard coins. A stamp from the ruler said the weight and purity were real. That was a big step. You no longer had to weigh and test the metal at every trade. You trusted the stamp.`,
+          },
+          {
+            type: 'p',
+            content: `And that is the moment I want you to notice. The coin was only as good as whoever stamped it. Trust had quietly moved from the metal itself to the person standing behind it.`,
+          },
+          {
+            type: 'p',
+            content: `Carrying heavy coins gets old, though, especially at large amounts. So people found a better way. In China, merchants started leaving their coins with trusted dealers and carrying paper receipts instead. By the early 11th century, during the Song dynasty, the government itself was issuing paper money. Centuries later, European goldsmiths did something similar. People stored their gold with them for safekeeping, and the goldsmith handed back a paper note that could be traded in place of the gold.`,
+          },
+          {
+            type: 'p',
+            content: `Here's where it gets interesting. The goldsmiths noticed that almost nobody came to collect their gold all at once. So they started lending out more notes than they had gold in the vault. That's the seed of modern banking, and it's also the seed of every banking crisis since. A note that promises gold is only as good as the vault behind it, and the vault was never as full as people thought.`,
+          },
+          {
+            type: 'p',
+            content: `Look at where we are. We started with a shell or a piece of metal that had value in itself. We ended up with paper that is only a promise. Each step made money easier to use, and each step also moved the trust further away from you and closer to someone else.`,
+          },
+          {
+            type: 'p',
+            content: `For a long time, governments kept that promise attached to gold. Then, in the twentieth century, they cut the string. How that happened, and what it did to the dollar in your wallet, is the next chapter.`,
+          },
+        ],
       },
       {
         slug: 'fiat-and-why-it-fails',
