@@ -52,26 +52,45 @@ export default async function Page({ params }: Props) {
           <ol className="mt-12 max-w-3xl border-t border-line md:mt-14">
             {piece.chapters.map((chapter, index) => (
               <li key={chapter.slug}>
-                <Link
-                  href={`/writing/${piece.slug}/${chapter.slug}`}
-                  className="group grid grid-cols-[2.5rem_1fr_auto] items-start gap-x-4 border-b border-line py-5 md:grid-cols-[3.5rem_1fr_auto] md:py-6"
-                >
-                  <span className="pt-1 font-mono text-sm tracking-[0.1em] text-brand">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="block">
-                    <span className="block text-xl font-bold tracking-[-0.025em] text-fg transition-colors group-hover:text-brand md:text-2xl">
-                      {chapter.title}
+                {chapter.comingSoon ? (
+                  <div className="grid grid-cols-[2.5rem_1fr_auto] items-start gap-x-4 border-b border-line py-5 md:grid-cols-[3.5rem_1fr_auto] md:py-6">
+                    <span className="pt-1 font-mono text-sm tracking-[0.1em] text-dim">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span className="mt-1 block text-base leading-relaxed text-dim">
-                      {chapter.summary}
+                    <span className="block">
+                      <span className="block text-xl font-bold tracking-[-0.025em] text-dim md:text-2xl">
+                        {chapter.title}
+                      </span>
+                      <span className="mt-1 block text-base leading-relaxed text-dim">
+                        {chapter.summary}
+                      </span>
                     </span>
-                  </span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="mt-1 size-5 shrink-0 text-fg transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
-                  />
-                </Link>
+                    <span className="mt-1.5 shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-dim">
+                      Coming soon
+                    </span>
+                  </div>
+                ) : (
+                  <Link
+                    href={`/writing/${piece.slug}/${chapter.slug}`}
+                    className="group grid grid-cols-[2.5rem_1fr_auto] items-start gap-x-4 border-b border-line py-5 md:grid-cols-[3.5rem_1fr_auto] md:py-6"
+                  >
+                    <span className="pt-1 font-mono text-sm tracking-[0.1em] text-brand">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="block">
+                      <span className="block text-xl font-bold tracking-[-0.025em] text-fg transition-colors group-hover:text-brand md:text-2xl">
+                        {chapter.title}
+                      </span>
+                      <span className="mt-1 block text-base leading-relaxed text-dim">
+                        {chapter.summary}
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="mt-1 size-5 shrink-0 text-fg transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
+                    />
+                  </Link>
+                )}
               </li>
             ))}
           </ol>

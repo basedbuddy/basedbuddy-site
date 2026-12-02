@@ -3,17 +3,19 @@ import { notFound } from 'next/navigation'
 import { Pager } from '@/components/site/pager'
 import { PieceHeader } from '@/components/site/piece-header'
 import { Body } from '@/components/site/rich-text'
-import { getPiece, pieces } from '@/lib/site-content'
+import { type Chapter, getPiece, pieces } from '@/lib/site-content'
 
 type Props = { params: Promise<{ slug: string; chapter: string }> }
 
 export function generateStaticParams() {
   return pieces.flatMap((piece) =>
     piece.type === 'book'
-      ? piece.chapters.map((chapter) => ({
-          slug: piece.slug,
-          chapter: chapter.slug,
-        }))
+      ? piece.chapters
+          .filter((chapter) => !chapter.comingSoon)
+          .map((chapter) => ({
+            slug: piece.slug,
+            chapter: chapter.slug,
+          }))
       : [],
   )
 }
@@ -22,8 +24,15 @@ function find(slug: string, chapterSlug: string) {
   const book = getPiece(slug)
   if (!book || book.type !== 'book') return undefined
   const index = book.chapters.findIndex((entry) => entry.slug === chapterSlug)
-  if (index === -1) return undefined
+  if (index === -1 || book.chapters[index].comingSoon) return undefined
   return { book, index, chapter: book.chapters[index] }
+}
+
+function nearestPublished(chapters: Chapter[], from: number, step: 1 | -1) {
+  for (let i = from + step; i >= 0 && i < chapters.length; i += step) {
+    if (!chapters[i].comingSoon) return chapters[i]
+  }
+  return undefined
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -42,8 +51,8 @@ export default async function Page({ params }: Props) {
   if (!found) notFound()
 
   const { book, index, chapter } = found
-  const previous = book.chapters[index - 1]
-  const next = book.chapters[index + 1]
+  const previous = nearestPublished(book.chapters, index, -1)
+  const next = nearestPublished(book.chapters, index, 1)
 
   return (
     <article className="px-6 pb-16 pt-10 md:px-10 md:pb-24 md:pt-14">
