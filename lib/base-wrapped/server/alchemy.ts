@@ -33,6 +33,7 @@ type AssetTransfer = {
   blockNum?: string
   value?: number | null
   metadata?: { blockTimestamp?: string }
+  rawContract?: { address?: string | null }
 }
 
 type TransfersResult = { transfers?: AssetTransfer[]; pageKey?: string }
@@ -155,6 +156,45 @@ export async function fetchSentTransactions(
   } while (pageKey && pages < MAX_PAGES)
 
   return { transactions, truncated: Boolean(pageKey) }
+}
+
+/** Contracts of ERC20 tokens the wallet sent or received in the period, one page in each direction. */
+export async function fetchTokenContracts(
+  wallet: string,
+  period: Period,
+  counter: CallCounter,
+) {
+  const { fromBlock, toBlock } = blockRange(period)
+  const base = {
+    category: ['erc20'],
+    order: 'desc',
+    maxCount: '0x3e8',
+    withMetadata: false,
+    excludeZeroValue: false,
+    fromBlock,
+    toBlock,
+  }
+  const results = await Promise.all([
+    alchemyRpc<TransfersResult>(
+      'alchemy_getAssetTransfers',
+      [{ ...base, fromAddress: wallet }],
+      counter,
+    ),
+    alchemyRpc<TransfersResult>(
+      'alchemy_getAssetTransfers',
+      [{ ...base, toAddress: wallet }],
+      counter,
+    ),
+  ])
+
+  const contracts = new Set<string>()
+  for (const result of results) {
+    for (const transfer of result.transfers ?? []) {
+      const address = transfer.rawContract?.address
+      if (typeof address === 'string' && address) contracts.add(address.toLowerCase())
+    }
+  }
+  return contracts
 }
 
 /** Unix milliseconds of the wallet's first sent transaction, or null when it has none. */

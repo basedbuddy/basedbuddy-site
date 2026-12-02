@@ -12,8 +12,10 @@ export const LOOKUPS_PER_HOUR = 10
 /** Alchemy compute units. */
 export const DAILY_CREDIT_LIMIT = 800_000
 export const CREDITS_PER_CALL = 120
-/** Six calls: up to five pages plus the first activity lookup. */
-export const ESTIMATED_LOOKUP_CREDITS = 6 * CREDITS_PER_CALL
+/** Up to five pages, one first activity call and two token calls, rounded up to eight calls. */
+export const ESTIMATED_LOOKUP_CREDITS = 8 * CREDITS_PER_CALL
+/** Cached results from older versions had raw contracts in Top Apps, so they count as misses. */
+export const CACHE_SCHEMA_VERSION = 2
 
 export class WrappedError extends Error {
   constructor(
@@ -45,9 +47,11 @@ export async function readCached(
     .maybeSingle()
   if (error) throw error
   if (!data) return null
+  const result = data.result as WrappedResult | null
+  if (result?.schemaVersion !== CACHE_SCHEMA_VERSION) return null
   const age = Date.now() - Date.parse(data.computed_at as string)
   if (freshOnly && !(age < ttlFor(period))) return null
-  return data.result as WrappedResult
+  return result
 }
 
 export async function saveCached(admin: AdminClient, result: WrappedResult) {
@@ -55,7 +59,7 @@ export async function saveCached(admin: AdminClient, result: WrappedResult) {
     {
       wallet: result.wallet,
       period: result.period,
-      result,
+      result: { ...result, schemaVersion: CACHE_SCHEMA_VERSION },
       computed_at: result.computedAt,
     },
     { onConflict: 'wallet,period' },

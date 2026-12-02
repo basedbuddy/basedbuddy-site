@@ -10,6 +10,7 @@ import {
 } from '@/lib/base-iq/server/supabase'
 import { readCached } from '@/lib/base-wrapped/server/lookup'
 import {
+  appsUsedText,
   formatStreak,
   formatTxs,
   isPeriod,
@@ -185,7 +186,7 @@ function WrappedCard({ result }: { result: WrappedResult }) {
           RIGHT_EDGE - 700,
           28,
         )
-      : '-'
+      : appsUsedText(result.distinctApps)
 
   return (
     <>
