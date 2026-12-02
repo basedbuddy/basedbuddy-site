@@ -8,6 +8,7 @@ import {
   AlchemyError,
   fetchFirstActivity,
   fetchSentTransactions,
+  fetchTokenContracts,
   isAlchemyConfigured,
   type CallCounter,
 } from '@/lib/base-wrapped/server/alchemy'
@@ -78,13 +79,14 @@ export async function GET(request: NextRequest) {
       fetched = await Promise.all([
         fetchSentTransactions(wallet, period, counter),
         fetchFirstActivity(wallet, counter),
+        fetchTokenContracts(wallet, period, counter),
       ])
     } finally {
       await addCredits(admin, counter.calls * CREDITS_PER_CALL)
     }
-    const [{ transactions, truncated }, firstActivity] = fetched
+    const [{ transactions, truncated }, firstActivity, tokenContracts] = fetched
 
-    const stats = computeStats(wallet, period, transactions)
+    const stats = computeStats(wallet, period, transactions, tokenContracts)
     if (stats.totalTxs === 0) {
       const empty: NoActivityResult = { wallet, period, noActivity: true }
       return NextResponse.json(empty, { headers: noStore })

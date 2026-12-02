@@ -1,7 +1,7 @@
 import 'server-only'
 
-import { KNOWN_APPS } from '../known-apps'
-import { shortAddress, type Period, type TopApp } from '../shared'
+import { IGNORED_ADDRESSES, KNOWN_APPS } from '../known-apps'
+import type { Period, TopApp } from '../shared'
 import { tierFor, type Tier } from '../tiers'
 import type { WalletTx } from './alchemy'
 
@@ -63,6 +63,7 @@ export function computeStats(
   wallet: string,
   period: Period,
   transactions: WalletTx[],
+  tokenContracts: ReadonlySet<string>,
 ): ComputedStats {
   const { start, end } = periodRange(period)
   const inPeriod = transactions.filter((tx) => {
@@ -78,7 +79,9 @@ export function computeStats(
 
   const days = new Set<string>()
   const months = new Map<string, number>()
-  const apps = new Map<string, TopApp>()
+  // Keyed by display name for known apps so the Uniswap and OpenSea addresses each count once.
+  const apps = new Set<string>()
+  const namedApps = new Map<string, TopApp>()
 
   for (const tx of inPeriod) {
     const day = dayKey(Date.parse(tx.timestamp))
@@ -88,15 +91,18 @@ export function computeStats(
 
     const address = tx.to
     if (!address || address === wallet) continue
+    // Token approvals are zero value calls to token contracts, so tokens are never apps.
+    if (IGNORED_ADDRESSES.has(address) || tokenContracts.has(address)) continue
     const knownName = KNOWN_APPS[address]
     if (!knownName && !zeroValueTargets.has(address)) continue
 
-    const key = knownName ?? address
-    const app = apps.get(key)
+    apps.add(knownName ?? address)
+    if (!knownName) continue
+    const app = namedApps.get(knownName)
     if (app) {
       app.count += 1
     } else {
-      apps.set(key, { address, label: knownName ?? shortAddress(address), count: 1 })
+      namedApps.set(knownName, { address, label: knownName, count: 1 })
     }
   }
 
@@ -115,7 +121,7 @@ export function computeStats(
     activeDays,
     longestStreak: longestRun([...days]),
     busiestMonth: busiestKey ? monthLabel(busiestKey, period === 'all') : null,
-    topApps: [...apps.values()].sort((a, b) => b.count - a.count).slice(0, 3),
+    topApps: [...namedApps.values()].sort((a, b) => b.count - a.count).slice(0, 3),
     distinctApps,
     tier: tierFor(activeDays, distinctApps, period === 'all'),
   }

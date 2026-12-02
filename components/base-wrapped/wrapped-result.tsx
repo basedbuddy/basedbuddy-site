@@ -11,6 +11,7 @@ import {
   sharePath,
   shortAddress,
   tierName,
+  topAppsText,
   tweetUrl,
   type WrappedResult,
 } from '@/lib/base-wrapped/shared'
@@ -43,7 +44,7 @@ export function WrappedResultView({
     fetch(share, { credentials: 'omit' }).catch(() => {})
   }, [card, share])
 
-  const apps = result.topApps.map((app) => app.label).join(', ') || '-'
+  const apps = topAppsText(result)
 
   return (
     <div className="mt-10 max-w-4xl animate-fade-in">

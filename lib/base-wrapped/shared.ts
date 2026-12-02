@@ -41,6 +41,20 @@ export type WrappedResult = {
   tier: Tier
   truncated: boolean
   computedAt: string
+  schemaVersion?: number
+}
+
+/** Shown in the Top Apps slot when the wallet used no named apps. */
+export function appsUsedText(distinctApps: number) {
+  if (distinctApps <= 0) return 'None yet'
+  return distinctApps === 1 ? '1 app used' : `${distinctApps} apps used`
+}
+
+/** Top Apps text for the stats grid: named apps only, never raw addresses. */
+export function topAppsText(result: Pick<WrappedResult, 'topApps' | 'distinctApps'>) {
+  return result.topApps.length > 0
+    ? result.topApps.map((app) => app.label).join(', ')
+    : appsUsedText(result.distinctApps)
 }
 
 export type NoActivityResult = {
