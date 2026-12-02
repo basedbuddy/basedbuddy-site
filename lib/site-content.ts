@@ -450,29 +450,265 @@ export const pieces: Piece[] = [
         slug: 'before-bitcoin',
         title: 'Before Bitcoin',
         summary: 'The cypherpunks and the failed attempts at digital money.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Here's something that surprises a lot of people. Bitcoin wasn't the first attempt at digital money. It wasn't the second, and it wasn't the tenth. People had been trying to build it for decades, and almost every attempt failed. Bitcoin only worked because it learned from all of them.`,
+          },
+          {
+            type: 'p',
+            content: `So let's meet the people who tried first.`,
+          },
+          {
+            type: 'p',
+            content: `The story starts in late 1992, in the San Francisco Bay Area. Three men named Eric Hughes, Timothy May and John Gilmore founded a small group that met monthly at Gilmore's company. These weren't politicians or bankers. They were cryptographers, programmers and privacy activists who were worried about where the internet was heading. At the first meeting, they spent the afternoon playing a role playing "Crypto Game," acting out things like anonymous remailers and digital money. Think about that for a second. In 1992, before most people had even heard of the web, a room full of people was pretending to use digital cash.`,
+          },
+          {
+            type: 'p',
+            content: `They called themselves cypherpunks, and a mailing list followed. By 1994 it had 700 subscribers. The core idea was simple. Eric Hughes wrote in 1993 that privacy is necessary for an open society in the electronic age, and that cypherpunks were dedicated to building anonymous systems, including electronic money. Their motto summed up their whole attitude: cypherpunks write code. They didn't want to argue about privacy. They wanted to build the tools.`,
+          },
+          {
+            type: 'p',
+            content: `One of their heroes was a cryptographer named David Chaum. In the early 1980s, he came up with a way to make digital cash that was private, so nobody could trace who paid whom. He turned the idea into a company called DigiCash and a system called ecash, which one US bank offered to its customers from 1995 to 1998. By every account, the technology was brilliant.`,
+          },
+          {
+            type: 'p',
+            content: `And almost nobody used it. After a three year trial, the system had signed up merely 5,000 customers. DigiCash declared bankruptcy in 1998. Chaum later explained that as the web grew, the average user cared less about privacy, and it was hard to explain why it mattered. Great tech, wrong time, and a company that was just one more centralized middleman.`,
+          },
+          {
+            type: 'p',
+            content: `That last part matters. Another attempt, e-gold, shows the same problem from a different angle. It launched in 1996 and let people make payments in grams of gold, and by 2009 it had grown to five million accounts. People actually used it, which was more than ecash could say. But it ran through a single company. In 2007, the US Department of Justice indicted its owners, and in 2009, just as Bitcoin was taking off, the founder had to close shop. Remember what we said in the last chapter. One company in the middle is a single point of failure. E-gold proved it.`,
+          },
+          {
+            type: 'p',
+            content: `While those companies rose and fell, other cypherpunks were working on the missing pieces behind the scenes, and they were thinking about the problem differently. They weren't trying to build a company. They were trying to build ideas.`,
+          },
+          {
+            type: 'p',
+            content: `In 1997, a British cryptographer named Adam Back introduced Hashcash, a system to stop email spam. The trick was that to send an email, your computer first had to do a small amount of work, easy for a normal user and expensive for a spammer sending thousands. That idea, proving that you did real work, would later become the heart of Bitcoin mining.`,
+          },
+          {
+            type: 'p',
+            content: `In 1998, a computer engineer named Wei Dai published b-money, a proposal for an anonymous, distributed electronic cash system where everyone on the network helps keep the records. Around the same time, Nick Szabo proposed bit gold, which took the idea of making digital money scarce. Neither one was ever built into a working system. B-money never developed beyond the whitepaper stage.`,
+          },
+          {
+            type: 'p',
+            content: `So by the early 2000s, the pieces were scattered across the cypherpunk world. Private digital cash from Chaum. Proof of work from Back. A shared ledger from Dai. Scarcity from Szabo. Each person had solved a part. But nobody had put them together in a way that worked, and one big problem still stood in the way. How do you stop someone from spending the same digital coin twice, without a company in the middle to check?`,
+          },
+          {
+            type: 'p',
+            content: `That problem is called double spending, and it's the reason digital money kept needing a central referee. Anything digital can be copied, and a copy of money is counterfeiting.`,
+          },
+          {
+            type: 'p',
+            content: `I want you to hold onto this idea, because it explains why Bitcoin was such a big deal. It didn't invent privacy, or proof of work, or digital signatures, or shared ledgers. It found a way to combine all of them so that strangers could agree on who owns what without trusting anyone. That's the breakthrough, and it came from someone who read these old papers carefully. In fact, the Bitcoin whitepaper itself references Wei Dai's b-money and Adam Back's Hashcash.`,
+          },
+          {
+            type: 'p',
+            content: `Who was that person? Nobody knows for sure, and that's where we go next.`,
+          },
+        ],
       },
       {
         slug: 'the-whitepaper-and-the-genesis-block',
         title: 'The whitepaper and the genesis block',
         summary: 'Satoshi, 2008 and 2009.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `It's Halloween 2008, and the financial world is on fire. Lehman Brothers has collapsed. Banks are being bailed out. Millions of people are watching their homes and savings get caught in a mess they had nothing to do with.`,
+          },
+          {
+            type: 'p',
+            content: `That afternoon, a little after 2 p.m. Eastern, an email lands on a mailing list for cryptographers. The sender calls himself Satoshi Nakamoto. He says he's been working on a new electronic cash system that's fully peer to peer, with no trusted third party. Attached is a link to a paper, just nine pages long, titled "Bitcoin: A Peer-to-Peer Electronic Cash System."`,
+          },
+          {
+            type: 'p',
+            content: `Now think back to Chapter 5. Everyone before him had solved a piece of the puzzle, and nobody had solved double spending without a referee in the middle. This paper claimed to do exactly that. Instead of a bank deciding which payments are real, the network itself would decide. Every participant would keep a copy of the same record. Adding to that record would require real computing work, the same proof of work idea Adam Back used in Hashcash. And the longest chain of work would be treated as the truth. Honest participants would outnumber cheaters, because honesty paid better than cheating.`,
+          },
+          {
+            type: 'p',
+            content: `Here's the part I like most. The reaction wasn't a parade. The first reply came two days later, and it was polite but skeptical. The writer said the world very much needed a system like this, but he didn't think the proposal would scale to the size required. That's a fair point, and it's a debate that has run for the whole life of Bitcoin. In fact, we'll see versions of it again when we get to Ethereum and Layer 2s. A brilliant idea showed up with a skeptic in the first row, which is exactly how it should go.`,
+          },
+          {
+            type: 'p',
+            content: `About two months later, on January 3, 2009, Satoshi mined the first block. It's called the genesis block, and it's block zero. Inside it, he tucked a short message, a headline from that day's edition of The Times of London: "Chancellor on brink of second bailout for banks."`,
+          },
+          {
+            type: 'p',
+            content: `People read that line in two ways, and both are reasonable. One camp says it's a statement. Bitcoin was built as an answer to a system that kept needing rescues. The other camp says it's simply a timestamp, proof that the block couldn't have been created before that date, since nobody could know the headline in advance. Satoshi never explained it, so you can decide for yourself. I think it's probably a bit of both.`,
+          },
+          {
+            type: 'p',
+            content: `A few days later, the software was released to the public, and this is where my favorite part of the story begins. A cryptographer named Hal Finney, someone who had been part of the cypherpunk world for years, was the first person to respond on the mailing list. He downloaded the software and ran it. Then he posted two words: "Running bitcoin."`,
+          },
+          {
+            type: 'p',
+            content: `Picture it. The whole Bitcoin network at that moment was basically Satoshi's computer and Hal's computer, two people in two different places, running software that nobody else on Earth was using.`,
+          },
+          {
+            type: 'p',
+            content: `On January 12, Satoshi sent Hal 10 bitcoin. It was the first transaction ever between two people on the network. It was recorded in block 170, and by every account it was a test. Hal later described it simply, saying Satoshi sent him ten coins as a test. For the next several days, they traded emails. Hal reported bugs, and Satoshi fixed them. That's it. No launch party, no press release, no price. Two programmers quietly checking that the thing worked.`,
+          },
+          {
+            type: 'p',
+            content: `I find that moving, because it shows what Bitcoin really was at the start. It wasn't an investment or a movement. It was an experiment that two people were trying to make work. Hal went on to mine bitcoin himself, and he's remembered as one of the earliest believers in it.`,
+          },
+          {
+            type: 'p',
+            content: `Satoshi stayed involved for another couple of years, writing code and answering questions. Then the posts got fewer. His last public forum post was in December 2010. In April 2011, he sent a private email saying he'd moved on to other things and that the project was in good hands with Gavin Andresen and everyone else. That's the last anyone heard of him.`,
+          },
+          {
+            type: 'p',
+            content: `So who was Satoshi? The honest answer is that nobody knows. The name could be one person or several. Over the years, plenty of people have been suggested, and a few have claimed it, but nothing has ever been proven. Estimates suggest he mined around a million bitcoin in the early days, and those coins have sat untouched, as far as anyone can tell.`,
+          },
+          {
+            type: 'p',
+            content: `And that might be the smartest design choice of all. With no founder to follow, no CEO to call, and no face to blame, Bitcoin had to stand on the rules alone. Nobody could change them by asking nicely.`,
+          },
+          {
+            type: 'p',
+            content: `But a network that two people run isn't money yet. Money needs people who agree it's worth something. Next, we'll look at the first time that happened, and it involved a pizza.`,
+          },
+        ],
       },
       {
         slug: 'early-days',
         title: 'Early days',
         summary: 'Pizza day, Mt. Gox, Silk Road, and the first hard lessons.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Here's a question I find fun. What is a bitcoin worth when nobody has ever bought one?`,
+          },
+          {
+            type: 'p',
+            content: `For the first nine months, the honest answer was nothing. There was no market and no price. Then, on October 5, 2009, a site called New Liberty Standard published the first exchange rate for Bitcoin against the US dollar, based on the cost of the electricity needed to mine one bitcoin. One dollar bought 1,309.03 bitcoin. That works out to less than a tenth of a cent each. A week later, an early developer named Martti Malmi sold 5,050 bitcoin for $5.02, with PayPal handling the dollar side.`,
+          },
+          {
+            type: 'p',
+            content: `Notice what the price was built on. It wasn't hype or a story. It was the cost of power, the real work behind each coin, which fits the proof of work idea from Chapter 6.`,
+          },
+          {
+            type: 'p',
+            content: `In those days, mining was something you could do at home. The first miners used ordinary multi-core computer processors. Then in October 2010, code for mining with graphics cards was released to the public, and the race for computing power began. It would keep escalating for years, and we'll see where it led in a later chapter.`,
+          },
+          {
+            type: 'p',
+            content: `But the moment everyone remembers happened a few months before that, in May 2010.`,
+          },
+          {
+            type: 'p',
+            content: `A programmer in Florida named Laszlo Hanyecz wanted to find out whether bitcoin could buy something real. On May 18, 2010, he posted an offer on the Bitcointalk forum: 10,000 bitcoin for pizza. For a few days, nobody bit. Then someone took him up on it, and two Papa John's pizzas were delivered. They were supplied by a forum member named Jeremy Sturdivant. Hanyecz posted a photo and reported that he had successfully traded 10,000 bitcoin for pizza. At the time, those coins were worth about $41.`,
+          },
+          {
+            type: 'p',
+            content: `Today, May 22 is celebrated as Bitcoin Pizza Day, and people love to joke that it was the most expensive pizza in history. And sure, by today's prices it was. But I think that framing misses the point. Before that day, bitcoin was a number on a screen that cryptographers traded among themselves. After it, someone had turned it into dinner. It was proof that strangers could agree it had value and trade it for something in the physical world. Hanyecz himself has said, in a quote from Bitcoin Magazine, "But if I hadn't done that, maybe Bitcoin wouldn't have become so popular." You can decide how much credit he deserves, but nobody can say it didn't matter.`,
+          },
+          {
+            type: 'p',
+            content: `The real world started to arrive in other ways, too. The first exchange, Bitcoin Market, launched in February 2010. Then came one you may have heard of. Mt. Gox began as a site for trading Magic: The Gathering cards and was turned into a bitcoin exchange in 2010. It was sold to Mark Karpelès in March 2011 and handled over 70 percent of all bitcoin transactions by early 2013.`,
+          },
+          {
+            type: 'p',
+            content: `Hold that thought, because it comes back. We'll get to what happened to Mt. Gox shortly.`,
+          },
+          {
+            type: 'p',
+            content: `In February 2011, another milestone arrived. On February 9, one bitcoin traded for one US dollar on Mt. Gox. It was mostly symbolic, and it didn't last. The price fell back to under 70 cents by early April. That up and down pattern became a feature of Bitcoin's life, and it surprised no one who'd been watching since the pizza.`,
+          },
+          {
+            type: 'p',
+            content: `That same year brought the less comfortable part of the story. Silk Road, an online black market best known for illegal drugs, launched in 2011 with Bitcoin as a payment option, and the FBI shut it down in 2013, seizing its bitcoin. I'm not going to dress that up. Critics pointed to it as proof that Bitcoin served criminals, and the early press coverage leaned hard on that angle. Defenders answered that cash has always been the tool of choice for crime, and that a technology shouldn't be judged by its worst early users. Both sides had a point. What's clear is that it gave Bitcoin attention, and a reputation it spent years trying to shake.`,
+          },
+          {
+            type: 'p',
+            content: `Meanwhile, the supply rules were running exactly as designed. The reward for mining a block is cut in half about every four years until the supply cap of 21 million is reached. The first halving, on November 28, 2012, cut the reward from 50 bitcoin to 25. Nobody voted on that or announced it. The code just did it. That's what a rule without a boss looks like.`,
+          },
+          {
+            type: 'p',
+            content: `Then Mt. Gox fell. In 2014 it collapsed after a security breach, with a loss of around 850,000 bitcoin. It's worth being clear about what failed. It wasn't Bitcoin itself. The network kept running, block after block, without missing a beat. What broke was a company that held other people's coins. It was the same lesson from Chapters 4 and 5, one company in the middle and one point of failure, showing up in a new form. We'll come back to it when we talk about self custody.`,
+          },
+          {
+            type: 'p',
+            content: `So by the early 2010s, Bitcoin had a price, a first real purchase, exchanges, miners, critics and a first crisis. I keep saying "blocks" and "the chain" as if we all know what those are. Next, we'll slow down and see how it actually works.`,
+          },
+        ],
       },
       {
         slug: 'how-blockchain-actually-works',
         title: 'How blockchain actually works',
         summary: "Blocks, consensus, and why you can't fake it.",
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `I've been saying "blocks" and "the chain" for seven chapters now, so let's slow down and open the hood. The easiest way to understand it is to follow one payment. Say you want to send some bitcoin to a friend.`,
+          },
+          { type: 'h2', content: `Step one: you prove it's you.` },
+          {
+            type: 'p',
+            content: `There's no username and password at a bank here. Instead, you have a pair of keys, one private and one public. Think of the public key as your mailbox, which anyone can drop money into. The private key is what lets you open it and spend. Back in the whitepaper, Satoshi described an electronic coin as a chain of digital signatures, where each owner transfers the coin to the next by signing it, and the person receiving can verify those signatures to check the chain of ownership. You sign the payment with your private key, and anyone can check the signature without ever seeing the key itself. That's the first trick. It proves you're the owner without revealing your secret.`,
+          },
+          { type: 'h2', content: `Step two: the network checks your work.` },
+          {
+            type: 'p',
+            content: `Your signed payment gets broadcast to the network, and computers called nodes check it. Full nodes independently verify every transaction and block, enforcing rules like signature validity and double spend checks. Is the signature real? Do you actually own those coins? Have you already spent them? If anything fails, the payment is thrown out.`,
+          },
+          { type: 'h2', content: `Step three: payments get bundled into a block.` },
+          {
+            type: 'p',
+            content: `Valid payments wait in line, then get grouped into a batch called a block. A new block arrives about every ten minutes, so roughly six an hour.`,
+          },
+          {
+            type: 'p',
+            content: `Now comes the part that makes it a chain, and for that, I need to explain hashing.`,
+          },
+          { type: 'h2', content: `The fingerprint machine.` },
+          {
+            type: 'p',
+            content: `A hash function takes any data and turns it into a short, fixed length fingerprint. SHA-256, the one Bitcoin uses, produces a 64 character result no matter how big the input is. Two properties matter. First, it's one way: you can easily go from the data to the fingerprint, but you can't go backward. Second, it's wildly sensitive. Change even one tiny thing, like adding a comma, and the entire output changes dramatically. So the fingerprint of "Pay Sam 1" looks nothing like the fingerprint of "Pay Sam 2."`,
+          },
+          { type: 'h2', content: `How blocks link together.` },
+          {
+            type: 'p',
+            content: `Every block has a header, a kind of summary label. It holds the version, the previous block, a summary of all the transactions, a timestamp, the difficulty target and a number called the nonce. The important one is the previous block field. It contains the hash of the previous block's header, which means no earlier block can be changed without also changing this one.`,
+          },
+          {
+            type: 'p',
+            content: `Picture a stack of sealed envelopes. Each one has the fingerprint of the one before it written inside. If someone secretly alters an old envelope, its fingerprint changes, which breaks the envelope after it, then the one after that, all the way up the stack. Everyone would see the break right away. That's the whole idea behind "immutable." Nothing is literally impossible to change. It's just that changing it is obvious and expensive.`,
+          },
+          { type: 'h2', content: `Step four: mining, and why it costs real work.` },
+          {
+            type: 'p',
+            content: `But if building a block were free, an attacker could rebuild the whole stack quickly. That's where proof of work comes in, the idea borrowed from Hashcash back in Chapter 5. To add a block, a miner has to find a nonce that makes the block's fingerprint fall below a target. There's no shortcut. Miners keep changing the nonce, a counter in the header, until they find a valid result. It's basically a lottery where more computing power means more tickets. But checking a winner is easy. Anyone can run one hash and confirm it.`,
+          },
+          {
+            type: 'p',
+            content: `The network also keeps the pace steady. The difficulty is adjusted every 2,016 blocks, about two weeks, to keep the average block time near ten minutes. More miners join, the puzzle gets harder. Miners leave, it gets easier.`,
+          },
+          { type: 'h2', content: `Step five: which chain is the truth?` },
+          {
+            type: 'p',
+            content: `Sometimes two miners find a block at nearly the same time, and the network briefly has two versions. The rule for settling it is simple. The majority decision is the longest chain, the one with the most proof of work invested in it. Honest nodes keep building on the longest chain, and the other one fades away. This is also why rewriting history is so hard. Once the work has been done, a block can't be changed without redoing it, and that includes redoing every block after it. An attacker would have to outwork the entire honest network. That's the famous "51 percent" idea. If nobody cooperating controls the majority of the computing power, the honest chain always stays ahead.`,
+          },
+          { type: 'h2', content: `Who's really in charge?` },
+          {
+            type: 'p',
+            content: `Here's a distinction people often miss. Miners and nodes are different jobs. Miners propose blocks. Nodes are the check on them, and if miners tried to break the rules, nodes would reject their blocks. And running a node isn't reserved for big companies. It requires only an inexpensive computer with a broadband connection and a few hundred gigabytes of storage. There are more than 10,000 publicly reachable full nodes, plus more running privately.`,
+          },
+          {
+            type: 'p',
+            content: `I want to be fair here, because the system isn't perfect. Critics point out that most miners now join large pools, which concentrates a lot of mining power in a few hands. Defenders reply that pools don't control the rules, since nodes do, and that miners can leave a pool whenever they want. People also debate how much energy proof of work uses. That's a real conversation, and we'll see how another network approached it when we get to Ethereum.`,
+          },
+          {
+            type: 'p',
+            content: `So that's the whole machine. Keys prove ownership. Nodes check the rules. Blocks bundle payments. Hashes link the blocks into a chain. Proof of work makes rewriting the chain too costly to be worth it. And the longest chain settles disagreements. No bank, no referee, just rules everyone can verify.`,
+          },
+          {
+            type: 'p',
+            content: `That wraps up Part 2. We've gone from the idea, to the people, to the code. But Bitcoin does one thing, and it does it on purpose: it moves money. What if a blockchain could do more than that? What if it could run programs? That's where Part 3 begins.`,
+          },
+        ],
       },
       // Part 3, The build out
       {
