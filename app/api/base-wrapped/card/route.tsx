@@ -301,6 +301,7 @@ function WrappedCard({ result }: { result: WrappedResult }) {
 }
 
 export async function GET(request: NextRequest) {
+  // The v parameter only busts caches, so the lookup reads just wallet and period.
   const params = request.nextUrl.searchParams
   const [result, geistBold, geistMedium, geistRegular] = await Promise.all([
     loadResult(params.get('wallet'), params.get('period')),

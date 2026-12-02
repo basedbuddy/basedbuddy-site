@@ -5,6 +5,7 @@ import { BrandIcon } from '@/components/site/brand-icons'
 import {
   TRUNCATED_LIMIT,
   cardPath,
+  cardVersion,
   formatStreak,
   formatTxs,
   periodLabel,
@@ -34,7 +35,7 @@ export function WrappedResultView({
   result: WrappedResult
   onReset: () => void
 }) {
-  const card = cardPath(result.wallet, result.period)
+  const card = cardPath(result.wallet, result.period, cardVersion(result))
   const share = sharePath(result.wallet, result.period)
 
   useEffect(() => {
