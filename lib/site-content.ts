@@ -264,22 +264,186 @@ export const pieces: Piece[] = [
         slug: 'fiat-and-why-it-fails',
         title: 'Fiat and why it fails',
         summary: 'Printing, inflation, and what a dollar buys over time.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `At the end of the last chapter, we were at the point where money had become a promise. A note in your pocket said you could trade it for gold. For a long time, that promise held, because the government had to keep real gold in a vault to back it up.`,
+          },
+          {
+            type: 'p',
+            content: `Let's talk about what happened when that promise went away.`,
+          },
+          {
+            type: 'p',
+            content: `After World War II, forty-four countries met in Bretton Woods, New Hampshire, and agreed on a system built around the dollar. The dollar was fixed to gold at $35 an ounce, and other currencies were fixed to the dollar. That meant the whole world's money was tied to gold through one currency, and the United States had to keep enough gold behind its dollars to honor that.`,
+          },
+          {
+            type: 'p',
+            content: `It didn't last. The country was spending heavily, including on a war overseas, and other nations started asking for gold in exchange for the dollars they held. On August 15, 1971, President Nixon announced a new economic policy that marked the beginning of the end for Bretton Woods. The most important piece was that the government would no longer cash in foreign held dollars for gold. The string was cut.`,
+          },
+          {
+            type: 'p',
+            content: `From that day on, the dollar became what we now call fiat money. The word comes from Latin and means "let it be done." A fiat currency has value for one reason only. The government says it does, and enough people go along with it. There's no gold behind it, no vault, no limit except the one the people running the system choose for themselves.`,
+          },
+          {
+            type: 'p',
+            content: `Think about what that means. Remember the lesson from Chapter 1? Money works because it's scarce. Fiat money has no built in scarcity. Someone decides how much gets made, and that someone also has to pay bills.`,
+          },
+          {
+            type: 'p',
+            content: `I want to be fair here. Governments and central banks have reasons for the system. Being able to expand the money supply lets them respond to a crisis fast, and most of them aim for a small, steady amount of inflation on purpose. Supporters say that flexibility is a feature. That's the case for fiat, and it's worth knowing.`,
+          },
+          {
+            type: 'p',
+            content: `But look at what a small, steady amount of inflation does over decades. Something that cost $1 in 1971 costs about $8.25 today. Put another way, a dollar today buys only about 12 percent of what it could buy back then, which means the dollar has lost roughly 88 percent of its value. Nobody voted for that. It happened slowly, a few percent a year, which is exactly why most people never notice it as a single event.`,
+          },
+          {
+            type: 'p',
+            content: `That's the quiet problem. Inflation works like a tax you never see on a bill. If you save money, it shrinks. If you hold cash, it shrinks. The people who benefit are the ones who get new money first, and the people who suffer are the ones who get it last, usually the ones living on a paycheck or a savings account. Economists have a name for this, the Cantillon effect, after an eighteenth century thinker who noticed that newly created money doesn't spread evenly. It lands somewhere first and pushes prices up as it moves outward.`,
+          },
+          {
+            type: 'p',
+            content: `Then there's the loud version of the problem, which is hyperinflation. When a government decides printing is easier than any other way to pay its debts, things can spiral. Germany in the early 1920s is the classic case. The new government owed massive reparations, and it chose to print more money to pay them. The more it printed, the less each mark was worth, so it printed even more. At its peak in October 1923, inflation hit about 29,500 percent in a single month, and prices were doubling roughly every 3.7 days. Workers were paid twice a day and ran to the stores to spend it before it lost value. Savings built over a lifetime were wiped out almost overnight.`,
+          },
+          {
+            type: 'p',
+            content: `Germany isn't alone. History has plenty of paper currencies that ended this way, in different places and different centuries. The details change, but the pattern doesn't. When one group controls the money supply and has a reason to expand it, the temptation is always there.`,
+          },
+          {
+            type: 'p',
+            content: `So why does fiat fail? It doesn't always collapse in a dramatic way. Most of the time it just leaks. But the design depends on trust in the people who run it, and every part of the system, the printing, the interest rates, the rules, is decided by a small group of people you can't remove and can't audit in real time.`,
+          },
+          {
+            type: 'p',
+            content: `That's the idea I want you to take into the next chapter. Fiat doesn't fail because the people running it are evil. It fails because it asks everyone to trust a system where the rules can change without their say. And that trust doesn't only run through the printing press. It runs through banks, payment companies and middlemen, and that's what's next.`,
+          },
+        ],
       },
       {
         slug: 'the-broken-financial-system',
         title: 'The broken financial system',
         summary: 'Banks, middlemen, fees, delays, and who gets left out.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `In the last chapter, we looked at the money itself. Now let's look at the system that moves it around, because that's where most people actually feel the problem.`,
+          },
+          {
+            type: 'p',
+            content: `Think about what happens when you send money to someone. It feels simple. You tap a button, and it's gone. But behind that button is a chain of banks, processors and networks, and every link in the chain wants a cut, a delay, or both.`,
+          },
+          {
+            type: 'p',
+            content: `Start with the cost. The World Bank tracks what it costs to send money across borders, and globally, the average is about 6.4 percent of the amount sent. Picture a man named Luis who works construction in Texas and sends $200 home to his mother every other Friday. At that average rate, roughly $13 disappears each time, skimmed off a little at a time by the companies in the middle. Over a year of paychecks, that adds up to real money from a family that needs every dollar. The G20 has set a goal of getting the average down to 3 percent by 2030. After years of effort, it's still more than double that.`,
+          },
+          {
+            type: 'p',
+            content: `Then there's the speed. Money moves at the speed of the slowest bank in the chain. According to the Financial Stability Board's latest report, just 59.8 percent of retail cross border payments reached the recipient within a day, and that figure had gone backwards since 2023. In a world where I can send a video to the other side of the planet in a second, my money still needs business days.`,
+          },
+          {
+            type: 'p',
+            content: `And then there's the part that costs people the most, which is who gets left out entirely. The World Bank's latest Global Findex data says about 1.3 billion adults still don't have a bank account. The reasons they gave most often were lack of money, distance to the nearest financial institution, and not having the right documents. A system that requires you to already have money, live near a branch and carry the right paperwork is a system that works best for people who need it least.`,
+          },
+          {
+            type: 'p',
+            content: `Now let's talk about the part that isn't about fees or speed. It's about trust.`,
+          },
+          {
+            type: 'p',
+            content: `Remember the goldsmiths from Chapter 1, who lent out more notes than they had gold? Modern banks work on the same principle, just at a much bigger scale. When you deposit money, the bank doesn't keep it in a drawer with your name on it. It lends most of it out and keeps a fraction on hand, betting that everyone won't ask for their money at the same time.`,
+          },
+          {
+            type: 'p',
+            content: `Most days, that bet pays off. Then one day it doesn't. In March 2023, Silicon Valley Bank collapsed. Depositors tried to pull as much as $42 billion out of the bank in a single day. The previous largest bank run in modern US history, at Washington Mutual in 2008, totaled $16.7 billion over ten days. And of the deposits SVB held, an estimated 86.4 percent were uninsured. The money people believed was sitting safely in an account turned out to be a promise, and the promise ran out of time.`,
+          },
+          {
+            type: 'p',
+            content: `In 2008, it was worse, and the response made the problem even clearer. When the biggest banks got into trouble, the public stepped in to rescue them. The people who took the risks kept the upside when things went well, and the public covered the downside when they didn't. That's what happens when a few large institutions sit at the center of everything. They become too important to be allowed to fail.`,
+          },
+          {
+            type: 'p',
+            content: `Put all of this together and you get a pattern. The system is slow because it relies on many middlemen who each hold a piece. It's expensive because every middleman charges. It's closed because access depends on permission. And it's fragile because it runs on trust in institutions that can fail, make mistakes, or change the rules.`,
+          },
+          {
+            type: 'p',
+            content: `None of this means banks are evil, and a lot of good people work in them. It means the design has built in costs. Every time money moves, someone in the middle has to approve it, record it and take a fee.`,
+          },
+          {
+            type: 'p',
+            content: `Now picture removing the middle. A network where anyone with a phone can hold their own money, send it to anyone anywhere at any hour of the day, and settle it in minutes instead of days. No branch, no paperwork, no permission slip. The rules are written in code that everyone can read, and nobody has to take anybody's word for it. That's what this book is about, and over the next chapters we'll look at how it came to exist, how it works, and where it still falls short, because it does have tradeoffs.`,
+          },
+          {
+            type: 'p',
+            content: `But first, we have to answer a more basic question. Who should be in charge of money in the first place? That's the question behind centralized versus decentralized, and it's where we go next.`,
+          },
+        ],
       },
       {
         slug: 'centralized-vs-decentralized',
         title: 'Centralized vs decentralized',
         summary: 'Who holds the power, and what happens when they fail.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `We ended the last chapter on a question. Who should be in charge of money? To answer it, we need two words you'll see all through this book, centralized and decentralized. They sound technical, but the idea is simple.`,
+          },
+          {
+            type: 'p',
+            content: `A centralized system has one person or organization in the middle. That middle is in charge. It keeps the records, makes the rules, and decides who gets in. Your bank is centralized. So is the company that runs your favorite app, and so is the government that prints your currency.`,
+          },
+          {
+            type: 'p',
+            content: `A decentralized system has no middle. The records are shared among many participants, and the rules are enforced by the network itself, not by any single boss.`,
+          },
+          {
+            type: 'p',
+            content: `Here's the easiest way to picture it. Imagine a small town where everyone trades with each other. In the first version, there's one person, call her the town clerk, who keeps a notebook recording who owes whom. If you pay your neighbor, the clerk updates the notebook. It works well. It's fast, it's simple, and if there's a dispute, you know who to go to.`,
+          },
+          {
+            type: 'p',
+            content: `But think about what the clerk can do. She can make a mistake. She can lose the notebook in a fire. She can change a number when no one's looking, favor her friends, or refuse to record a payment she doesn't like. Everyone in town has to simply trust her.`,
+          },
+          {
+            type: 'p',
+            content: `Now picture a second version. There's no clerk. Instead, every household keeps its own copy of the notebook, and when a payment happens, everyone updates their copy at the same time. If one household tries to cheat and change a number, everyone else's copies disagree, and the cheater gets outvoted. Nobody needs to trust a single person, because the town as a whole acts as the record keeper.`,
+          },
+          {
+            type: 'p',
+            content: `That second town is what a blockchain is. We'll get into exactly how it works in Chapter 8, but this is the core idea. It's a notebook that nobody owns and everybody can check.`,
+          },
+          {
+            type: 'p',
+            content: `So what's actually wrong with having one clerk in the middle? The answer is what economists and engineers call a single point of failure. When everything depends on one place, one failure takes down everything.`,
+          },
+          {
+            type: 'p',
+            content: `You can see this in the technology we use every day. On October 20, 2025, a problem in a single Amazon Web Services data region in Northern Virginia knocked a huge part of the internet offline. The outage began with a single DNS issue and cascaded into a disruption that lasted about 15 hours. Snapchat, Fortnite, Roblox, Venmo, and even major banking and airline services stopped working. One region, one company, and apps all over the world went dark.`,
+          },
+          {
+            type: 'p',
+            content: `It happens in finance too, and it happens in crypto, which is worth being honest about. In November 2022, FTX, one of the biggest crypto exchanges in the world, collapsed. A spike in customer withdrawals exposed an $8 billion hole in its accounts, and on November 11 the company and more than 100 affiliated entities filed for bankruptcy. Due to a lack of funds, FTX halted customer withdrawals. Notice what that was. It was a centralized company asking people to trust it with their money, and that trust was broken. A lot of people learned the hard way that a crypto logo on the door doesn't make an institution decentralized.`,
+          },
+          {
+            type: 'p',
+            content: `Now compare that to Bitcoin itself. Nobody owns it, no headquarters runs it, and its computers are spread around the world. According to one uptime tracker, the Bitcoin network has been functional about 99.988 percent of the time since its launch on January 3, 2009. It has gone down only twice, in 2010 and 2013. Both were software bugs that the community fixed, not attacks or shutdowns. Plenty of centralized services can't match that record.`,
+          },
+          {
+            type: 'p',
+            content: `I don't want to oversell this, because decentralization isn't magic and it isn't free. Centralized systems have real strengths. When you lose your card, there's a number to call. When someone defrauds you, a bank can sometimes reverse the charge. When a rule needs to change, one organization can change it quickly. Decentralized systems give up some of that on purpose. If you hold your own money and lose your keys, there's no help desk. If the rules are shared by thousands of people, changing them is slow and sometimes messy.`,
+          },
+          {
+            type: 'p',
+            content: `It's also not an either or choice. Think of it as a dial. Some networks are very decentralized, and some only look decentralized while a handful of players really control them. Part of understanding this space is learning to ask who actually holds the power in any given system.`,
+          },
+          {
+            type: 'p',
+            content: `So when we ask whether to put our money in the hands of a clerk or in the hands of the whole town, the honest answer is that each has a price. With a clerk, you pay in trust. With the town, you pay in responsibility. For most of history, the clerk was the only option, because there was no way for strangers to agree on a notebook without someone in charge.`,
+          },
+          {
+            type: 'p',
+            content: `Then, in 2008, someone figured out how. But they didn't come out of nowhere. People had been trying to solve this problem for decades, and nearly every one of them failed. That's where we go next.`,
+          },
+        ],
       },
       // Part 2, The origins
       {
