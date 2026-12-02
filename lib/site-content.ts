@@ -165,6 +165,8 @@ export type Chapter = {
   title: string
   summary: string
   body: Block[]
+  /** Listed on the book page but not readable yet. Leave body empty. */
+  comingSoon?: boolean
 }
 
 type PieceBase = {
@@ -193,7 +195,198 @@ export type Piece = Article | Book
  * state, the article and book pages and the chapter pages all render from this
  * array, so adding an entry is all it takes to publish.
  */
-export const pieces: Piece[] = []
+export const pieces: Piece[] = [
+  {
+    slug: 'it-started-with-bitcoin',
+    type: 'book',
+    title: 'It Started with Bitcoin...',
+    summary:
+      'From the origins of crypto to where this space is going, and everything in between.',
+    date: 'Dec 2, 2026',
+    chapters: [
+      // Part 1, The problem
+      {
+        slug: 'money-before-money',
+        title: 'Money before money',
+        summary: 'Barter, gold, and how we got to paper.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'fiat-and-why-it-fails',
+        title: 'Fiat and why it fails',
+        summary: 'Printing, inflation, and what a dollar buys over time.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'the-broken-financial-system',
+        title: 'The broken financial system',
+        summary: 'Banks, middlemen, fees, delays, and who gets left out.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'centralized-vs-decentralized',
+        title: 'Centralized vs decentralized',
+        summary: 'Who holds the power, and what happens when they fail.',
+        body: [],
+        comingSoon: true,
+      },
+      // Part 2, The origins
+      {
+        slug: 'before-bitcoin',
+        title: 'Before Bitcoin',
+        summary: 'The cypherpunks and the failed attempts at digital money.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'the-whitepaper-and-the-genesis-block',
+        title: 'The whitepaper and the genesis block',
+        summary: 'Satoshi, 2008 and 2009.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'early-days',
+        title: 'Early days',
+        summary: 'Pizza day, Mt. Gox, Silk Road, and the first hard lessons.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'how-blockchain-actually-works',
+        title: 'How blockchain actually works',
+        summary: "Blocks, consensus, and why you can't fake it.",
+        body: [],
+        comingSoon: true,
+      },
+      // Part 3, The build out
+      {
+        slug: 'ethereum-and-smart-contracts',
+        title: 'Ethereum and smart contracts',
+        summary: 'Money becomes programmable.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'ico-fever',
+        title: 'ICO fever',
+        summary: '2017, the first big wave.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'defi-summer',
+        title: 'DeFi summer',
+        summary: 'Lending, swaps, and yield for anyone.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'stablecoins',
+        title: 'Stablecoins',
+        summary: 'Digital dollars that move anywhere.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'nfts-and-culture',
+        title: 'NFTs and culture',
+        summary: 'Ownership goes mainstream.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'daos-and-community',
+        title: 'DAOs and community',
+        summary: 'Organizing without a boss.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'scaling-up',
+        title: 'Scaling up',
+        summary: 'Why blockchains got congested and how L2s fixed it.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'the-long-winter',
+        title: 'The long winter',
+        summary: 'What survived the crashes and why builders stayed.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'self-custody',
+        title: 'Self custody',
+        summary: 'Your keys, your coins.',
+        body: [],
+        comingSoon: true,
+      },
+      // Part 4, Where it's going
+      {
+        slug: 'tradfi-comes-onchain',
+        title: 'TradFi comes onchain',
+        summary: 'Banks and asset managers move in.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'real-world-assets-and-tokenization',
+        title: 'Real world assets and tokenization',
+        summary: 'Stocks, bonds, real estate and funds as tokens.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'stablecoins-take-over-payment-rails',
+        title: 'Stablecoins take over payment rails',
+        summary: 'Cross border payments, payroll, and merchants.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'ai-agents-and-the-machine-economy',
+        title: 'AI agents and the machine economy',
+        summary: 'Software with its own wallet.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'onchain-identity-and-reputation',
+        title: 'Onchain identity and reputation',
+        summary: 'Proving who you are without handing over everything.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'privacy-and-zero-knowledge',
+        title: 'Privacy and zero knowledge',
+        summary: 'Proving things without revealing them.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'depin',
+        title: 'DePIN',
+        summary:
+          'Networks for storage, wireless and compute owned by the people running them.',
+        body: [],
+        comingSoon: true,
+      },
+      {
+        slug: 'what-comes-next',
+        title: 'What comes next',
+        summary: 'The ideas still being talked about and not yet built.',
+        body: [],
+        comingSoon: true,
+      },
+    ],
+  },
+]
 
 /*
  * EXAMPLES. Copy one of these into the `pieces` array above.
