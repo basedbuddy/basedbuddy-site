@@ -109,7 +109,13 @@ export const onchainCards: CardData[] = [
     title: 'AI Agents on Base',
     description:
       'Agents with their own personalities running DeFi on autopilot.',
-  href: '/onchain/ai-agents-on-base',
+    entries: [
+      {
+        title: 'The agents build',
+        description: 'Where it stands, shared as I go.',
+        href: '/onchain/ai-agents-on-base',
+      },
+    ],
   },
   {
     tag: 'ONGOING',
