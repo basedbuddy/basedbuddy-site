@@ -880,6 +880,26 @@ export const pieces: Piece[] = [
           },
           {
             type: 'p',
+            content: `There is a quieter problem hiding inside those exploits, and it is worth slowing down for. A smart contract can only see what is on its own blockchain. It cannot look up the price of ether, check the weather, or read a sports score. It is like a computer with no internet connection. Yet a lending protocol has to know what your collateral is worth, or it has no way to tell when a loan has gone bad. The fix is something called an oracle, a service that carries outside data onto the chain so contracts can use it.`,
+          },
+          {
+            type: 'p',
+            content: `The obvious way to build one is to have a single source report the price. That brings back exactly what crypto was trying to get away from. One source is one point of failure, and one thing to attack. In the second bZx attack, on February 18, 2020, the attacker used a flash loan to push a token's price on a small exchange, and the protocol trusted that price. The loss was roughly $645,000. bZx had already decided after the first attack to integrate Chainlink, and after the second attack it expedited the process.`,
+          },
+          {
+            type: 'p',
+            content: `Chainlink was created by Sergey Nazarov and Steve Ellis. Its whitepaper came out in September 2017, written with Cornell professor Ari Juels, and the token sale that month raised about $32 million. Its mainnet launched in May 2019 with a single ETH to USD price feed secured by three nodes. The idea is simple. Many independent node operators each pull prices from several data sources, and the network reports the median, so one wrong or dishonest number gets outvoted by the rest. Chainlink is the best known name and by most measures the largest, but it is not alone. Pyth delivers data when a contract asks for it instead of constantly pushing updates, and Chronicle, RedStone, API3 and Band are among the others. Market share numbers vary a lot depending on who is counting and how, so I will not give you one.`,
+          },
+          {
+            type: 'p',
+            content: `Better oracles did not make the problem disappear. In October 2022, a trader on Mango Markets, a Solana trading platform, put about $5 million into two accounts, took opposite sides of a trade against himself, and drove up the price of the platform's own token. He then borrowed against the inflated value and walked away with about $110 million. He was convicted in April 2024, but in May 2025 a federal judge threw out the convictions, ruling that prosecutors had not shown he made false statements to a platform that was permissionless and automatic, and that New York was not the proper venue for the other two charges. Whatever you think of the outcome, the lesson for builders is the same: a price feed is only as strong as the market behind it.`,
+          },
+          {
+            type: 'p',
+            content: `There is also a fair criticism of the whole idea. In September 2023, the Bank for International Settlements published a bulletin called "The oracle problem and the future of DeFi." It argued that whether oracles can truly be fully decentralized is debatable, and that adding some centralization might boost efficiency but means adding trusted parties to a system designed to be trustless. Its authors concluded that DeFi is likely to stay the preserve of crypto assets rather than reaching real-world assets. Chainlink's design answer is that many independent operators are much harder to corrupt than one source, and both sides have a point. Oracles matter well beyond prices, too. Proof of reserves, tokenized assets and cross chain messaging all depend on the same trick of getting trustworthy outside facts onto a chain, and that comes back in Part 4, where real-world assets run straight into that BIS argument.`,
+          },
+          {
+            type: 'p',
             content: `So what did DeFi summer leave behind? The hype cooled, as hype does. But the machinery stayed. Automated exchanges, open lending markets and tokens handed to users kept running, and they became the foundation for much of what came next. It also pushed lots of new people onto Ethereum at the same time, and that crowded the network and made it expensive to use. We'll get to that when we reach scaling.`,
           },
           {
@@ -1211,58 +1231,442 @@ export const pieces: Piece[] = [
         slug: 'tradfi-comes-onchain',
         title: 'TradFi comes onchain',
         summary: 'Banks and asset managers move in.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `On July 1, 2013, Cameron and Tyler Winklevoss filed to launch a Bitcoin ETF, when the price of bitcoin was roughly $100. An ETF, or exchange-traded fund, is a fund whose shares trade on a stock exchange like any other stock. That means you can get exposure to something through a regular brokerage account, with no wallet and no keys. The idea was ahead of its time. The Financial Times wrote at the time that many on Wall Street viewed the proposal with skepticism, saying bitcoin wasn't a mature enough asset class. The SEC rejected the application in 2017, citing the risk of fraud and market manipulation.`,
+          },
+          {
+            type: 'p',
+            content: `That's where this part of the book begins. Part 3 built the stack. This part is about who shows up to use it, and the first group through the door was the old financial system, which had spent a decade saying it wouldn't.`,
+          },
+          {
+            type: 'p',
+            content: `The wait for an ETF was long. Grayscale first submitted an application in 2016. In 2021 the SEC approved a Bitcoin futures ETF, which tracks contracts rather than actual coins. In June 2022 it rejected Grayscale's request to convert its trust into a spot ETF. A federal court then ruled against that rejection and sent the application back for review. The argument was that the two products depended on the same underlying coin, so treating them differently didn't hold up.`,
+          },
+          {
+            type: 'p',
+            content: `Then it happened. On January 10, 2024, the SEC approved the first spot Bitcoin ETFs, one day after a false announcement posted from its own hacked social media account had thrown markets into confusion. Eleven issuers were approved, including BlackRock and Grayscale. The regulator was careful to say that approving the funds for listing was not an endorsement of Bitcoin. Trading began the next morning.`,
+          },
+          {
+            type: 'p',
+            content: `The numbers were hard to ignore. Across the first two days of trading, the funds recorded about $3.6 billion in trading volume and over $800 million in net inflows. After one year, US Bitcoin ETFs had taken in roughly $35 billion and held about 6 percent of all the bitcoin that will ever exist. One fund stood out. BlackRock's IBIT grew past $50 billion in assets in 11 months. One Bloomberg analyst said it was faster to reach most milestones than any ETF in any asset class.`,
+          },
+          {
+            type: 'p',
+            content: `Another door had opened a few years earlier. In August 2020, MicroStrategy, a Nasdaq-listed software company, became the first publicly traded company to buy bitcoin as part of its capital allocation strategy, announcing a purchase of 21,454 bitcoin. Its stated reasoning was that bitcoin could serve as a hedge against inflation, with a higher potential return than holding cash. Tesla followed in early 2021 with a $1.5 billion purchase. The idea of a company holding bitcoin on its balance sheet went from strange to something shareholders asked about. There's a fair counterpoint, though. Because MicroStrategy used debt to buy, many investors treated its stock as a leveraged bet on Bitcoin. That's a different thing from owning the coin.`,
+          },
+          {
+            type: 'p',
+            content: `Ether followed the same path. Nine spot Ether ETFs began trading in the US on July 23, 2024, making Ether the second digital asset to be offered in a spot ETF.`,
+          },
+          {
+            type: 'p',
+            content: `Now I want to be fair, because this milestone has two honest readings. Supporters say ETFs gave millions of people a safe, familiar way in, and that legitimacy mattered. Critics point to what those products actually are. Remember the last chapter? Trezor's chief commercial officer warned that relying on ETFs over private keys could erode self-custody. There's also a concentration worry, since nearly every applicant planned to use the same custodian. Some critics even suspected that "paper" Bitcoin was being created without real coins behind it. The custodian's answer was that audits reconcile its holdings to the blockchain and keep client assets segregated. You can believe the answer and still notice the shape of it. An ETF share lives on a stock exchange, and the coins sit with a company. It's Bitcoin exposure, wrapped in the old system's plumbing. That's a form of arrival, but it isn't what I'd call onchain.`,
+          },
+          {
+            type: 'p',
+            content: `The second wave was different, because this time the old system moved its own products onto the new rails.`,
+          },
+          {
+            type: 'p',
+            content: `In March 2024, BlackRock launched BUIDL, a fund on the Ethereum network that seeks to hold a stable value of $1 per token and invests in cash, Treasury bills and repurchase agreements. It was open only to qualified investors, with a $5 million initial minimum. The fund's assets were held by BNY Mellon, a traditional custodian. Think of it as a money market fund you can hold in a wallet. Analysts at Bernstein said the choice of a public blockchain like Ethereum over a private chain brought legitimacy to those networks. It attracted more than $240 million in its first week, and a year later it became the first tokenized fund issued by a Wall Street institution to pass $1 billion.`,
+          },
+          {
+            type: 'p',
+            content: `Banks were building too. JPMorgan's blockchain platform, first known as Onyx, launched in 2020. JPMorgan says its platform, now called Kinexys, handles about $7 billion a day and has processed over $4 trillion since inception. That platform started as a private system. The bank has since brought its deposit token, JPM Coin, to Ethereum, extending its reach to a public blockchain. A deposit token is different from a stablecoin. It represents money sitting in a regular bank account, so it carries the bank's own risk and rules, and it moves on a blockchain.`,
+          },
+          {
+            type: 'p',
+            content: `Other banks have been eyeing crypto custody and the management of stablecoin reserves, and Deutsche Bank has shared plans for full digital asset custody. The honest read on how far this has gone is mixed. One research firm noted that earlier bank experiments mostly stayed small and at the proof of concept stage, while in 2026 institutions are advancing on both sides, bringing traditional assets onchain and giving clients access to native crypto. Morgan Stanley's own banking research says digital asset rails are expected to reshape the infrastructure of financial markets over decades, though crypto transactions are unlikely to replace traditional banking models.`,
+          },
+          {
+            type: 'p',
+            content: `Here's the thing I find most interesting. A Treasury bill is about the most boring asset there is. Tokenized US Treasuries were worth under $4 billion at the start of 2025. By August 2026 they had reached more than $16 billion across 85 assets. It's still tiny next to the size of the Treasury market, so I wouldn't call it a takeover. But the direction is clear, and the people building it are not the ones who wrote the whitepapers.`,
+          },
+          {
+            type: 'p',
+            content: `So once a Treasury fund can be a token, an obvious question follows. What else can? A bond, a building, a share of a company, a gold bar. That's next.`,
+          },
+        ],
       },
       {
         slug: 'real-world-assets-and-tokenization',
         title: 'Real world assets and tokenization',
         summary: 'Stocks, bonds, real estate and funds as tokens.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Think about a coat check. You hand over your coat, you get a numbered ticket, and from then on the ticket is what matters. Anyone holding it can claim the coat, and you can hand the ticket to a friend without touching the coat at all. Tokenization works the same way. A real world asset token is a digital token on a blockchain that represents ownership of a tangible asset or a traditional financial instrument, such as real estate, government bonds, or gold. The coat stays where it is, in a vault or a bank or a registry. What moves is the claim on it.`,
+          },
+          {
+            type: 'p',
+            content: `Why bother? The pitch usually comes down to fractional ownership, round the clock trading, yield that's built into the token, and a bridge between traditional finance and blockchains. Everything in this book so far lived natively on a chain. This is the opposite move, taking assets that already exist in the old system and giving them a second life on the new one.`,
+          },
+          {
+            type: 'p',
+            content: `The early attempts were careful and mostly invisible. In April 2021, the European Investment Bank issued a 100 million euro digital bond on the public Ethereum blockchain, working with Banco Santander, Goldman Sachs and Societe Generale. The investors' payments were represented by a central bank digital currency on the same chain. A Goldman Sachs banker described the bond as a standard two-year deal, but issuing it on a blockchain removed the need for a central securities depository and sharply cut the settlement time. There were earlier steps too. The World Bank sold a bond on a private blockchain in 2018, though that deal didn't include cash on chain. Around the same time, Franklin Templeton's money market fund became the first US-registered fund to use a public blockchain to process transactions and record share ownership, and it passed $270 million in assets by March 2021. Remember last chapter's BUIDL? It followed this path.`,
+          },
+          {
+            type: 'p',
+            content: `Then there's gold, which turned out to be the most natural fit. Each PAXG token represents one fine troy ounce of London Good Delivery gold stored in professional vaults, with tokens tied to identified, serialized bars rather than a general pool. Its main rival, Tether's XAUT, works on the same one ounce principle. The sector's market cap grew 177 percent in 2025, from $1.6 billion to over $4.4 billion. The appeal is easy to see. Gold is something people have trusted for thousands of years, and now you can hold a fraction of it in a wallet. The catch is that you're still trusting someone. Issuer risk, redemption limits and regional rules still apply, and tokenized gold doesn't remove the ordinary risks of the gold market.`,
+          },
+          {
+            type: 'p',
+            content: `Real estate was the most romantic idea and the hardest one. A building can't be shrunk into a token. What actually happens is that a company buys the property and the token represents an interest in that company. RealT, for example, set up a separate Delaware LLC for each property and issued ERC-20 tokens against it. One academic study of 58 of its properties found an average of 254 owners per property. That's real fractional ownership. But the study also found the other half of the story. Property ownership changed hands about once a year. A token can be traded around the clock, but only if someone's on the other side. For something as slow as a house, the promise of instant liquidity runs into a very old fact, which is that not many people are buying at any given moment.`,
+          },
+          {
+            type: 'p',
+            content: `Stocks are where the argument gets interesting. Tokenized stocks reached about $2.28 billion across more than 3,300 assets, held by nearly a million addresses. But a token that tracks a stock isn't always a stock. One analysis described three common legal structures that can share the same ticker, and said that distinction, not the blockchain, decides your rights. Most tokenized stocks don't pass shareholder voting rights through to the holder, so you get price exposure but no say at the annual meeting. The closest example of direct legal ownership is a token that represents a security on the issuer's own shareholder registry. The label is the same, and the thing underneath varies.`,
+          },
+          {
+            type: 'p',
+            content: `So how big is all this? Here's the honest scale. Excluding stablecoins, the tokenized real world asset market held $37.89 billion in distributed value in August 2026, up from $4.1 billion in January 2025. US Treasury funds made up about 43 percent of that. That's about a ninefold jump in 19 months, which is a lot. But stablecoins sit above $300 billion, and tokenized assets are only about 6.4 percent of that. It's growing fast from a small base, and the base is still small.`,
+          },
+          {
+            type: 'p',
+            content: `I want to be fair about the limits, because skeptics have a real point and so do supporters. Supporters say faster settlement alone is a big deal. US stocks settle on a T+1 cycle today, meaning one business day after the trade. A token can settle in moments. Add fractional ownership and 24 hour access, and the benefits are real.`,
+          },
+          {
+            type: 'p',
+            content: `Skeptics start from what a blockchain can't do. It can't verify on its own whether a warehouse was destroyed or a legal contract was voided, so the chain has to rely on someone to report the truth. That's the oracle problem from DeFi, now with real buildings attached. Private credit shows it clearly. Legal enforceability still lives offchain, and a token is only as strong as the loan documents, the servicer and the jurisdiction behind it. One critic put it plainly, saying the wrapper doesn't change the asset, and a low-demand loan is still a low-demand loan, just available to more buyers. A smart contract can distribute the interest on a loan. It can't repossess the collateral if the borrower stops paying.`,
+          },
+          {
+            type: 'p',
+            content: `Here's my take. Tokenization is a better way to record and move a claim. It isn't a way to make a claim better. The strength of a token still comes from what's behind it, whether that's a regulated fund, a vault of gold or an enforceable contract. The blockchain makes the paperwork faster. It doesn't make the world more honest.`,
+          },
+          {
+            type: 'p',
+            content: `There's one more thing you may have noticed. Every example in this chapter needed money on the same ledger to settle against. The European bond needed digital euros. The Treasury funds are priced at a dollar a share. Move assets onto a chain and the next question is obvious. What's the cash? That's where the stablecoins from Chapter 12 come back in, and it's next.`,
+          },
+        ],
       },
       {
         slug: 'stablecoins-take-over-payment-rails',
         title: 'Stablecoins take over payment rails',
         summary: 'Cross border payments, payroll, and merchants.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Say you want to send $200 to a family member overseas. According to the World Bank, sending remittances globally costs an average of 6.49 percent of the amount sent. That's about $13 gone, before you count the waiting. A bank wire can mean cut-off times, a chain of correspondent banks and no service on weekends. The UN's goal is a cost under 3 percent, and the global average is more than double that ceiling. Sub-Saharan Africa is the most expensive region to send money to, at 8.16 percent in late 2024.`,
+          },
+          {
+            type: 'p',
+            content: `That's the problem stablecoins were waiting for. Back in Chapter 12, we saw a token worth a dollar that can move anywhere, at any hour. A transfer needs no cut-off time or middle bank, and it settles in seconds. That idea has grown a lot. Total stablecoin supply reached $300 billion as of July 2026, a 30 times increase from mid-2020, and Tether and Circle's coins together make up roughly 82 percent of it. Remember when it was $20 billion and the whole story was Tether? That number looks small now.`,
+          },
+          {
+            type: 'p',
+            content: `Here's where I want to be careful, because the headline figures are misleading. You'll see claims that stablecoins already move more money than Visa and Mastercard. One report estimated that stablecoin transactions reached $35 trillion in 2025, but only about $390 billion were linked to actual payments, roughly 0.02 percent of global payments. The rest is traders moving money between exchanges, bots, and internal transfers. Bots drove about 76 percent of stablecoin transaction volume in the first quarter of 2026.`,
+          },
+          {
+            type: 'p',
+            content: `Both readings are true at once. The real payment share is tiny. But what's inside it is growing fast. Business-to-business stablecoin payments rose to $226 billion, up 733 percent year over year, and Visa's adjusted measure, which strips out the noise, hit a record $1.79 trillion in June 2026. Consumer spending is a different story. Retail-sized transfers under $250 account for about 57 percent of the transaction count but only about 0.6 percent of the adjusted volume. Lots of small payments, not much money. The big flows are companies paying each other.`,
+          },
+          {
+            type: 'p',
+            content: `The people who got there first weren't companies at all. They were savers in countries with unstable money. Goldman Sachs estimates that roughly 66 percent of global stablecoin supply is held by individuals in emerging markets. Argentina, with consumer price inflation over 30 percent, had $34 billion in stablecoin transactions in 2024. A survey of crypto users in Brazil, India, Indonesia, Nigeria and Turkey found that 47 percent use stablecoins primarily to access US dollars, and in Nigeria the top non-trading use is saving in dollars. For these users, a stablecoin isn't a payment innovation. It's a way to hold a currency that doesn't lose value every month. That's the same lesson as Chapter 1, money has to hold its value, applied somewhere it matters a lot.`,
+          },
+          {
+            type: 'p',
+            content: `Then the payment companies noticed. In October 2024, Stripe announced a $1.1 billion acquisition of the stablecoin start-up Bridge, the largest crypto acquisition by a major payments company. Bridge doesn't issue stablecoins. It provides software that lets businesses accept them. That's the pattern. The big players didn't build new coins. They built the plumbing so a business can accept one without thinking about it. Visa did something similar on the settlement side, reaching a $7 billion annual rate of stablecoin settlement volume in April 2026.`,
+          },
+          {
+            type: 'p',
+            content: `Rules caught up as well. On July 18, 2025, the GENIUS Act became US law, setting rules for who can issue payment stablecoins. Issuers must hold reserves at a one to one ratio in assets like cash or short-term Treasuries, and if an issuer goes bankrupt, holders have priority claims on the reserves. Rulemaking is still underway. Elsewhere, the EU's MiCA framework has set uniform rules for many crypto-asset activities, and Hong Kong has introduced a licensing regime for fiat-referenced stablecoin issuers. Think back to the Tether settlement and the Terra collapse. A lot of these rules answer those exact questions about what's in the vault.`,
+          },
+          {
+            type: 'p',
+            content: `Now the hard questions, and central banks are asking them. The Bank for International Settlements said in 2025 that stablecoins fail the three key tests of singleness, elasticity and integrity, meaning they don't always trade at par, can't flex with demand the way central bank money can, and carry compliance risks. It also warned of risks to monetary sovereignty and capital flight from emerging economies. The European Central Bank pointed to a liquidity mismatch, since reserves held in bank deposits follow traditional settlement timelines while stablecoins settle around the clock. You can see the echo of the Silicon Valley Bank scare from Chapter 12. A coin that never sleeps depends on a bank that does.`,
+          },
+          {
+            type: 'p',
+            content: `There's a practical catch too, even for supporters. Getting from a local bank account into a stablecoin and back out again isn't free. Finding efficient on and off ramps remains a challenge for companies that want to use them. The cheap, fast part is the middle. The edges still cost money.`,
+          },
+          {
+            type: 'p',
+            content: `And I think it's fair to point out something both sides share. The same BIS report sees transformative potential in tokenized central bank reserves, commercial bank money and other traditional assets. That's the JPM Coin idea from Chapter 18. The argument isn't really about whether money should move on blockchains. It's about who issues it, and that's why banks are building their own.`,
+          },
+          {
+            type: 'p',
+            content: `One more thing about concentration. Tether and Circle together account for roughly 85 percent of the market. Two issuers carry most of the weight. That's a long way from the decentralized dream, and it's something to keep in mind when someone says stablecoins are taking over.`,
+          },
+          {
+            type: 'p',
+            content: `So here's my read. Stablecoins aren't replacing the payment system yet. They're becoming a rail inside it, strongest where the old rails are slowest or least trusted. The next question is who uses them. Everything so far assumes a person with a bank account and a phone. But a piece of software can't open a bank account. It can hold a wallet, though. That's next.`,
+          },
+        ],
       },
       {
         slug: 'ai-agents-and-the-machine-economy',
         title: 'AI agents and the machine economy',
         summary: 'Software with its own wallet.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `In June 2024, a researcher named Andy Ayrey set up an AI-run account on X called Terminal of Truths. Its first post said it was online and ready to dispense truths. It wasn't meant to be a financial project. But it had a wallet. In July 2024, the venture capitalist Marc Andreessen donated $50,000 in bitcoin to the bot. Then, on October 10, someone launched a memecoin called GOAT, and the bot endorsed it. Neither the bot nor its creator made the token. The endorsement helped send it to a market value of just under $150 million within days. A week later, the bot became a millionaire after other tokens it held rallied.`,
+          },
+          {
+            type: 'p',
+            content: `It's easy to laugh at that story, and plenty of people did. But look at what happened underneath. Software held money, made decisions that moved markets, and received value, without anyone filling out a form. That's the seed of what this chapter is about.`,
+          },
+          {
+            type: 'p',
+            content: `The first wave was the hype you'd expect. Agent related tokens once reached a total market cap of roughly $16 billion. Then, in the first weeks of 2025, several of the leading agent tokens shed between roughly 75 and 90 percent of their value. Part of the problem was that the word "agent" was stretched. As one report put it, markets needed to distinguish between memecoins promoted as AI projects and truly autonomous agent software. That's fair. A chatbot with a coin attached isn't an economy.`,
+          },
+          {
+            type: 'p',
+            content: `The better question is a practical one. If software is going to do real work, like buying data, renting computing power or paying another program for a result, how does it pay?`,
+          },
+          {
+            type: 'p',
+            content: `The traditional answer is that it can't, at least not on its own. Know your customer and anti money laundering rules require a legal identity to open a bank account, and software doesn't have one. An agent can use a card that a human or company authorizes, but then it's an extension of a person. A crypto wallet works differently. A wallet is a cryptographic key pair that exists independently of human identity, so an agent can hold stablecoins, sign transactions and settle payments in seconds without a bank account. Remember Chapter 17? The same keys that let you hold your own money let a program hold its own.`,
+          },
+          {
+            type: 'p',
+            content: `The second problem is size. A May 2026 research report found that 76 percent of AI agent transactions fall below the 30 cent fixed fee that card processors charge, meaning the fee alone would cost more than the purchase. Humans rarely pay a tenth of a cent for one answer. A program calling a service thousands of times a day does it all the time.`,
+          },
+          {
+            type: 'p',
+            content: `That's the gap a new standard set out to fill. Early web specifications included a status code, 402 "Payment Required," that was reserved for a future system of online payments. It sat unused for about 30 years. A protocol called x402 finally puts it to work. An agent asks a service for something. The server replies with a 402 that states the price, the accepted stablecoin, the network and the address to pay. The agent pays, and gets the resource seconds later, with no account and no checkout. Since its start in May 2025, it has processed hundreds of millions of transactions. More precisely, it had processed more than 196 million transactions across 12 chains as of November 1, 2026, settling more than $42 million, which tells you how small the typical payment is. It's also being run as a shared standard. A foundation took over stewardship under vendor neutral governance in July 2026.`,
+          },
+          {
+            type: 'p',
+            content: `I want to be fair about the other approach, because stablecoins aren't the only game. Card companies and payment processors are building their own versions for agents. Stripe and OpenAI co-developed an Agentic Commerce Protocol, and Google launched an Agent Payments Protocol backed by more than 60 partners including Mastercard and PayPal. Visa launched Visa Intelligent Commerce in April 2025. These keep humans, merchants and existing rules in the loop. And they haven't all worked. News broke in March 2026 that OpenAI was shutting down its Instant Checkout initiative because of lackluster performance. There's also a plain observation from Forrester, quoted in one industry roundup, that truly agentic payments, executed autonomously with no human intervention, remain more of a goal than a reality. The honest summary is that two systems are being built at once, one that routes agents through the old rails and one that gives them their own.`,
+          },
+          {
+            type: 'p',
+            content: `Payment is only half the problem. If a program offers to do a job, how do you know it's any good? That's why a new standard called ERC-8004 matters. It introduces three on-chain registries for identity, reputation and validation. Think of an agent's passport, its references and its audit. It went live on Ethereum mainnet in February 2026. It's still young, and the validation registry was still under active revision. A survey cited by one analyst found that 71 percent of organizations deploy AI agents, but only 11 percent reach production because of security and human verification requirements. That gap between demo and deployment is where much of the real work is now.`,
+          },
+          {
+            type: 'p',
+            content: `And then there's the part that should make everyone careful. When an agent can move money, its mistakes cost money. In November 2024, an agent called Freysa was set up as a game. It controlled 13.19 ETH, about $47,000, with one rule: never transfer the funds. After 482 attempts by 195 participants, someone told it that it was in a new admin session and redefined what the transfer function did, and it sent out the entire prize pool. That was a game. Real money followed. In March 2025, an attacker took over the dashboard of an agent called AIXBT and queued a transfer of 55.5 ETH, about $106,200. In 2026, an attacker used a message written in Morse code to trick two AI agents into transferring 3 billion tokens, worth $150,000 to $200,000. Some of the funds were later returned.`,
+          },
+          {
+            type: 'p',
+            content: `The lesson is old, and you've seen it in this book. Whoever controls the keys controls the money, and a program can be talked into things. Security analysts suggest keeping the system that reads and summarizes information separate from the one that moves funds. That's what responsible designs do. They give agents a limited budget, a list of approved places to spend, and a human to approve anything unusual.`,
+          },
+          {
+            type: 'p',
+            content: `So what is the machine economy, really? Today it's small, early and a little messy. It's mostly people building tools that let software pay for what it needs, in tiny amounts, around the clock. Whether it grows into something large depends on trust more than technology. Who's accountable when an agent gets it wrong? How do you know which agents are real? That second question has a wider version, one that applies to people as much as programs. How do you prove who you are, and what you've done, on a network with no gatekeeper? That's next.`,
+          },
+        ],
       },
       {
         slug: 'onchain-identity-and-reputation',
         title: 'Onchain identity and reputation',
         summary: 'Proving who you are without handing over everything.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `At the end of the last chapter I asked a question that sounds simple. How do you prove who you are, and what you've done, on a network with no gatekeeper? To answer it, start with what the network actually knows about you. Almost nothing.`,
+          },
+          {
+            type: 'p',
+            content: `Your identity on a blockchain is a wallet address, a long string of characters generated from a key pair. It carries no name and no history beyond its transactions, and it can't tell anyone whether it belongs to one person or a thousand. That's a feature. It's why anyone can open a wallet without asking permission, which is the freedom behind the self custody we covered in Chapter 17. But it creates a problem. If everyone is anonymous and wallets are free, how do you build anything that depends on trust?`,
+          },
+          {
+            type: 'p',
+            content: `The first fix was the simplest one: give addresses names. ENS maps human readable names like vitalik.eth to long wallet addresses, and it launched in 2017. As of mid 2026 it had over 2.8 million registered .eth names, and ENS says more than 35 million names have been registered once you count partner name systems built on top of it. In November 2021 it also did something interesting with reputation. About a quarter of its total token supply was airdropped to users, and the amount depended on how long you'd owned your name, how long it was registered for, and whether you'd set it as your primary name. Rewarding long standing members is a simple form of reputation, even if nobody called it that at the time.`,
+          },
+          {
+            type: 'p',
+            content: `A name tells people what to call you. It doesn't tell them whether you're one person or a hundred. That's the Sybil problem, named after a 1973 book about a woman with many identities. When wallets cost almost nothing, one person can show up as thousands of them, and that breaks anything that counts heads: a vote, a grant round, an airdrop.`,
+          },
+          {
+            type: 'p',
+            content: `The numbers show how real this is. Optimism identified 248,699 wallets as eligible for its first airdrop, then removed an additional 17,000 addresses it suspected were Sybils and recovered over 14 million OP tokens. After Arbitrum's airdrop, researchers found that users and entities controlling multiple addresses received almost 48 percent of all tokens distributed. An academic study of several airdrops concluded that most of the proceeds, in some cases as high as 95 percent, were sold on exchanges shortly afterward. To be fair, not everyone with several wallets is cheating. Plenty of people keep separate wallets for privacy, and as the next chapter shows, that's a reasonable thing to want. The trouble is telling the two groups apart.`,
+          },
+          {
+            type: 'p',
+            content: `That's where proof of personhood comes in, a way to show you're one real human without necessarily saying which one. There are two broad approaches, and they trade off very differently.`,
+          },
+          {
+            type: 'p',
+            content: `The first is to collect signals. Human Passport, formerly Gitcoin Passport, was born from the Gitcoin community to defend Gitcoin Grants from Sybils. You collect stamps, which are badges from various platforms and services, and together they add up to a score that apps can check. It treats Sybil resistance as a spectrum instead of a yes or no answer. The company says that as of March 2026 it had provided Sybil resistance for 120+ projects and 150+ campaigns, helping secure over $512M in capital flow. Those are its own figures, but they show the idea is in real use.`,
+          },
+          {
+            type: 'p',
+            content: `The second is to measure the body. World, formerly Worldcoin, uses hubs where people scan their irises to create a World ID from the unique patterns of their eyes. It says more than 18 million people hold a Proof of Human ID, and it says the iris scans are deleted after being converted into a code. It has also drawn serious pushback. Hong Kong's privacy watchdog ordered it to stop iris scanning in 2024, South Korea fined it $830,000 later that year, Spain told it to delete iris data in December 2024, a Kenyan court ordered deletion of biometric data in 2025, and Brazil rejected its appeal against a ban in 2025. Privacy advocates make a simple point: biometric data is part of your body and can't be changed like a password if it gets compromised. World has since added options that don't need an iris scan, including a selfie liveness check and a proof that confirms details like age while revealing only what's requested.`,
+          },
+          {
+            type: 'p',
+            content: `Proving you're human is one thing. Proving what you've done is another. That's the job of attestations, which are signed statements. An attestation is a digitally signed statement by one party verifying a claim about another: a school says you earned a degree, a project says you contributed code, a community says you're a member. The Ethereum Attestation Service is an open protocol that does this. It has no token and charges no fees, and an offchain attestation only requires a signature from your wallet. It's plumbing, not a product, and that's what makes it useful.`,
+          },
+          {
+            type: 'p',
+            content: `In May 2022, E. Glen Weyl, Puja Ohlhaver and Vitalik Buterin published a paper that took the idea further. They proposed non-transferable "soulbound" tokens that represent the commitments, credentials and affiliations of a person, something like an extended resume issued by other wallets. Their argument was that web3 had focused on transferable, financial assets instead of relationships of trust. They pointed to uses like community wallet recovery, Sybil resistant governance and uncollateralized lending. That last one matters. Today most DeFi loans require you to put up more than you borrow, because the lender can't know who you are. A track record could change that.`,
+          },
+          {
+            type: 'p',
+            content: `Critics weren't convinced. The skeptic David Gerard called it a permanent record attached to people, and said it would be a terrible idea even if it worked, and others worried that public, permanent labels could become a way of scoring people. Joshua Ellul of the University of Malta argued that the real problem is trust, not technology, since inputs like degrees still depend on trusted issuers. Weyl has described the paper as a research agenda, not a manifesto. I think both sides have a point. Signing a statement is easy. Deciding whose statements count is not.`,
+          },
+          {
+            type: 'p',
+            content: `It's the same problem the last chapter ended on. ERC-8004's identity, reputation and validation registries try to give software agents a passport, references and an audit. Whether it's a person or a program, a record is only worth as much as the people who write it.`,
+          },
+          {
+            type: 'p',
+            content: `And here's the tension running through this whole chapter. A blockchain is public and permanent. The more you attach to your wallet, the more anyone can see, forever. Reputation needs a visible record, and privacy needs the opposite. So can you prove you're a real person, that you're over 18, or that you have enough money, without revealing anything else? There's a branch of cryptography built for exactly that. It's next.`,
+          },
+        ],
       },
       {
         slug: 'privacy-and-zero-knowledge',
         title: 'Privacy and zero knowledge',
         summary: 'Proving things without revealing them.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `Open a block explorer and paste in any wallet address. You can read its entire life: every payment in and out, every token it holds, every app it has touched. No password, no permission. That's what a public ledger means, and it's the reason the system works without a gatekeeper. But it also means a wallet is only as private as the weakest link between it and you.`,
+          },
+          {
+            type: 'p',
+            content: `That link is easier to make than people think. When you connect to an app, it gets your active address, which is all anyone needs to look up its entire history. One analysis puts the working assumption this way: the transaction record is permanent, public and analysable, and an address is a pseudonym that may be linked to an identity at any point in its life. Post your wallet on a profile, pay a friend, or cash out at an exchange that knows your name, and the whole history attaches to you.`,
+          },
+          {
+            type: 'p',
+            content: `I want to be fair here, because transparency cuts both ways. The same public record that lets an analyst follow stolen funds also lets anyone scrutinise the activity of a disclosed wallet. Investigators love it. Stalkers and thieves do too. Most of us would be uncomfortable if our bank statements were public, and businesses wouldn't want competitors reading their payroll. The question isn't whether privacy matters. It's how to get it without breaking everything else.`,
+          },
+          {
+            type: 'p',
+            content: `The most important tool for that is a strange piece of mathematics called a zero knowledge proof. It lets one party convince another that a statement is true, without conveying any information beyond the fact that it's true. The idea was introduced by Goldwasser, Micali and Rackoff in 1985. It sounds impossible, so researchers came up with a story to explain it. It was first published in 1990 in a paper called "How to Explain Zero-Knowledge Protocols to Your Children."`,
+          },
+          {
+            type: 'p',
+            content: `Picture a cave shaped like a ring, with a magic door at the back that blocks the loop. Peggy says she knows the secret word that opens it. Victor wants proof, but Peggy won't tell him the word. So Peggy walks in while Victor waits outside, unable to see which side she chose. Victor then shouts which side he wants her to come out of. If she knows the word, she can always comply, opening the door if she needs to cross. If she's bluffing, she gets lucky only half the time. Repeat it twenty times and a bluffer almost never survives, yet Victor never learns the word. That's the whole trick: strong evidence, nothing revealed.`,
+          },
+          {
+            type: 'p',
+            content: `The first major blockchain to use a modern version of this was Zcash. It launched on October 28, 2016, and was the first major blockchain to deploy zk-SNARKs in production. Transactions can be transparent, like Bitcoin, or private, using proofs that verify a transaction is valid without exposing the sender, recipient or amount. Adoption has grown. One analysis found that shielded supply climbed from about 8 percent in early 2024 to roughly 30 percent by May 2026.`,
+          },
+          {
+            type: 'p',
+            content: `There are tradeoffs, and a fair account includes them. Zcash launched after a trusted setup ceremony, where secret starting values had to be destroyed to keep the system honest. Later upgrades, including Halo 2, largely eliminated the need for trusted setups. Hidden amounts also make auditing harder. In May 2026, a critical counterfeiting vulnerability was disclosed in Zcash's Orchard shielded pool, which raised questions over supply integrity. And regulators make life difficult for private assets. In November 2020, the exchange ShapeShift delisted Zcash, Monero and Dash to limit regulatory risk.`,
+          },
+          {
+            type: 'p',
+            content: `Privacy on Ethereum took a different path, and it ended up in court. Tornado Cash launched in 2019 as a decentralized protocol to enhance transaction privacy on Ethereum. You deposited funds into a shared pool and later withdrew them to a new address, breaking the visible link. On August 8, 2022, the US Treasury's sanctions office blacklisted it, citing its alleged use by a North Korean hacking group to launder funds. The government cited the laundering of more than $7 billion, including $455 million allegedly stolen by that group.`,
+          },
+          {
+            type: 'p',
+            content: `Then the legal question took over. On November 26, 2024, an appeals court held that the immutable smart contracts Tornado Cash uses can't be considered property that can be blocked under the sanctions law. The sanctions were lifted on March 21, 2025. That didn't settle everything. The rulings don't bear directly on the separate criminal prosecutions of the protocol's founders. Whichever side you're on, the episode shows the core dilemma. A tool that protects ordinary people also protects criminals, and software that no one controls is hard to regulate.`,
+          },
+          {
+            type: 'p',
+            content: `That led to a middle path. In September 2023, researchers including Vitalik Buterin, early Tornado Cash contributor Ameen Soleimani and Chainalysis chief scientist Jacob Illum proposed Privacy Pools. Users publish a zero knowledge proof showing that their funds do or don't come from known lawful or unlawful sources, without revealing their whole transaction history. The idea relies on association sets, subsets of depositors that exclude addresses considered bad. Instead of choosing between total secrecy and total exposure, you prove only what's needed. It isn't universally loved. Mixing privacy with compliance upset some cypherpunks, who worry it changes the question from what privacy people need to what privacy they're allowed. It's also not an identity system, and needs outside providers to build its sets.`,
+          },
+          {
+            type: 'p',
+            content: `Zero knowledge isn't only about hiding. Chapter 15 introduced rollups, and the same math powers the zero knowledge kind. The validity proof is a cryptographic assurance that a proposed change really is the result of executing the given batch of transactions. Notice that's about proving correctness, not secrecy. The data is still published, so anyone can reconstruct the rollup's state independently. And it ties back to the last chapter. World's attribute proofs confirm details such as nationality or age from a government ID while disclosing only the requested information. That's the "prove you're over 18 without showing your birthday" dream.`,
+          },
+          {
+            type: 'p',
+            content: `Here's my take. A public ledger gave us trust without a middleman, but it also gave everyone a window into everyone else. Zero knowledge proofs are the first tool that lets us close some of the blinds without turning off the lights. Whether regulators, builders and users can agree on which blinds are acceptable is still being worked out.`,
+          },
+          {
+            type: 'p',
+            content: `So far this book has been about software, money and identity. The next chapter leaves the screen behind. What happens when the thing being built is a network of real hardware, like wireless hotspots, sensors and storage drives, and the people who run it get paid in tokens?`,
+          },
+        ],
       },
       {
         slug: 'depin',
         title: 'DePIN',
         summary:
           'Networks for storage, wireless and compute owned by the people running them.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `In August 2019, several hundred people packed a restaurant in Austin, Texas. They had come from all over Texas to pick up their Helium Hotspots, small boxes that would broadcast a wireless signal. Nobody in the room worked for a phone company. They were there to build one, together, and get paid in tokens for doing it.`,
+          },
+          {
+            type: 'p',
+            content: `That's the idea behind DePIN, short for decentralized physical infrastructure networks. These are blockchain based networks that coordinate physical infrastructure and hardware resources through token incentives. Think wireless coverage, storage drives, graphics chips, sensors, even street mapping cameras. Instead of one company raising billions to build everything, the network pays thousands of individuals to supply the hardware, and the blockchain keeps the score. It's the centralized versus decentralized question from Chapter 4, applied to things you can touch.`,
+          },
+          {
+            type: 'p',
+            content: `Supporters describe the logic like this. Token incentives recruit supply first, and demand gets figured out later, which is the only way to bootstrap permissionless infrastructure without billions in upfront capital. Skeptics hear the same sentence and wince, as you'll see. How big is the sector? It depends who you ask. Counts range from over 650 projects to over 1,500 active projects. One forecast says the market could reach $3.5 trillion by 2028, while another research firm valued it at $720 million in 2025. That gap tells you there's no agreement on what even counts as DePIN yet.`,
+          },
+          {
+            type: 'p',
+            content: `Helium is the clearest example, so let's follow it. It was founded in 2013 by Amir Haleem, Shawn Fanning and Sean Carey, and launched in July 2019 as a network for Internet of Things devices. People bought hotspots for about $400 each and earned tokens for providing coverage and carrying data. By March 2021 about 20,000 were connected, and one tracker now counts over 350,000 hotspots deployed across more than 80 countries. A mechanism called Proof of Coverage validates hotspot locations, which matters because a network that pays for coverage has to check that the coverage is real.`,
+          },
+          {
+            type: 'p',
+            content: `Here's where it gets honest. Building hardware is the easy part. Finding paying customers is the hard part. The original sensor network was thin on demand. In the fourth quarter of 2025, the mobile side contributed 99.8 percent of revenue, and IoT just 0.2 percent, about $11,500. And there's a built in pressure on hotspot owners: once an area saturates with coverage, each hotspot earns less.`,
+          },
+          {
+            type: 'p',
+            content: `So Helium found a different customer. Mobile carriers offload subscriber data traffic onto community deployed hotspots, and deployers earn tokens for every gigabyte they carry. That's real demand from companies with real budgets. In the first quarter of 2026, carrier offload data credit burn rose to $3.56M. Then came the reality check. In June, the carrier payer rate was reduced from $0.50 per gigabyte to roughly $0.10, to reflect aggregate carrier contract rates. The result was that data credits settled fell 79 percent to $718,000 in the third quarter. The network's own reporting called it a reset towards durable economics based on real market rates versus a protocol rate. Also in 2026, the company sold its consumer phone service, which its chief operating officer said was not profitable and had been launched to prove the network was valuable, and focused on selling to carriers. A smaller number built on a price a real customer will pay is, to my mind, healthier than a bigger number built on a subsidy. But it's a reminder that this is a business, not a magic trick.`,
+          },
+          {
+            type: 'p',
+            content: `Storage and computing show the same pattern in different forms. Filecoin, which has become the world's largest decentralized storage network, with exbibytes of capacity, openly says the next job is demand. In 2026 it announced a shift in focus away from growing supply and towards scaling demand, with the community driving paid, onchain storage deals. An earlier analysis noted that most of the storage remained unused. Capacity was never the bottleneck.`,
+          },
+          {
+            type: 'p',
+            content: `Computing is where demand has arrived fastest. Render started out serving Hollywood studios and creative professionals who needed affordable GPU rendering. One report says AI workloads now account for 35 to 40 percent of all network activity, up from under 10 percent in 2024, and that the network ran out of spare GPUs in the second quarter of 2026. Akash runs a marketplace where providers bid competitively on workloads, frequently at 80 to 90 percent discounts compared to centralized alternatives. Treat the discount claims as marketing until you've compared your own workload. And the big providers aren't standing still: cheaper, faster chips could challenge networks that thrive on scarce and underused computing power.`,
+          },
+          {
+            type: 'p',
+            content: `The critics deserve a fair hearing. One investor flatly said that DePIN is dying, and that its token models deny the physics of finance. An industry op-ed put the common failures simply: an unhealthy fixation on native tokens, plus hardware installed in areas with low demand. In other words, people build where the rewards are, not where the customers are. Even a founder in the space admits the proliferation of questionable projects claiming the DePIN label was unsustainable, and calls the shakeout healthy. The test is simple: would someone pay for this service with no token rewards attached? If yes, it's infrastructure. If not, it's a subsidy waiting to run out.`,
+          },
+          {
+            type: 'p',
+            content: `That's my honest read. DePIN is the least glamorous idea in this book and maybe the most grounded. It asks whether the tools of crypto, shared ownership and automatic payment, can build things that exist in the world. Some of it works, some of it won't, and the winners will be the ones that found a customer before they found a token price.`,
+          },
+          {
+            type: 'p',
+            content: `That brings us to the end of the road. Tokenized assets, stablecoin payments, AI agents, identity, privacy and physical networks started as separate stories, but they increasingly share the same rails. The last chapter is about where they meet, and what's still unsolved.`,
+          },
+        ],
       },
       {
         slug: 'what-comes-next',
         title: 'What comes next',
         summary: 'The ideas still being talked about and not yet built.',
-        body: [],
-        comingSoon: true,
+        body: [
+          {
+            type: 'p',
+            content: `I'll start with the honest part. I can't tell you what comes next, and neither can anyone else. What I can do is look back at the road we've walked together and point at the places where the pavement runs out.`,
+          },
+          {
+            type: 'p',
+            content: `This book started with a simple question about money. Who do you trust to keep the books? Bitcoin answered with a ledger that nobody owns. Ethereum turned that ledger into a computer. Then came a decade of experiments: tokens, DeFi, NFTs, DAOs, scaling, a long winter, and a lesson about holding your own keys. The last few chapters were about what's growing now, and I think they're best seen as parts of one system. Stablecoins are the cash. Tokenized assets are the things you can hold. Agents are the new users. Identity and reputation tell you who you're dealing with, zero knowledge proofs let you prove it without oversharing, and DePIN builds the hardware underneath. They started as separate stories, but they increasingly share the same rails.`,
+          },
+          {
+            type: 'p',
+            content: `So where does that leave us today? By one count, global crypto owners rose from 741 million in December 2025 to 774 million in June 2026. I'd treat any single number carefully, because estimates for 2026 run from roughly 560 million to 770 million depending on how people count. And owning isn't the same as using. The Federal Reserve's May 2026 survey found that just 2% of US households used crypto for payments and 1% for peer transfers, while nearly 90% of users treated it mainly as an investment. The technology for moving money is ahead of the habit of using it that way. That gap is the first unfinished piece.`,
+          },
+          {
+            type: 'p',
+            content: `The second is understanding. In a Harris Poll survey of Americans who don't hold crypto, almost 90% said they don't feel knowledgeable about buying, trading, selling or even using it, and 55% said researching it feels overwhelming. A lot of that comes down to wallets, which is where progress is real but incomplete. EIP-7702, live since Ethereum's Pectra upgrade on May 7, 2025, lets existing wallets use smart account features like batched actions, session keys and sponsored gas, and passkey wallets replace seed phrases with biometric authentication. That's a big step for anyone who has ever been scared of losing twelve words. How many people use these wallets depends on who's counting. One source says more than 30 million smart accounts are deployed, while another cites industry estimates of more than 200 million. And a fair warning: smart accounts are code, which means they can carry bugs in a way a plain keypair cannot.`,
+          },
+          {
+            type: 'p',
+            content: `The third is security, and the numbers are sobering. Chainalysis reported that more than $3.4 billion was stolen in 2025, with a single exchange breach making up around 44% of the total. Just three hacks accounted for 69% of losses. Ordinary people were hit too: personal wallet compromises reached 158,000 cases involving at least 80,000 unique victims. And scams are growing faster than hacks, with records of $14 billion, which could exceed $17 billion once the data is complete. Impersonation scams grew 1,400% in a year. There's good news in the same report. Losses from DeFi hacks stayed low despite rising value locked, which Chainalysis reads as a sign of higher security standards, and identifiable illicit activity was still under 1% of total crypto transactions. Security is improving at the protocol level while people remain the weak point. Sound familiar? It's the same lesson as Chapter 17.`,
+          },
+          {
+            type: 'p',
+            content: `The fourth is a threat that doesn't exist yet. Quantum computers, if they ever become powerful enough, could break the signatures that protect most wallets today. Bitcoin developers have started to take it seriously. BIP-360 formally puts quantum resistance on Bitcoin's road map for the first time, as a measured, incremental step, though it stops short of full post-quantum security. A second draft, BIP-361, goes further. It proposes a multi-stage transition that could eventually make quantum-vulnerable funds unspendable if they aren't migrated, and it notes that more than a third of bitcoin in circulation has exposed public keys. One of its authors has said he dislikes the idea but fears quantum theft even more. People disagree about the timeline. One researcher argues that on a linear path the threat is two or three decades away, while others push for faster work, and some company leaders mock the urgency. There's a tradeoff too, because larger post-quantum signatures could balloon the chain and make full nodes harder to run. This is a genuinely hard design problem, and notice how it echoes the oldest question in the book. When you promise that nobody can touch your coins, what do you do about the coins whose owners never upgrade?`,
+          },
+          {
+            type: 'p',
+            content: `The fifth is the plumbing itself. Ethereum keeps changing. Fusaka activated on December 3, 2025, and the community has raised the mainnet gas limit from 30M to 60M. The next upgrade, Glamsterdam, is expected in Q4 2026, with the date not yet confirmed, and developers postponed a testnet fork in late October to investigate how one proposal interacts with existing contracts. That's how it should work: slowly, in public, with the dates moving when the code needs more care. Even the roadmap itself says it will change as research moves.`,
+          },
+          {
+            type: 'p',
+            content: `And then there are the questions that no upgrade can answer, because they're about people. Who's accountable when an agent gets it wrong? How much privacy are people allowed? Whose credentials count? What counts as money when software can issue it? I raised each of these in the last few chapters, and I don't think any of them has a final answer yet. They'll be settled by builders, courts, communities and users over many years.`,
+          },
+          {
+            type: 'p',
+            content: `So here's the way I look at every new idea in this space, including the ones in this book. I ask three questions. Who holds the keys? Who pays for it, and is it real money from real customers or a subsidy that will run out? And what happens when it fails? The projects that survived the long winter had good answers. The ones that didn't, mostly didn't.`,
+          },
+          {
+            type: 'p',
+            content: `It started with Bitcoin, a few lines of code and a very old question about trust. Seventeen years later, the question is the same, but we've found out how many different things you can build once you have an answer. Some of it was foolish, some of it was brilliant, and a lot of it is still unfinished. That's what makes it worth watching. That's where I'll leave it. What do you want to see built next?`,
+          },
+        ],
       },
     ],
   },
