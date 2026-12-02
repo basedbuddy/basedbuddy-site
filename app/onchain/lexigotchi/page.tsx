@@ -84,8 +84,25 @@ export default function Page() {
           <p className="max-w-2xl text-lg leading-relaxed text-dim">
             You collect letters that are little living characters, and they
             start out lowercase. Roll them up to UPPERCASE, spell five letter
-            words, and every word has exactly one owner. Wake your words each
-            day to stay in the running for the daily jackpot.
+            words, and every word has exactly one owner. Stake your words and
+            wake them each day to stay in the running for the daily jackpot,
+            and one word wins it every day.
+          </p>
+        </Section>
+
+        <Section id="free-to-start" label="Free to start">
+          <p className="max-w-2xl text-lg leading-relaxed text-dim">
+            Link Farcaster, X, or a Coinbase verified wallet and you get a free
+            pack of 5 letters plus 10 free letters every day.
+          </p>
+        </Section>
+
+        <Section id="earnings-and-the-bounty" label="Earnings and the bounty">
+          <p className="max-w-2xl text-lg leading-relaxed text-dim">
+            An all UPPERCASE word earns $WORD every day. On top of that,
+            there&apos;s a weekly bounty, and the target changes week to week.
+            Last week it was words ending in Y, and this week it&apos;s words
+            that start and end with the same letter.
           </p>
         </Section>
 
@@ -103,6 +120,14 @@ export default function Page() {
           <p className="max-w-2xl text-lg leading-relaxed text-dim">
             The leaderboard shows who owns how many words, so there&apos;s
             always someone to chase.
+          </p>
+        </Section>
+
+        <Section id="around-the-game" label="Around the game">
+          <p className="max-w-2xl text-lg leading-relaxed text-dim">
+            There&apos;s a Market where words get listed and sold, a Shop for
+            extras, and a Dictionary to browse every word. New themed sets add
+            more words over time.
           </p>
         </Section>
 
