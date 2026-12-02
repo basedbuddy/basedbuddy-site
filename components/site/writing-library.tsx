@@ -72,13 +72,13 @@ export function WritingLibrary({ items }: { items: LibraryItem[] }) {
             <li key={item.slug}>
               <Link
                 href={`/writing/${item.slug}`}
-                className="group grid gap-3 border-b border-line py-6 md:grid-cols-12 md:gap-x-6"
+                className="group grid gap-3 border-b border-l-2 border-b-line border-l-brand bg-brand/[0.06] px-4 py-6 transition-colors duration-300 hover:bg-brand/[0.12] focus-visible:bg-brand/[0.12] md:grid-cols-12 md:gap-x-6"
               >
                 <span className="font-mono text-xs tracking-wide text-dim md:col-span-2 md:pt-2">
                   {item.date}
                 </span>
                 <span className="block md:col-span-8">
-                  <span className="block text-xl font-bold tracking-[-0.025em] text-fg transition-colors group-hover:text-brand md:text-2xl">
+                  <span className="block text-xl font-bold tracking-[-0.025em] text-brand md:text-2xl">
                     {item.title}
                   </span>
                   <span className="mt-2 block text-base leading-relaxed text-dim">
@@ -95,7 +95,7 @@ export function WritingLibrary({ items }: { items: LibraryItem[] }) {
                   <PieceTag type={item.type} />
                   <ArrowUpRight
                     aria-hidden="true"
-                    className="size-5 shrink-0 text-fg transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
+                    className="size-5 shrink-0 text-brand transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:translate-x-1 group-focus-visible:-translate-y-1 group-focus-visible:translate-x-1 motion-reduce:transition-none"
                   />
                 </span>
               </Link>
