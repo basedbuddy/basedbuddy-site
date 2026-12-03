@@ -211,6 +211,15 @@ export type Piece = Article | Book
  */
 export const pieces: Piece[] = [
   {
+    slug: 'where-stocks-meet-agents-on-base',
+    type: 'article',
+    title: 'Where Stocks Meet Agents on Base',
+    summary:
+      'Tokenized stocks and AI agents are colliding on Base. Here is how the pieces fit.',
+    date: 'Dec 2, 2026',
+    body: [],
+  },
+  {
     slug: 'it-started-with-bitcoin',
     type: 'book',
     title: 'It Started with Bitcoin...',
