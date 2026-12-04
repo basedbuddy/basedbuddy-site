@@ -129,6 +129,18 @@ export const onchainCards: CardData[] = [
       },
     ],
   },
+  {
+    tag: 'LIVE',
+    title: 'Buddy GM',
+    description: 'Say GM on Base, build a streak, earn soulbound badges.',
+    entries: [
+      {
+        title: 'Say GM',
+        description: 'Open Buddy GM.',
+        href: '/onchain/gm',
+      },
+    ],
+  },
 ]
 
 /** Placeholders shown after any real offchain items. Remove once shipped. */
