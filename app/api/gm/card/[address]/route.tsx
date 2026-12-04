@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
 import { CARD_HEIGHT, CARD_WIDTH, GmCard } from '@/components/gm/gm-card'
 import { cardModel, isAddressLike, utcDay, type Player } from '@/lib/gm-config'
-import { readPlayer } from '@/lib/gm-server'
+import { readPlayer, resolveName } from '@/lib/gm-server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -27,15 +27,16 @@ export async function GET(
   { params }: { params: Promise<{ address: string }> },
 ) {
   const { address } = await params
-  const [player, geistBold, geistRegular, geistMono] = await Promise.all([
+  const [player, name, geistBold, geistRegular, geistMono] = await Promise.all([
     loadPlayer(address),
+    isAddressLike(address) ? resolveName(address) : Promise.resolve(null),
     readFile(join(assetsDir, 'Geist-Bold.woff')),
     readFile(join(assetsDir, 'Geist-Regular.woff')),
     readFile(join(assetsDir, 'GeistMono-Medium.woff')),
   ])
 
   const model = player
-    ? cardModel(address.toLowerCase(), player, utcDay())
+    ? cardModel(address.toLowerCase(), player, utcDay(), undefined, name)
     : cardModel(null, null, utcDay(), 'Say GM on Base')
 
   return new ImageResponse(<GmCard model={model} />, {

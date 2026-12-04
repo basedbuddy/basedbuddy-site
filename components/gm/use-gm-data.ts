@@ -1,8 +1,16 @@
 'use client'
 
+import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import useSWR from 'swr'
-import { useReadContract, useReadContracts } from 'wagmi'
+import { usePublicClient, useReadContract, useReadContracts } from 'wagmi'
+import {
+  BASENAME_RESOLVER_ADDRESS,
+  BASENAME_TTL_MS,
+  basenameResolverAbi,
+  basenameReverseNode,
+  cleanBasename,
+} from '@/lib/basename'
 import {
   BUDDY_GM_ADDRESS,
   BUDDY_GM_BADGE_ADDRESS,
@@ -26,6 +34,32 @@ export function useUtcDay() {
     return () => clearTimeout(timer)
   }, [today])
   return today
+}
+
+/** The wallet's Basename on Base, or null when it has none. */
+export function useBasename(address: `0x${string}` | undefined) {
+  const client = usePublicClient({ chainId: GM_CHAIN_ID })
+  return useQuery({
+    queryKey: ['basename', address?.toLowerCase()],
+    enabled: Boolean(address && client),
+    staleTime: BASENAME_TTL_MS,
+    gcTime: BASENAME_TTL_MS * 2,
+    retry: 1,
+    queryFn: async () => {
+      if (!address || !client) return null
+      try {
+        const name = await client.readContract({
+          address: BASENAME_RESOLVER_ADDRESS,
+          abi: basenameResolverAbi,
+          functionName: 'name',
+          args: [basenameReverseNode(address)],
+        })
+        return cleanBasename(name)
+      } catch {
+        return null
+      }
+    },
+  })
 }
 
 export function useTotals() {

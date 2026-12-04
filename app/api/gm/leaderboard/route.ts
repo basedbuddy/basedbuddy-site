@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { isAddressLike } from '@/lib/gm-config'
-import { getBoard, isGmBoardConfigured, type BoardPayload } from '@/lib/gm-server'
+import { getBoard, isGmBoardConfigured, withNames, type BoardPayload, type BoardRow } from '@/lib/gm-server'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,12 +16,14 @@ export async function GET(request: NextRequest) {
 
   try {
     const board = await getBoard()
-    const rows = board.rows.slice(0, TOP)
+    const top = board.rows.slice(0, TOP)
     const mine = address ? board.rows.find((row) => row.address === address) : undefined
+    const pinned = mine && mine.rank > TOP ? mine : null
 
+    const named = await withNames([...top, pinned])
     const payload: BoardPayload = {
-      rows,
-      me: mine && mine.rank > TOP ? mine : null,
+      rows: named.slice(0, top.length).filter((row): row is BoardRow => row !== null),
+      me: named[top.length] ?? null,
       playerCount: board.playerCount,
     }
     return NextResponse.json(payload)

@@ -5,6 +5,13 @@ import { createPublicClient, http, type PublicClient } from 'viem'
 import { base } from 'viem/chains'
 import { createAdminClient } from '@/lib/base-iq/server/supabase'
 import {
+  BASENAME_RESOLVER_ADDRESS,
+  BASENAME_TTL_MS,
+  basenameResolverAbi,
+  basenameReverseNode,
+  cleanBasename,
+} from '@/lib/basename'
+import {
   BASE_RPC_URL,
   BUDDY_GM_ADDRESS,
   activeStreak,
@@ -72,6 +79,52 @@ async function readPlayers(addresses: `0x${string}`[]): Promise<Player[]> {
   return results
 }
 
+const nameCache = new Map<string, { name: string | null; at: number }>()
+
+/** Basenames for the given addresses, cached for 5 minutes. Lookup failures resolve to null. */
+export async function resolveNames(addresses: string[]): Promise<Map<string, string | null>> {
+  const now = Date.now()
+  const unique = [...new Set(addresses.map((address) => address.toLowerCase()))]
+  const missing = unique.filter((address) => {
+    const hit = nameCache.get(address)
+    return !hit || now - hit.at > BASENAME_TTL_MS
+  })
+
+  if (missing.length > 0) {
+    try {
+      const reads = await getClient().multicall({
+        allowFailure: true,
+        contracts: missing.map((address) => ({
+          address: BASENAME_RESOLVER_ADDRESS,
+          abi: basenameResolverAbi,
+          functionName: 'name' as const,
+          args: [basenameReverseNode(address)] as const,
+        })),
+      })
+      missing.forEach((address, i) => {
+        const read = reads[i]
+        const name = read?.status === 'success' ? cleanBasename(read.result) : null
+        nameCache.set(address, { name, at: now })
+      })
+    } catch (error) {
+      console.error('[gm] basenames', error)
+    }
+  }
+
+  return new Map(unique.map((address) => [address, nameCache.get(address)?.name ?? null]))
+}
+
+export async function resolveName(address: string) {
+  return (await resolveNames([address])).get(address.toLowerCase()) ?? null
+}
+
+export async function withNames<T extends BoardRow | null>(rows: T[]): Promise<T[]> {
+  const present = rows.filter((row): row is NonNullable<T> => row !== null)
+  if (present.length === 0) return rows
+  const names = await resolveNames(present.map((row) => row.address))
+  return rows.map((row) => (row ? { ...row, name: names.get(row.address) ?? null } : row))
+}
+
 export async function registerPlayer(address: `0x${string}`) {
   const { error } = await createAdminClient()
     .from('gm_players')
@@ -82,6 +135,8 @@ export async function registerPlayer(address: `0x${string}`) {
 export type BoardRow = {
   rank: number
   address: string
+  /** Basename, or null when the wallet has none. */
+  name: string | null
   current: number
   best: number
   total: number
@@ -120,6 +175,7 @@ async function buildBoard(): Promise<Board> {
     .map(({ address, player }, i) => ({
       rank: i + 1,
       address,
+      name: null,
       current: activeStreak(player, today),
       best: player.bestStreak,
       total: player.gmCount,

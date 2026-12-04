@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { isAddressLike, shortAddress } from '@/lib/gm-config'
+import { resolveName } from '@/lib/gm-server'
 
 type Props = { params: Promise<{ address: string }> }
 
@@ -39,6 +40,7 @@ export default async function Page({ params }: Props) {
   const { address } = await params
   if (!isAddressLike(address)) notFound()
   const wallet = address.toLowerCase()
+  const name = await resolveName(wallet).catch(() => null)
 
   return (
     <article className="px-6 pb-16 pt-10 md:px-10 md:pb-24 md:pt-14">
@@ -50,7 +52,7 @@ export default async function Page({ params }: Props) {
 
         <Image
           src={`/api/gm/card/${wallet}`}
-          alt={`Buddy GM card for ${shortAddress(wallet)}`}
+          alt={`Buddy GM card for ${name ?? shortAddress(wallet)}`}
           width={1200}
           height={675}
           priority
