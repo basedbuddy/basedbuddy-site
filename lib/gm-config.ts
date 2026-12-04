@@ -172,7 +172,10 @@ export function shareUrl(address: string) {
 
 export function tweetUrl(address: string, player: Player, today: number) {
   const tier = tierInfo(tierFor(player.bestStreak))
-  const text = `gm Base 🟦 Day ${activeStreak(player, today)} on Buddy GM. ${tier ? tier.name : 'Early Bird'}. Say yours at basedbuddy.dev/onchain/gm @Based_Buddy`
+  const text = [
+    `gm Base 🟦 Day ${activeStreak(player, today)} on Buddy GM. ${tier ? tier.name : 'Early Bird'}.`,
+    'Say yours with @Based_Buddy 👇',
+  ].join('\n\n')
   const params = new URLSearchParams({ text, url: shareUrl(address) })
   return `https://twitter.com/intent/tweet?${params.toString()}`
 }
