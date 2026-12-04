@@ -7,6 +7,7 @@ import { useConnect, useConnection, useConnectors, useDisconnect, useSwitchChain
 import { GM_CHAIN_ID, shortAddress } from '@/lib/gm-config'
 import { cn } from '@/lib/utils'
 import { describeError } from './errors'
+import { useBasename } from './use-gm-data'
 
 export const primaryButton =
   'inline-flex h-11 items-center justify-center gap-2 bg-brand px-5 text-sm font-bold text-white transition-colors hover:bg-brand/85 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60'
@@ -47,6 +48,7 @@ export function ConnectWallet({
   const connect = useConnect()
   const switchChain = useSwitchChain()
   const disconnect = useDisconnect()
+  const basename = useBasename(status === 'connected' ? address : undefined)
   const [open, setOpen] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
 
@@ -82,9 +84,12 @@ export function ConnectWallet({
               Switch to Base
             </button>
           ) : (
-            <span className="inline-flex h-11 items-center gap-2 border border-line bg-panel px-4 font-mono text-sm text-fg">
-              <span aria-hidden="true" className="size-2 bg-brand" />
-              {shortAddress(address)}
+            <span
+              title={address}
+              className="inline-flex h-11 max-w-64 items-center gap-2 border border-line bg-panel px-4 font-mono text-sm text-fg"
+            >
+              <span aria-hidden="true" className="size-2 shrink-0 bg-brand" />
+              <span className="truncate">{basename.data ?? shortAddress(address)}</span>
             </span>
           )}
           <button

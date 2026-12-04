@@ -135,6 +135,7 @@ export function shortAddress(address: string) {
 /* -------------------------------------------------------------------------- */
 
 export type CardModel = {
+  /** Basename when the wallet has one, otherwise the short address. */
   address: string | null
   current: number
   best: number
@@ -149,12 +150,13 @@ export function cardModel(
   player: Player | null,
   today: number,
   emptyPill = 'Say GM to start',
+  name: string | null = null,
 ): CardModel {
   const p = player ?? emptyPlayer
   const tier = tierFor(p.bestStreak)
   const info = tierInfo(tier)
   return {
-    address: address ? shortAddress(address) : null,
+    address: address ? (name ?? shortAddress(address)) : null,
     current: activeStreak(p, today),
     best: p.bestStreak,
     total: p.gmCount,

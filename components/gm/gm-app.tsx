@@ -12,6 +12,7 @@ import { StatsStrip } from './stats-strip'
 import {
   registerGm,
   useBadgeState,
+  useBasename,
   useBoard,
   usePlayer,
   useTotals,
@@ -28,6 +29,7 @@ function GmExperience({ header }: { header: React.ReactNode }) {
   const playerQuery = usePlayer(address)
   const badgeQuery = useBadgeState(address)
   const board = useBoard(address)
+  const basename = useBasename(address)
   const player = playerQuery.player
   const { mutate: refreshBoard } = board
 
@@ -40,7 +42,7 @@ function GmExperience({ header }: { header: React.ReactNode }) {
   }, [address, hasGms, refreshBoard])
 
   const model = address
-    ? cardModel(address, player ?? null, today)
+    ? cardModel(address, player ?? null, today, undefined, basename.data ?? null)
     : cardModel(null, null, today, 'Connect to start')
 
   async function refreshAfterGm() {

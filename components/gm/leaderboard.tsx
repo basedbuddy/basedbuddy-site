@@ -32,9 +32,23 @@ function Row({ row, mine }: { row: BoardRow; mine: boolean }) {
           <span className="inline-flex size-7 items-center justify-center text-dim">{row.rank}</span>
         )}
       </td>
-      <td className={cn(cell, 'font-mono text-sm')}>
-        {shortAddress(row.address)}
-        {mine && <span className="ml-2 text-[10px] tracking-[0.16em] text-brand">YOU</span>}
+      <td className={cell}>
+        <div className="flex items-center gap-2" title={row.address}>
+          <div className="flex min-w-0 flex-col">
+            <span
+              className={cn(
+                'max-w-56 truncate',
+                row.name ? 'text-sm font-bold' : 'font-mono text-sm',
+              )}
+            >
+              {row.name ?? shortAddress(row.address)}
+            </span>
+            {row.name && (
+              <span className="font-mono text-[11px] text-dim">{shortAddress(row.address)}</span>
+            )}
+          </div>
+          {mine && <span className="shrink-0 font-mono text-[10px] tracking-[0.16em] text-brand">YOU</span>}
+        </div>
       </td>
       <td className={cell}>{row.current}</td>
       <td className={cn(cell, 'font-bold')}>{row.best}</td>

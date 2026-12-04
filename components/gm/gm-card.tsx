@@ -97,12 +97,16 @@ export function GmCard({
             </div>
             <div
               style={{
-                display: 'flex',
+                display: 'block',
+                width: 612,
                 marginTop: 18,
                 fontSize: 36,
                 fontWeight: 700,
                 lineHeight: 1.1,
                 color: c.blueLight,
+                overflow: 'hidden',
+                whiteSpace: 'nowrap',
+                textOverflow: 'ellipsis',
               }}
             >
               {model.address ?? 'Your wallet'}
