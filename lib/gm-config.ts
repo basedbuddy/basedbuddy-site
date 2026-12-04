@@ -99,9 +99,9 @@ export type Tier = 0 | 1 | 2 | 3 | 4
 
 export const tiers = [
   { tier: 1, name: 'Early Bird', milestone: 'First GM', days: 1, color: '#4d8aff' },
-  { tier: 2, name: 'Morning Regular', milestone: '7 day best streak', days: 7, color: '#3ddc97' },
-  { tier: 3, name: 'Streak Master', milestone: '30 day best streak', days: 30, color: '#b48cff' },
-  { tier: 4, name: 'GM Legend', milestone: '100 day best streak', days: 100, color: '#f5c542' },
+  { tier: 2, name: 'Morning Regular', milestone: '7 day streak', days: 7, color: '#3ddc97' },
+  { tier: 3, name: 'Streak Master', milestone: '30 day streak', days: 30, color: '#b48cff' },
+  { tier: 4, name: 'GM Legend', milestone: '100 day streak', days: 100, color: '#f5c542' },
 ] as const
 
 export function tierFor(bestStreak: number): Tier {
@@ -142,7 +142,6 @@ export type CardModel = {
   week: boolean[]
   tier: Tier
   pill: string
-  pillColor: string | null
 }
 
 export function cardModel(
@@ -162,7 +161,6 @@ export function cardModel(
     week: weekDays(p, today),
     tier,
     pill: info ? info.name : emptyPill,
-    pillColor: info ? info.color : null,
   }
 }
 

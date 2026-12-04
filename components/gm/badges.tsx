@@ -85,34 +85,48 @@ export function Badges({
           return (
             <li key={info.tier}>
               <article
-                className={cn(
-                  'flex h-full flex-col border border-line bg-panel p-4 transition-colors md:p-6',
-                  claimable && 'bg-brand/[0.08]',
-                )}
-                style={{ borderTop: `2px solid ${info.color}` }}
+                className="flex h-full flex-col rounded-2xl border-[3px] bg-[#0b1020] p-3 md:p-4"
+                style={{ borderColor: info.color }}
               >
-                <div className="flex items-start justify-between gap-3">
-                  <span className="font-mono text-[10px] tracking-[0.16em] text-dim">
+                <div className="flex items-center justify-between gap-2 px-1">
+                  <span className="text-lg font-bold leading-none text-[#ffffff] md:text-xl">GM</span>
+                  <span
+                    className="text-[10px] font-bold tracking-[0.08em] md:text-xs"
+                    style={{ color: info.color }}
+                  >
                     {`BADGE ${info.tier} OF 4`}
                   </span>
-                  {claimed && <Check className="size-4 text-[#3ddc97]" aria-hidden="true" />}
-                  {locked && !showLoading && <Lock className="size-4 text-dim" aria-hidden="true" />}
                 </div>
 
-                <div className={cn('mt-5 flex justify-center', locked && 'opacity-40 grayscale-[60%]')}>
-                  <BuddyCharacter tier={info.tier as Tier} size={88} />
+                <div className="mt-3 flex aspect-[5/4] items-center justify-center rounded-xl border-2 border-[#2a3a66] bg-[#16203a]">
+                  <BuddyCharacter
+                    tier={info.tier as Tier}
+                    size={110}
+                    className={cn(
+                      'h-auto w-[66px] transition-opacity sm:w-[88px] md:w-[110px]',
+                      locked && 'opacity-35',
+                    )}
+                  />
                 </div>
 
-                <h3 className="mt-5 text-lg font-bold leading-tight tracking-[-0.02em] text-fg md:text-xl">
+                <h3 className="mt-3 text-center text-base font-bold leading-tight tracking-[-0.02em] text-[#ffffff] md:text-2xl">
                   {info.name}
                 </h3>
-                <p className="mt-1 text-sm leading-relaxed text-dim">{info.milestone}</p>
+                <p
+                  className="mt-1 text-center text-[11px] font-bold uppercase tracking-[0.06em] md:text-sm"
+                  style={{ color: info.color }}
+                >
+                  {info.milestone}
+                </p>
+                <p className="mt-1 text-center text-[10px] text-[#8fa0cc] md:text-xs">
+                  Based Buddy All Roads Lead to Base
+                </p>
 
-                <div className="mt-auto pt-5">
+                <div className="mt-auto pt-4">
                   {showLoading ? (
                     <div className="h-10 animate-pulse bg-line/70" />
                   ) : claimed ? (
-                    <p className="flex h-10 items-center gap-2 text-sm font-bold text-[#3ddc97]">
+                    <p className="flex h-10 items-center justify-center gap-2 text-sm font-bold text-[#3ddc97]">
                       <Check className="size-4" aria-hidden="true" />
                       Claimed
                     </p>
@@ -140,7 +154,8 @@ export function Badges({
                       </button>
                     )
                   ) : (
-                    <p className="flex h-10 items-center font-mono text-xs tracking-[0.08em] text-dim">
+                    <p className="flex h-10 items-center justify-center gap-1.5 font-mono text-xs tracking-[0.08em] text-[#8fa0cc]">
+                      <Lock className="size-3.5" aria-hidden="true" />
                       {progressLine(address ? bestStreak : 0, info.days)}
                     </p>
                   )}

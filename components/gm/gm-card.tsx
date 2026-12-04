@@ -7,12 +7,18 @@ const FRAME = 24
 export const INNER_WIDTH = CARD_WIDTH - FRAME * 2
 export const INNER_HEIGHT = CARD_HEIGHT - FRAME * 2
 
-const label = (mono: string) => ({
-  fontFamily: mono,
-  fontSize: 15,
-  letterSpacing: 2.5,
+const label = {
+  fontSize: 20,
+  fontWeight: 700,
+  letterSpacing: 1,
   color: c.muted,
-})
+}
+
+const box = {
+  border: `2px solid ${c.stroke}`,
+  borderRadius: 18,
+  background: c.panel,
+}
 
 /**
  * The 1200 by 675 GM card. Inline styles and flex only, so the same markup
@@ -21,15 +27,15 @@ const label = (mono: string) => ({
 export function GmCard({
   model,
   sans = 'Geist',
-  mono = 'Geist Mono',
   framed = true,
 }: {
   model: CardModel
   sans?: string
-  mono?: string
   /** Adds the page colored frame around the card, as in the share image. */
   framed?: boolean
 }) {
+  const numberSize = model.current >= 100 ? 60 : 96
+
   return (
     <div
       style={{
@@ -45,7 +51,7 @@ export function GmCard({
         style={{
           flex: 1,
           display: 'flex',
-          gap: 48,
+          gap: 44,
           padding: 44,
           background: c.card,
           border: `2px solid ${c.stroke}`,
@@ -60,6 +66,7 @@ export function GmCard({
             alignItems: 'center',
             justifyContent: 'center',
             background: c.panel,
+            border: `2px solid ${c.stroke}`,
             borderRadius: 24,
           }}
         >
@@ -79,10 +86,10 @@ export function GmCard({
             <div
               style={{
                 display: 'flex',
-                fontSize: 130,
+                fontSize: 136,
                 fontWeight: 700,
-                lineHeight: 0.82,
-                letterSpacing: -5,
+                lineHeight: 0.8,
+                letterSpacing: -4,
                 color: c.white,
               }}
             >
@@ -91,11 +98,11 @@ export function GmCard({
             <div
               style={{
                 display: 'flex',
-                marginTop: 16,
-                fontSize: 34,
-                lineHeight: 1.15,
+                marginTop: 18,
+                fontSize: 36,
+                fontWeight: 700,
+                lineHeight: 1.1,
                 color: c.blueLight,
-                fontFamily: mono,
               }}
             >
               {model.address ?? 'Your wallet'}
@@ -107,51 +114,60 @@ export function GmCard({
               display: 'flex',
               flexDirection: 'column',
               padding: '16px 24px 18px',
+              background: c.panel,
               border: `2px solid ${c.green}`,
               borderRadius: 20,
             }}
           >
-            <div style={{ display: 'flex', ...label(mono) }}>CURRENT STREAK</div>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 4 }}>
-              <div
-                style={{
-                  display: 'flex',
-                  fontSize: 64,
-                  fontWeight: 700,
-                  lineHeight: 1,
-                  letterSpacing: -2,
-                  color: c.green,
-                }}
-              >
-                {String(model.current)}
+            <div style={{ display: 'flex', ...label }}>CURRENT STREAK</div>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 16,
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    fontSize: numberSize,
+                    fontWeight: 700,
+                    lineHeight: 1,
+                    letterSpacing: -3,
+                    color: c.green,
+                  }}
+                >
+                  {String(model.current)}
+                </div>
+                <div style={{ display: 'flex', fontSize: 30, fontWeight: 700, color: c.green }}>
+                  day streak
+                </div>
               </div>
-              <div style={{ display: 'flex', fontSize: 26, color: c.green }}>
-                {model.current === 1 ? 'day' : 'days'}
-              </div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginTop: 14 }}>
-              <div style={{ display: 'flex', ...label(mono), fontSize: 13 }}>THIS WEEK</div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                {model.week.map((filled, i) => (
-                  <div
-                    key={i}
-                    style={{
-                      width: 24,
-                      height: 24,
-                      borderRadius: 5,
-                      background: filled ? c.green : 'transparent',
-                      border: `2px solid ${filled ? c.green : c.greenDim}`,
-                    }}
-                  />
-                ))}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  {model.week.map((filled, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        width: 32,
+                        height: 32,
+                        background: filled ? c.green : 'transparent',
+                        border: `2px solid ${filled ? c.green : c.greenDim}`,
+                      }}
+                    />
+                  ))}
+                </div>
+                <div style={{ display: 'flex', fontSize: 16, color: c.muted }}>This week</div>
               </div>
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: 16 }}>
+          <div style={{ display: 'flex', gap: 32 }}>
             {[
-              ['TOTAL GMs', model.total],
-              ['BEST STREAK', model.best],
+              ['TOTAL GMs', String(model.total)],
+              ['BEST STREAK', `${model.best} ${model.best === 1 ? 'day' : 'days'}`],
             ].map(([name, value]) => (
               <div
                 key={name}
@@ -159,24 +175,22 @@ export function GmCard({
                   flex: 1,
                   display: 'flex',
                   flexDirection: 'column',
-                  padding: '12px 20px 14px',
-                  background: c.panel,
-                  border: `2px solid ${c.stroke}`,
-                  borderRadius: 16,
+                  padding: '12px 24px 14px',
+                  ...box,
                 }}
               >
-                <div style={{ display: 'flex', ...label(mono), fontSize: 13 }}>{name}</div>
+                <div style={{ display: 'flex', ...label, fontSize: 18 }}>{name}</div>
                 <div
                   style={{
                     display: 'flex',
-                    marginTop: 4,
-                    fontSize: 40,
+                    marginTop: 2,
+                    fontSize: 36,
                     fontWeight: 700,
-                    lineHeight: 1,
-                    color: c.light,
+                    lineHeight: 1.1,
+                    color: c.white,
                   }}
                 >
-                  {String(value)}
+                  {value}
                 </div>
               </div>
             ))}
@@ -186,11 +200,11 @@ export function GmCard({
             <div
               style={{
                 display: 'flex',
-                padding: '8px 20px',
-                fontSize: 22,
+                padding: '8px 38px',
+                fontSize: 24,
                 fontWeight: 700,
-                color: model.pillColor ?? c.muted,
-                border: `2px solid ${model.pillColor ?? c.stroke}`,
+                color: c.white,
+                background: c.blue,
                 borderRadius: 999,
               }}
             >
@@ -198,10 +212,16 @@ export function GmCard({
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: 14, fontSize: 18, color: c.muted }}>
-            <span>Based Buddy</span>
-            <span>|</span>
-            <span>All Roads Lead to Base</span>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              fontSize: 20,
+              fontWeight: 700,
+            }}
+          >
+            <span style={{ color: c.light }}>All Roads Lead to Base</span>
+            <span style={{ color: c.blueLight }}>@Based_Buddy basedbuddy.dev</span>
           </div>
         </div>
       </div>

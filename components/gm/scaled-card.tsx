@@ -35,7 +35,6 @@ export function ScaledCard({ model, label }: { model: CardModel; label: string }
         <GmCard
           model={model}
           sans="var(--font-geist), sans-serif"
-          mono="var(--font-geist-mono), monospace"
           framed={false}
         />
       </div>
