@@ -63,7 +63,7 @@ export function GmCard({
             borderRadius: 24,
           }}
         >
-          <BuddyCharacter tier={model.tier} size={320} />
+          <BuddyCharacter tier={model.tier} size={352} />
         </div>
 
         <div
