@@ -2,26 +2,48 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { isAddressLike, shortAddress } from '@/lib/gm-config'
-import { resolveName } from '@/lib/gm-server'
+import { cache } from 'react'
+import {
+  cardPath,
+  cardVersion,
+  isAddressLike,
+  shareUrl,
+  shortAddress,
+  SITE_URL,
+  utcDay,
+} from '@/lib/gm-config'
+import { readPlayer, resolveName } from '@/lib/gm-server'
 
+/** Any ?v param on this page is only there to bust X's cache, so it is never read. */
 type Props = { params: Promise<{ address: string }> }
 
 const title = 'GM from Based Buddy'
 const description = 'Say GM on Base and build your streak at basedbuddy.dev'
 
+/** Shared by metadata and the page so the player is read once per request. */
+const readVersion = cache(async (wallet: `0x${string}`) => {
+  try {
+    const player = await readPlayer(wallet)
+    return player.gmCount > 0 ? cardVersion(player, utcDay()) : undefined
+  } catch (error) {
+    console.error('[gm] share version read', error)
+    return undefined
+  }
+})
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { address } = await params
   if (!isAddressLike(address)) return { title }
-  const wallet = address.toLowerCase()
-  const image = { url: `/api/gm/card/${wallet}`, width: 1200, height: 675, alt: title }
+  const wallet = address.toLowerCase() as `0x${string}`
+  const version = await readVersion(wallet)
+  const image = { url: `${SITE_URL}${cardPath(wallet, version)}`, width: 1200, height: 675, alt: title }
   return {
     title,
     description,
     openGraph: {
       title,
       description,
-      url: `/onchain/gm/share/${wallet}`,
+      url: shareUrl(wallet, version),
       siteName: 'Based Buddy',
       type: 'website',
       images: [image],
@@ -39,8 +61,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { address } = await params
   if (!isAddressLike(address)) notFound()
-  const wallet = address.toLowerCase()
-  const name = await resolveName(wallet).catch(() => null)
+  const wallet = address.toLowerCase() as `0x${string}`
+  const [name, version] = await Promise.all([
+    resolveName(wallet).catch(() => null),
+    readVersion(wallet),
+  ])
 
   return (
     <article className="px-6 pb-16 pt-10 md:px-10 md:pb-24 md:pt-14">
@@ -51,7 +76,7 @@ export default async function Page({ params }: Props) {
         </h1>
 
         <Image
-          src={`/api/gm/card/${wallet}`}
+          src={cardPath(wallet, version)}
           alt={`Buddy GM card for ${name ?? shortAddress(wallet)}`}
           width={1200}
           height={675}

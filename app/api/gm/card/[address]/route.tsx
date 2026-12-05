@@ -47,6 +47,6 @@ export async function GET(
       { name: 'Geist', data: geistBold, weight: 700, style: 'normal' },
       { name: 'Geist Mono', data: geistMono, weight: 500, style: 'normal' },
     ],
-    headers: { 'Cache-Control': 'public, max-age=300, s-maxage=600, stale-while-revalidate=3600' },
+    headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=60' },
   })
 }
