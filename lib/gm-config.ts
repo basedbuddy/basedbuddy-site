@@ -166,8 +166,24 @@ export function cardModel(
   }
 }
 
-export function shareUrl(address: string) {
-  return `${SITE_URL}/onchain/gm/share/${address.toLowerCase()}`
+/**
+ * Changes whenever the card would change, so X fetches a fresh card instead of its cached one.
+ * Uses the streak the card shows, which drops to 0 when a streak lapses.
+ */
+export function cardVersion(player: Player, today: number) {
+  return `${activeStreak(player, today)}-${player.gmCount}-${player.lastDay}`
+}
+
+const withVersion = (path: string, version?: string) =>
+  version ? `${path}?v=${encodeURIComponent(version)}` : path
+
+/** Path to the card image, relative so it works on every host. */
+export function cardPath(address: string, version?: string) {
+  return withVersion(`/api/gm/card/${address.toLowerCase()}`, version)
+}
+
+export function shareUrl(address: string, version?: string) {
+  return withVersion(`${SITE_URL}/onchain/gm/share/${address.toLowerCase()}`, version)
 }
 
 export function tweetUrl(address: string, player: Player, today: number) {
@@ -176,6 +192,6 @@ export function tweetUrl(address: string, player: Player, today: number) {
     `gm Base 🟦 Day ${activeStreak(player, today)} on Buddy GM. ${tier ? tier.name : 'Early Bird'}.`,
     'Say yours with @Based_Buddy 👇',
   ].join('\n\n')
-  const params = new URLSearchParams({ text, url: shareUrl(address) })
+  const params = new URLSearchParams({ text, url: shareUrl(address, cardVersion(player, today)) })
   return `https://twitter.com/intent/tweet?${params.toString()}`
 }
