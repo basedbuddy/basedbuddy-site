@@ -50,6 +50,8 @@ export type Metric = {
   sourceUrl: string
   note: string
   scope?: string
+  /** Set for tiles whose history comes from saved daily snapshots. `since` is the first saved UTC day. */
+  history?: { since: string | null }
   status: MetricStatus
 }
 
@@ -68,6 +70,8 @@ const DEXSCREENER = { source: 'DexScreener', sourceUrl: 'https://dexscreener.com
 const COINGECKO = { source: 'CoinGecko', sourceUrl: 'https://www.coingecko.com' }
 
 const llamaNote = 'Figures follow DefiLlama methodology for Base.'
+const snapshotNote =
+  'History for this tile is saved daily by Base Pulse, so changes and the sparkline fill in as days are recorded.'
 const x402Note =
   'x402 counts onchain USDC settlements by facilitators. It can include bot activity, self dealing and wash trading, and many payments are tiny. Treat it as protocol activity, not audited commerce. One Visa and Artemis analysis found roughly 4,000 wallets drive about 90% of adjusted x402 spending.'
 const stocksNote =
@@ -138,7 +142,7 @@ export const METRICS: MetricDef[] = [
     unit: 'usd',
     kind: 'level',
     ...LLAMA,
-    note: `${llamaNote} Sum of Base TVL for protocols DefiLlama lists in the RWA category. No history is available for this sum, so changes show n/a.`,
+    note: `${llamaNote} Sum of Base TVL for protocols DefiLlama lists in the RWA category. History adds up each protocol's daily Base TVL, and change compares the live total with that sum from that many days earlier.`,
   },
   {
     id: 'stock_tokens',
@@ -157,7 +161,7 @@ export const METRICS: MetricDef[] = [
     unit: 'usd',
     kind: 'level',
     ...DEXSCREENER,
-    note: `${stocksNote} Market cap is total supply times NAV price when Coinbase publishes one, otherwise the DexScreener price. Tokens with no price are left out.`,
+    note: `${stocksNote} Market cap is total supply times NAV price when Coinbase publishes one, otherwise the DexScreener price. Tokens with no price are left out. ${snapshotNote}`,
   },
   {
     id: 'stock_volume',
@@ -166,7 +170,7 @@ export const METRICS: MetricDef[] = [
     unit: 'usd',
     kind: 'daily',
     ...DEXSCREENER,
-    note: `${stocksNote} DexScreener only reports a rolling 24h figure, so longer ranges show n/a.`,
+    note: `${stocksNote} DexScreener only reports a rolling 24h figure, so every range shows that figure and compares it with the saved figure from that many days earlier. ${snapshotNote}`,
   },
   {
     id: 'stablecoin_net_change',
@@ -208,7 +212,7 @@ export const METRICS: MetricDef[] = [
     source: 'Coinbase x402 Bazaar',
     sourceUrl: 'https://docs.cdp.coinbase.com/x402/bazaar',
     scope: 'All networks',
-    note: 'Resources listed in the Coinbase x402 Bazaar discovery index across every network it supports. A listing is not proof of use. No history is available, so changes show n/a.',
+    note: 'Resources listed in the Coinbase x402 Bazaar discovery index across every network it supports. A listing is not proof of use. History for this tile is saved daily by Base Pulse, so changes and the sparkline fill in as days are recorded.',
   },
   {
     id: 'ai_agent_mcap',
@@ -217,7 +221,7 @@ export const METRICS: MetricDef[] = [
     unit: 'usd',
     kind: 'level',
     ...COINGECKO,
-    note: "Tokens in both CoinGecko's AI Agents and Base Ecosystem categories, from the top 250 of each by market cap. CoinGecko only gives a 24h change.",
+    note: `Tokens in both CoinGecko's AI Agents and Base Ecosystem categories, from the top 250 of each by market cap. The 24h change comes from CoinGecko. ${snapshotNote}`,
   },
   {
     id: 'base_ecosystem_mcap',
@@ -226,7 +230,7 @@ export const METRICS: MetricDef[] = [
     unit: 'usd',
     kind: 'level',
     ...COINGECKO,
-    note: "Sum of the top 250 tokens by market cap in CoinGecko's Base Ecosystem category. Multichain tokens such as USDC count at their full market cap. CoinGecko only gives a 24h change.",
+    note: `Sum of the top 250 tokens by market cap in CoinGecko's Base Ecosystem category. Multichain tokens such as USDC count at their full market cap. The 24h change comes from CoinGecko. ${snapshotNote}`,
   },
   {
     id: 'x402_payments_daily',

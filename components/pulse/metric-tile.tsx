@@ -66,7 +66,18 @@ export function MetricTile({ metric, range, now }: { metric: Metric; range: Rang
             </div>
             <ChangeBadge change={change} caption={changeLabel(metric, range)} />
           </div>
-          <Sparkline values={metric.series.slice(-days)} change={change} days={days} />
+          <Sparkline
+            values={metric.series.slice(-days)}
+            change={change}
+            days={days}
+            emptyLabel={
+              metric.history
+                ? metric.history.since
+                  ? `Building history, tracking since ${formatDay(metric.history.since)}`
+                  : 'Building history, starts today'
+                : undefined
+            }
+          />
         </>
       ) : (
         <div className="flex min-h-36 flex-col justify-center gap-2 border-t border-dashed border-line pt-4">
