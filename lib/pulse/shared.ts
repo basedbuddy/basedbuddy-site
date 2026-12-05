@@ -317,12 +317,20 @@ export const shareUrl = (selection: string[], range: Range) =>
 export const cardPath = (selection: string[], range: Range) =>
   `/api/pulse/card?${viewQuery(selection, range)}`
 
-export const TWEET_TEXT =
-  'Live Base stats from Base Pulse 🟦 Which number are you watching most? #Base #BasedBuddy'
+/** Ends with a blank line so the link X appends from the url parameter sits on its own line. */
+export const TWEET_TEXT = [
+  'Live Base stats from Base Pulse 🟦',
+  'Which number are you watching most?',
+  '',
+  '#Base #BasedBuddy',
+  '',
+  '',
+].join('\n')
 
 export function tweetUrl(selection: string[], range: Range) {
-  const params = new URLSearchParams({ text: TWEET_TEXT, url: shareUrl(selection, range) })
-  return `https://twitter.com/intent/tweet?${params.toString()}`
+  const text = encodeURIComponent(TWEET_TEXT)
+  const url = encodeURIComponent(shareUrl(selection, range))
+  return `https://twitter.com/intent/tweet?text=${text}&url=${url}`
 }
 
 export function metricValue(metric: Metric, range: Range) {
