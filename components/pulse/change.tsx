@@ -64,11 +64,21 @@ const stroke: Record<Direction, string> = {
   none: 'stroke-dim',
 }
 
-export function Sparkline({ values, change, days }: { values: number[]; change: number | null; days: number }) {
+export function Sparkline({
+  values,
+  change,
+  days,
+  emptyLabel = 'No history from source',
+}: {
+  values: number[]
+  change: number | null
+  days: number
+  emptyLabel?: string
+}) {
   if (values.length < 2) {
     return (
       <div className="flex h-12 items-center border-t border-dashed border-line">
-        <span className="font-mono text-[10px] tracking-[0.12em] text-dim">NO HISTORY FROM SOURCE</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-dim">{emptyLabel}</span>
       </div>
     )
   }

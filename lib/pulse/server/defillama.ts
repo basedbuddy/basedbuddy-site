@@ -129,7 +129,7 @@ type LlamaProtocol = {
 export const getProtocols = cached(
   'llama-protocols',
   REVALIDATE,
-  async (): Promise<SourceResult & { basenamesSlug: string | null }> => {
+  async (): Promise<SourceResult & { basenamesSlug: string | null; rwaSlugs: string[] }> => {
     const label = 'DefiLlama protocols'
     const all = await getJson<LlamaProtocol[]>('https://api.llama.fi/protocols', label, {
       timeoutMs: 30000,
@@ -168,6 +168,7 @@ export const getProtocols = cached(
 
     return {
       basenamesSlug,
+      rwaSlugs: rwa.map((row) => row.slug),
       metrics: {
         rwa_tvl: {
           value: rwa.reduce((sum, row) => sum + row.baseTvl, 0),
@@ -183,6 +184,56 @@ export const getProtocols = cached(
     }
   },
 )
+
+type ProtocolDetail = {
+  chainTvls?: Record<string, { tvl?: { date: number | string; totalLiquidityUSD: number | string }[] }>
+}
+
+/** One protocol's Base TVL per complete UTC day, with gaps carried forward from the last known day. */
+async function protocolBaseDays(slug: string): Promise<Map<number, number>> {
+  const label = `DefiLlama ${slug} history`
+  const detail = await getJson<ProtocolDetail>(
+    `https://api.llama.fi/protocol/${encodeURIComponent(slug)}`,
+    label,
+    { timeoutMs: 30000 },
+  )
+  const history = detail?.chainTvls?.Base?.tvl
+  requireShape(Array.isArray(history), label, 'chainTvls.Base.tvl')
+  const points = completeDays(
+    history.map((entry) => [Number(entry.date), num(entry.totalLiquidityUSD) ?? Number.NaN]),
+  )
+  const days = new Map<number, number>()
+  const yesterday = startOfUtcDay() - DAY
+  for (let i = 0; i < points.length; i++) {
+    const [day, value] = points[i]
+    const until = i + 1 < points.length ? points[i + 1][0] : yesterday + DAY
+    for (let d = day; d < until; d += DAY) days.set(d, value)
+  }
+  return days
+}
+
+/** Daily RWA Base TVL from each protocol's history. Overrides the snapshot only rwa_tvl from getProtocols. */
+export const getRwaHistory = cached('llama-rwa-history', REVALIDATE, async (): Promise<SourceResult> => {
+  const protocols = await getProtocols()
+  const live = protocols.metrics?.rwa_tvl
+  const rwaSlugs = protocols.rwaSlugs
+  requireShape(live?.value != null && rwaSlugs.length > 0, 'DefiLlama RWA history', 'RWA protocols on Base')
+
+  const totals = new Map<number, number>()
+  for (let i = 0; i < rwaSlugs.length; i += 4) {
+    const batch = await Promise.all(rwaSlugs.slice(i, i + 4).map(protocolBaseDays))
+    for (const days of batch) {
+      for (const [day, value] of days) totals.set(day, (totals.get(day) ?? 0) + value)
+    }
+  }
+  const points: Point[] = [...totals.entries()].sort((a, b) => a[0] - b[0])
+  const fetchedAt = nowIso()
+  return {
+    metrics: {
+      rwa_tvl: { ...levelMetric(points, { value: live.value, asOf: live.asOf ?? fetchedAt }), fetchedAt },
+    },
+  }
+})
 
 export const getBasenamesFees = cached('llama-basenames', REVALIDATE, async (): Promise<SourceResult> => {
   const { basenamesSlug } = await getProtocols()

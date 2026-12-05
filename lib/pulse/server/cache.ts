@@ -4,7 +4,7 @@ import type { Metric, PulseTables } from '../shared'
 
 export type MetricData = Pick<
   Metric,
-  'value' | 'values' | 'change24h' | 'change7d' | 'change30d' | 'series' | 'asOf' | 'fetchedAt'
+  'value' | 'values' | 'change24h' | 'change7d' | 'change30d' | 'series' | 'asOf' | 'fetchedAt' | 'history'
 > & { scope?: string }
 
 export type SourceResult = {

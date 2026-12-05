@@ -1,6 +1,15 @@
 import 'server-only'
+import { after } from 'next/server'
 import { cache } from 'react'
 import { METRICS, type Metric, type PulseData, type PulseTables, type SourceStatus } from '../shared'
+import {
+  applyHistory,
+  dayKey,
+  readTrackedSnapshots,
+  TRACKED_METRICS,
+  writeSnapshots,
+  type SnapshotRow,
+} from '../snapshots'
 import type { MetricData, SourceResult } from './cache'
 import { getCoinGecko } from './coingecko'
 import {
@@ -9,6 +18,7 @@ import {
   getDexVolume,
   getMerchantCheckout,
   getProtocols,
+  getRwaHistory,
   getStablecoins,
   getTvl,
   getX402Volume,
@@ -26,6 +36,7 @@ function sources(includeAgentEconomy: boolean): Source[] {
     { name: 'defillama-dex-volume', run: getDexVolume },
     { name: 'defillama-chain-fees', run: getChainFees },
     { name: 'defillama-protocols', run: getProtocols },
+    { name: 'defillama-rwa-history', run: getRwaHistory },
     { name: 'defillama-coinbase-commerce', run: getMerchantCheckout },
     { name: 'defillama-x402', run: getX402Volume },
     { name: 'defillama-basenames-fees', run: getBasenamesFees },
@@ -61,6 +72,58 @@ async function runSource(source: Source) {
   }
 }
 
+const SNAPSHOT_SOURCE = 'supabase-snapshots'
+const LAZY_WRITE_INTERVAL_MS = 60 * 60_000
+let lastLazyWrite = 0
+let lastWriteError: string | null = null
+
+/** Reads saved history. A failure leaves the tiles exactly as they are without history. */
+async function loadSnapshots(): Promise<{ rows: SnapshotRow[] | null; status: SourceStatus }> {
+  const recent = recentFailures.get(SNAPSHOT_SOURCE)
+  if (recent && Date.now() - recent.at < FAILURE_COOLDOWN_MS) {
+    return { rows: null, status: { name: SNAPSHOT_SOURCE, status: 'failed', error: recent.error } }
+  }
+  try {
+    const rows = await readTrackedSnapshots()
+    recentFailures.delete(SNAPSHOT_SOURCE)
+    const status: SourceStatus = lastWriteError
+      ? { name: SNAPSHOT_SOURCE, status: 'failed', error: lastWriteError }
+      : { name: SNAPSHOT_SOURCE, status: 'ok', error: null }
+    return { rows, status }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown error'
+    recentFailures.set(SNAPSHOT_SOURCE, { error: message, at: Date.now() })
+    console.error(`[pulse] ${SNAPSHOT_SOURCE}: ${message}`)
+    return { rows: null, status: { name: SNAPSHOT_SOURCE, status: 'failed', error: message } }
+  }
+}
+
+/**
+ * Starts history before the first cron run by inserting today's row for any tracked metric that
+ * has none yet. Never overwrites, runs after the response, at most once an hour per instance.
+ */
+function scheduleFirstWrite(data: Record<string, MetricData>, rows: SnapshotRow[]) {
+  if (Date.now() - lastLazyWrite < LAZY_WRITE_INTERVAL_MS) return
+  lastLazyWrite = Date.now()
+  const today = dayKey()
+  const saved = new Set(rows.filter((row) => row.day === today).map((row) => row.metric_id))
+  const values: Record<string, number> = {}
+  for (const id of TRACKED_METRICS) {
+    const value = data[id]?.value
+    if (value !== null && value !== undefined && !saved.has(id)) values[id] = value
+  }
+  if (Object.keys(values).length === 0) return
+  after(async () => {
+    try {
+      await writeSnapshots(values, 'ignore')
+      lastWriteError = null
+    } catch (error) {
+      lastWriteError = error instanceof Error ? error.message : 'Unknown error'
+      console.error(`[pulse] ${SNAPSHOT_SOURCE} write: ${lastWriteError}`)
+    }
+  })
+}
+
 const emptyTables: PulseTables = {
   protocols: null,
   rwa: null,
@@ -73,7 +136,10 @@ const emptyTables: PulseTables = {
 
 export const getPulse = cache(async (): Promise<PulseData> => {
   const includeAgentEconomy = agenteconomyEnabled()
-  const runs = await Promise.all(sources(includeAgentEconomy).map(runSource))
+  const [runs, snapshots] = await Promise.all([
+    Promise.all(sources(includeAgentEconomy).map(runSource)),
+    loadSnapshots(),
+  ])
 
   const data: Record<string, MetricData> = {}
   const hidden = new Set<string>()
@@ -83,6 +149,13 @@ export const getPulse = cache(async (): Promise<PulseData> => {
     Object.assign(data, run.result.metrics)
     Object.assign(tables, run.result.tables)
     run.result.hidden?.forEach((id) => hidden.add(id))
+  }
+
+  if (snapshots.rows) {
+    for (const id of TRACKED_METRICS) {
+      if (data[id]) data[id] = applyHistory(id, data[id], snapshots.rows)
+    }
+    scheduleFirstWrite(data, snapshots.rows)
   }
 
   const metrics: Metric[] = []
@@ -111,7 +184,7 @@ export const getPulse = cache(async (): Promise<PulseData> => {
   return {
     metrics,
     tables,
-    sources: runs.map((run) => run.status),
+    sources: [...runs.map((run) => run.status), snapshots.status],
     generatedAt: new Date().toISOString(),
     agenteconomyEnabled: includeAgentEconomy,
   }
