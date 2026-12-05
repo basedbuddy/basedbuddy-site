@@ -165,6 +165,11 @@ export const offchainPlaceholders: CardData[] = [
         description: "See your wallet's year on Base.",
         href: '/offchain/base-wrapped',
       },
+      {
+        title: 'Base Pulse',
+        description: 'Live Base stats, up or down, with no spin.',
+        href: '/offchain/base-pulse',
+      },
     ],
   },
 ]

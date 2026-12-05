@@ -171,6 +171,8 @@
   --color-fg: #e8eaed;
   --color-dim: #8a8f98;
   --color-brand: #0052ff;
+  --color-up: #3ddc97;
+  --color-down: #ff6b6b;
   --animate-blink: blink 1.1s steps(1, end) infinite;
   --animate-fade-in: fade-in 600ms ease-out both;
 
