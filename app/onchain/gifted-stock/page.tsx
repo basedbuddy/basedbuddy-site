@@ -29,12 +29,6 @@ const campaignRules = [
   'Some tasks count after 10 seconds on the page, wait 30 seconds and check again if a check comes back short',
 ]
 
-const latestCampaigns = [
-  'Stocks N Songs, first come first served',
-  'XMAS Campaign, dropping Dec 14',
-  'More campaigns on the Campaigns page',
-]
-
 const telegramSteps = [
   '1. In Settings on Gifted Stock, open connections, press Connect Telegram, then Open Telegram, press Start in the bot and press Connect.',
   '2. Open the Telegram bot tab, press Add to a group, pick your group and let Telegram make @giftedstock_bot an admin. Then press the refresh icon.',
@@ -286,8 +280,16 @@ export default function Page() {
           </p>
         </Section>
 
-        <Section id="latest-campaigns" label="Latest campaigns">
-          <CardList items={latestCampaigns} />
+        <Section id="current-campaigns" label="Current campaigns">
+          <p className="max-w-2xl text-lg leading-relaxed text-dim">
+            Campaigns change all the time. I post every new one as it drops, so
+            follow my announcement channel for the current list.
+          </p>
+          <div className="mt-6">
+            <ExternalLink href="https://t.me/giftedstock_announcement">
+              Gifted Stock Announcements
+            </ExternalLink>
+          </div>
         </Section>
 
         <Section id="find-them" label="Find them">
