@@ -4,6 +4,7 @@ import { Info } from 'lucide-react'
 import { useId, useState } from 'react'
 import {
   changeLabel,
+  dataAsOfDay,
   formatDay,
   formatValue,
   metricChange,
@@ -26,10 +27,7 @@ export function MetricTile({ metric, range, now }: { metric: Metric; range: Rang
   const value = metricValue(metric, range)
   const change = metricChange(metric, range)
   const days = SPARK_DAYS[range]
-  const dailyAsOf =
-    metric.asOf && metric.fetchedAt && metric.asOf.slice(0, 10) !== metric.fetchedAt.slice(0, 10)
-      ? formatDay(metric.asOf)
-      : null
+  const dailyAsOf = dataAsOfDay(metric)
 
   return (
     <article className="flex flex-col gap-4 bg-panel p-5 md:p-6">
