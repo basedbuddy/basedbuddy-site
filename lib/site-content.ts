@@ -125,9 +125,14 @@ export const onchainCards: CardData[] = [
       {
         title: 'Lexigotchi',
         description: 'A word pet game on Base, in beta.',
-        href: '/onchain/lexigotchi',
-      },
-    ],
+  href: '/onchain/lexigotchi',
+  },
+  {
+  title: 'Gifted Stock',
+  description: 'Onchain stocks and mystery boxes on Base, live.',
+  href: '/onchain/gifted-stock',
+  },
+  ],
   },
   {
     tag: 'LIVE',
