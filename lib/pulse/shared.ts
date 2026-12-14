@@ -51,7 +51,11 @@ export type Metric = {
   note: string
   scope?: string
   /** Set for tiles whose history comes from saved daily snapshots. `since` is the first saved UTC day. */
-  history?: { since: string | null }
+  history?: {
+    since: string | null
+    /** The sparkline is hidden for any range that has no comparable snapshot to compare against. */
+    strict?: boolean
+  }
   status: MetricStatus
 }
 
@@ -161,7 +165,7 @@ export const METRICS: MetricDef[] = [
     unit: 'usd',
     kind: 'level',
     ...DEXSCREENER,
-    note: `${stocksNote} Market cap is total supply times NAV price when Coinbase publishes one, otherwise the DexScreener price. Tokens with no price are left out. ${snapshotNote}`,
+    note: `Total supply value of Coinbase tokenized stocks, priced by NAV or the top Base pair on DexScreener. Tokens with no price are excluded. Supply is each token's total supply from Coinbase, not only what trades on Base DEX pools. These are certificates of economic exposure issued by Coinbase Onchain SPV, not shares. ${snapshotNote}`,
   },
   {
     id: 'stock_volume',
@@ -357,6 +361,12 @@ export function metricChange(metric: Metric, range: Range) {
   if (range === '24h') return metric.change24h
   if (range === '7d') return metric.change7d
   return metric.change30d
+}
+
+/** Sparkline points for a range. A strict history tile with no change for the range has none to show. */
+export function sparkValues(metric: Metric, range: Range) {
+  if (metric.history?.strict && metricChange(metric, range) === null) return []
+  return metric.series.slice(-SPARK_DAYS[range])
 }
 
 export function windowLabel(metric: Metric, range: Range) {

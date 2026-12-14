@@ -12,6 +12,7 @@ import {
   relativeTime,
   SECTIONS,
   SPARK_DAYS,
+  sparkValues,
   windowLabel,
   type Metric,
   type Range,
@@ -65,7 +66,7 @@ export function MetricTile({ metric, range, now }: { metric: Metric; range: Rang
             <ChangeBadge change={change} caption={changeLabel(metric, range)} />
           </div>
           <Sparkline
-            values={metric.series.slice(-days)}
+            values={sparkValues(metric, range)}
             change={change}
             days={days}
             emptyLabel={

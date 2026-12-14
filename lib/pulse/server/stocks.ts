@@ -154,7 +154,18 @@ function checkedSupply(supply: number | null, dexPrice: number | null, dexMarket
   return supply
 }
 
-export const getStockMarkets = cached('dexscreener-stocks', 300, async (): Promise<SourceResult> => {
+export type StockDetail = {
+  token: StockToken
+  dexPrice: number | null
+  dexMarketCap: number | null
+  /** Supply after the power of ten check, the one used for the total. */
+  supply: number | null
+  price: number | null
+  row: StockRow
+}
+
+/** One entry per Coinbase token with the inputs behind its market cap. Not cached. */
+export async function collectStockDetails(): Promise<StockDetail[]> {
   const { tokens } = await getStockList()
   const pairs = await inBatches(
     tokens.map((token) => token.address),
@@ -177,16 +188,17 @@ export const getStockMarkets = cached('dexscreener-stocks', 300, async (): Promi
     byToken.set(address, list)
   }
 
-  const rows: StockRow[] = tokens.map((token) => {
+  return tokens.map((token) => {
     const tokenPairs = byToken.get(token.address) ?? []
     const top = tokenPairs.reduce<DexPair | null>(
       (best, pair) => ((pair.liquidity?.usd ?? 0) > (best?.liquidity?.usd ?? -1) ? pair : best),
       null,
     )
     const dexPrice = num(top?.priceUsd)
+    const dexMarketCap = num(top?.marketCap)
     const price = token.navPrice ?? dexPrice
-    const supply = checkedSupply(token.totalSupply, dexPrice, num(top?.marketCap))
-    return {
+    const supply = checkedSupply(token.totalSupply, dexPrice, dexMarketCap)
+    const row: StockRow = {
       address: token.address,
       symbol: token.symbol,
       name: token.name,
@@ -196,7 +208,12 @@ export const getStockMarkets = cached('dexscreener-stocks', 300, async (): Promi
       liquidity: tokenPairs.reduce((sum, pair) => sum + (num(pair.liquidity?.usd) ?? 0), 0),
       marketCap: supply !== null && price !== null ? supply * price : null,
     }
+    return { token, dexPrice, dexMarketCap, supply, price, row }
   })
+}
+
+export const getStockMarkets = cached('dexscreener-stocks', 300, async (): Promise<SourceResult> => {
+  const rows = (await collectStockDetails()).map((detail) => detail.row)
 
   const priced = rows.filter((row) => row.marketCap !== null)
   if (priced.length === 0) throw new Error('DexScreener: no Base prices for any stock token')

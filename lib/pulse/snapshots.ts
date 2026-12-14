@@ -85,9 +85,29 @@ function baseFor(byDay: Map<string, number>, days: number) {
   return null
 }
 
+/**
+ * Metrics whose stored values must stay within this factor of the live value to be used. Older
+ * rows can come from a different calculation, and comparing against them gives a false change.
+ */
+const MAX_DRIFT_FACTOR: Record<string, number> = { stock_mcap: 10 }
+
+function isComparable(id: string, live: number | null, stored: number) {
+  const factor = MAX_DRIFT_FACTOR[id]
+  if (factor === undefined || live === null) return true
+  if (!(live > 0) || !(stored > 0)) return false
+  const ratio = stored / live
+  return ratio <= factor && ratio >= 1 / factor
+}
+
 export function applyHistory(id: string, metric: MetricData, rows: SnapshotRow[]): MetricData {
   const live = metric.value
-  const own = rows.filter((row) => row.metric_id === id)
+  const stored = rows.filter((row) => row.metric_id === id)
+  const own = stored.filter((row) => isComparable(id, live, row.value))
+  if (own.length < stored.length) {
+    console.warn(
+      `[pulse] ${id}: ignored ${stored.length - own.length} of ${stored.length} stored snapshots that differ from the live value ${live} by more than ${MAX_DRIFT_FACTOR[id]}x`,
+    )
+  }
   const today = dayKey()
   const byDay = new Map(own.map((row) => [row.day, row.value]))
   const past = own.filter((row) => row.day < today).map((row) => row.value)
@@ -99,6 +119,6 @@ export function applyHistory(id: string, metric: MetricData, rows: SnapshotRow[]
     change7d: change(7),
     change30d: change(30),
     series: live === null ? past : [...past, live],
-    history: { since: own[0]?.day ?? null },
+    history: { since: own[0]?.day ?? null, strict: id in MAX_DRIFT_FACTOR },
   }
 }

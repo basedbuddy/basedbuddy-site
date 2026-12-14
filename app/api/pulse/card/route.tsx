@@ -14,7 +14,7 @@ import {
   metricValue,
   parseView,
   SECTIONS,
-  SPARK_DAYS,
+  sparkValues,
   windowLabel,
   type Direction,
   type Metric,
@@ -223,7 +223,7 @@ function Tile({
   const spark =
     sparkWidth >= 70
       ? sparkline(
-          metric.series.slice(-SPARK_DAYS[range]),
+          sparkValues(metric, range),
           changeColor[dir],
           sparkWidth,
           56,

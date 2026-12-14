@@ -125,6 +125,35 @@ function scheduleFirstWrite(data: Record<string, MetricData>, rows: SnapshotRow[
   })
 }
 
+const MAX_CHANGE_PCT = 1000
+const MIN_CHANGE_PCT = -90
+
+/**
+ * A change above +1000% or below -90% is far more likely a data problem than a real move. It is
+ * dropped to n/a, the sparkline is hidden, and the values behind it are logged.
+ */
+function guardChanges(id: string, metric: MetricData): MetricData {
+  const fields = [
+    ['24h', 'change24h'],
+    ['7d', 'change7d'],
+    ['30d', 'change30d'],
+  ] as const
+  const guarded = { ...metric }
+  let flagged = false
+  for (const [range, field] of fields) {
+    const change = metric[field]
+    if (change === null || (change <= MAX_CHANGE_PCT && change >= MIN_CHANGE_PCT)) continue
+    const live = metric.values?.[range] ?? metric.value
+    const impliedBase = live === null || live === undefined ? null : live / (1 + change / 100)
+    console.warn(
+      `[pulse] ${id} ${range} change ${change.toFixed(1)}% is outside ${MIN_CHANGE_PCT}% to ${MAX_CHANGE_PCT}%, shown as n/a (live ${live}, implied comparison ${impliedBase})`,
+    )
+    guarded[field] = null
+    flagged = true
+  }
+  return flagged ? { ...guarded, series: [] } : metric
+}
+
 const emptyTables: PulseTables = {
   protocols: null,
   rwa: null,
@@ -157,6 +186,8 @@ async function buildPulse(): Promise<PulseData> {
       if (data[id]) data[id] = applyHistory(id, data[id], snapshots.rows)
     }
   }
+
+  for (const id of Object.keys(data)) data[id] = guardChanges(id, data[id])
 
   const metrics: Metric[] = []
   for (const def of METRICS) {
