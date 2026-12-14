@@ -4,19 +4,38 @@ import Link from 'next/link'
 import { PulseCredits } from '@/components/pulse/credits'
 import { PieceHeader } from '@/components/site/piece-header'
 import { getPulse } from '@/lib/pulse/server'
-import { cardPath, parseView, PULSE_PATH, viewQuery } from '@/lib/pulse/shared'
+import {
+  cardPath,
+  dataVersion,
+  parseVersion,
+  parseView,
+  PULSE_PATH,
+  shareUrl,
+  viewQuery,
+} from '@/lib/pulse/shared'
 
-type Props = { searchParams: Promise<{ m?: string | string[]; r?: string | string[] }> }
+type Props = {
+  searchParams: Promise<{ m?: string | string[]; r?: string | string[]; v?: string | string[] }>
+}
 
 const title = 'Base Pulse | Based Buddy'
 const description = 'Live Base stats from Base Pulse. Which number are you watching most?'
 
+/**
+ * The view plus the version that keys the card image. A version in the link is kept, so the link
+ * X was given maps to its own image URL. Without one, the current data build supplies it.
+ * The version never changes what the page renders.
+ */
+async function resolveView(searchParams: Props['searchParams']) {
+  const params = await searchParams
+  const { selection, range } = parseView(params)
+  const version = parseVersion(params.v) ?? dataVersion((await getPulse()).generatedAt)
+  return { selection, range, version }
+}
+
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const [{ selection, range }, { generatedAt }] = await Promise.all([
-    searchParams.then(parseView),
-    getPulse(),
-  ])
-  const image = { url: cardPath(selection, range, generatedAt), width: 1200, height: 675, alt: 'Base Pulse card' }
+  const { selection, range, version } = await resolveView(searchParams)
+  const image = { url: cardPath(selection, range, version), width: 1200, height: 675, alt: 'Base Pulse card' }
   return {
     title,
     description,
@@ -25,7 +44,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       description,
       images: [image],
       type: 'website',
-      url: `${PULSE_PATH}/share?${viewQuery(selection, range)}`,
+      url: shareUrl(selection, range, version),
     },
     twitter: {
       card: 'summary_large_image',
@@ -38,10 +57,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function Page({ searchParams }: Props) {
-  const [{ selection, range }, { generatedAt }] = await Promise.all([
-    searchParams.then(parseView),
-    getPulse(),
-  ])
+  const { selection, range, version } = await resolveView(searchParams)
   const query = viewQuery(selection, range)
 
   return (
@@ -57,7 +73,7 @@ export default async function Page({ searchParams }: Props) {
 
         <div className="mt-10 max-w-4xl border border-line bg-panel">
           <img
-            src={cardPath(selection, range, generatedAt)}
+            src={cardPath(selection, range, version)}
             alt={`Base Pulse card showing ${selection.length} selected Base metrics over ${range}`}
             width={1200}
             height={675}

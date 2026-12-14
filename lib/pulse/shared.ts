@@ -311,12 +311,26 @@ export function viewQuery(selection: string[], range: Range) {
   return `m=${sortByCatalog(selection).map(encodeURIComponent).join(',')}&r=${range}`
 }
 
-export const shareUrl = (selection: string[], range: Range) =>
-  `${SITE_URL}${PULSE_PATH}/share?${viewQuery(selection, range)}`
+/** Version of a data build: its generatedAt as epoch milliseconds. The same build always gives the same value. */
+export function dataVersion(generatedAt: string) {
+  const time = Date.parse(generatedAt)
+  return Number.isFinite(time) ? String(time) : null
+}
 
-/** `version` is the payload's generatedAt, so a new payload gets a new image URL and no stale card is reused. */
-export const cardPath = (selection: string[], range: Range, version?: string) =>
-  `/api/pulse/card?${viewQuery(selection, range)}${version ? `&v=${Date.parse(version)}` : ''}`
+/** Accepts a `v` query value only when it looks like a version, so nothing else reaches a URL. */
+export function parseVersion(value: string | string[] | null | undefined) {
+  const v = Array.isArray(value) ? value[0] : value
+  return v && /^\d{1,16}$/.test(v) ? v : null
+}
+
+const versionSuffix = (version: string | null | undefined) => (version ? `&v=${version}` : '')
+
+/** `version` comes from dataVersion, so a new data build gets a new URL and no stale link or card is reused. */
+export const shareUrl = (selection: string[], range: Range, version?: string | null) =>
+  `${SITE_URL}${PULSE_PATH}/share?${viewQuery(selection, range)}${versionSuffix(version)}`
+
+export const cardPath = (selection: string[], range: Range, version?: string | null) =>
+  `/api/pulse/card?${viewQuery(selection, range)}${versionSuffix(version)}`
 
 /** Ends with a blank line so the link X appends from the url parameter sits on its own line. */
 export const TWEET_TEXT = [
@@ -328,9 +342,9 @@ export const TWEET_TEXT = [
   '',
 ].join('\n')
 
-export function tweetUrl(selection: string[], range: Range) {
+export function tweetUrl(selection: string[], range: Range, version?: string | null) {
   const text = encodeURIComponent(TWEET_TEXT)
-  const url = encodeURIComponent(shareUrl(selection, range))
+  const url = encodeURIComponent(shareUrl(selection, range, version))
   return `https://twitter.com/intent/tweet?text=${text}&url=${url}`
 }
 

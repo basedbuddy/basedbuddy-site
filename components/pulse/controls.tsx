@@ -12,6 +12,7 @@ export function Controls({
   selection,
   range,
   cardCount,
+  version,
   onToggle,
   onRange,
   onSelectAll,
@@ -21,6 +22,7 @@ export function Controls({
   selection: string[]
   range: Range
   cardCount: number
+  version: string | null
   onToggle: (id: string) => void
   onRange: (range: Range) => void
   onSelectAll: () => void
@@ -65,7 +67,7 @@ export function Controls({
             Reset
           </button>
           <a
-            href={tweetUrl(selection, range)}
+            href={tweetUrl(selection, range, version)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-9 items-center justify-center gap-2 bg-brand px-4 text-sm font-bold text-white transition-colors hover:bg-brand/85 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand"

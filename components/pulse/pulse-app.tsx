@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import useSWR from 'swr'
 import {
   cardMetrics,
+  dataVersion,
   DEFAULT_SELECTION,
   PULSE_PATH,
   sortByCatalog,
@@ -80,6 +81,7 @@ export function PulseApp({
         selection={visibleSelection}
         range={range}
         cardCount={cardCount}
+        version={dataVersion(pulse.generatedAt)}
         onToggle={(id) =>
           change((current) => ({
             selection: current.selection.includes(id)
