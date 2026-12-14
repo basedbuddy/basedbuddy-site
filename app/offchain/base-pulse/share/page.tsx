@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PulseCredits } from '@/components/pulse/credits'
 import { PieceHeader } from '@/components/site/piece-header'
+import { getPulse } from '@/lib/pulse/server'
 import { cardPath, parseView, PULSE_PATH, viewQuery } from '@/lib/pulse/shared'
 
 type Props = { searchParams: Promise<{ m?: string | string[]; r?: string | string[] }> }
@@ -11,8 +12,11 @@ const title = 'Base Pulse | Based Buddy'
 const description = 'Live Base stats from Base Pulse. Which number are you watching most?'
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { selection, range } = parseView(await searchParams)
-  const image = { url: cardPath(selection, range), width: 1200, height: 675, alt: 'Base Pulse card' }
+  const [{ selection, range }, { generatedAt }] = await Promise.all([
+    searchParams.then(parseView),
+    getPulse(),
+  ])
+  const image = { url: cardPath(selection, range, generatedAt), width: 1200, height: 675, alt: 'Base Pulse card' }
   return {
     title,
     description,
@@ -34,7 +38,10 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function Page({ searchParams }: Props) {
-  const { selection, range } = parseView(await searchParams)
+  const [{ selection, range }, { generatedAt }] = await Promise.all([
+    searchParams.then(parseView),
+    getPulse(),
+  ])
   const query = viewQuery(selection, range)
 
   return (
@@ -50,7 +57,7 @@ export default async function Page({ searchParams }: Props) {
 
         <div className="mt-10 max-w-4xl border border-line bg-panel">
           <img
-            src={cardPath(selection, range)}
+            src={cardPath(selection, range, generatedAt)}
             alt={`Base Pulse card showing ${selection.length} selected Base metrics over ${range}`}
             width={1200}
             height={675}

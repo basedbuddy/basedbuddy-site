@@ -314,8 +314,9 @@ export function viewQuery(selection: string[], range: Range) {
 export const shareUrl = (selection: string[], range: Range) =>
   `${SITE_URL}${PULSE_PATH}/share?${viewQuery(selection, range)}`
 
-export const cardPath = (selection: string[], range: Range) =>
-  `/api/pulse/card?${viewQuery(selection, range)}`
+/** `version` is the payload's generatedAt, so a new payload gets a new image URL and no stale card is reused. */
+export const cardPath = (selection: string[], range: Range, version?: string) =>
+  `/api/pulse/card?${viewQuery(selection, range)}${version ? `&v=${Date.parse(version)}` : ''}`
 
 /** Ends with a blank line so the link X appends from the url parameter sits on its own line. */
 export const TWEET_TEXT = [
@@ -424,6 +425,13 @@ export function formatDay(iso: string | null) {
     day: 'numeric',
     timeZone: 'UTC',
   })
+}
+
+/** The "data as of" day a tile shows: set only when the data is from an earlier UTC day than the fetch. */
+export function dataAsOfDay(metric: Pick<Metric, 'asOf' | 'fetchedAt'>) {
+  return metric.asOf && metric.fetchedAt && metric.asOf.slice(0, 10) !== metric.fetchedAt.slice(0, 10)
+    ? formatDay(metric.asOf)
+    : null
 }
 
 export function relativeTime(iso: string | null, now: number) {

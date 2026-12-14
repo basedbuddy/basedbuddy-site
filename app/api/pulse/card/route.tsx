@@ -6,6 +6,7 @@ import { getPulse } from '@/lib/pulse/server'
 import {
   cardMetrics,
   changeLabel,
+  dataAsOfDay,
   direction,
   formatPercent,
   formatValue,
@@ -105,8 +106,15 @@ function Tile({ metric, range, width }: { metric: Metric; range: Range; width: n
   )
 }
 
-function asOfLabel(iso: string) {
-  const date = new Date(iso)
+/** Same rule as the tiles: the data day when it trails the fetch day, otherwise when the payload was built. */
+function asOfLabel(shown: Metric[], generatedAt: string) {
+  const days = shown
+    .filter((metric) => dataAsOfDay(metric) !== null)
+    .sort((a, b) => (b.asOf ?? '').localeCompare(a.asOf ?? ''))
+  const latest = days[0] ? dataAsOfDay(days[0]) : null
+  if (latest) return `Data as of ${latest} UTC`
+
+  const date = new Date(generatedAt)
   const day = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
   const time = date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' })
   return `As of ${day}, ${time} UTC`
@@ -149,7 +157,7 @@ export async function GET(request: NextRequest) {
               </div>
             </div>
             <div style={{ display: 'flex', marginTop: 12, fontSize: 20, color: c.muted }}>
-              {asOfLabel(pulse.generatedAt)}
+              {asOfLabel(shown, pulse.generatedAt)}
             </div>
           </div>
           <div
@@ -206,7 +214,8 @@ export async function GET(request: NextRequest) {
         { name: 'Geist', data: regular, weight: 400, style: 'normal' },
         { name: 'Geist', data: bold, weight: 700, style: 'normal' },
       ],
-      headers: { 'Cache-Control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=600' },
+      // The shared payload refreshes every 2 minutes, so the image must not outlive it by much.
+      headers: { 'Cache-Control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=60' },
     },
   )
 }

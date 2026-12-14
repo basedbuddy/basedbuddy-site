@@ -1,4 +1,5 @@
 import 'server-only'
+import { unstable_cache } from 'next/cache'
 import { after } from 'next/server'
 import { cache } from 'react'
 import { METRICS, type Metric, type PulseData, type PulseTables, type SourceStatus } from '../shared'
@@ -134,7 +135,7 @@ const emptyTables: PulseTables = {
   losers: null,
 }
 
-export const getPulse = cache(async (): Promise<PulseData> => {
+async function buildPulse(): Promise<PulseData> {
   const includeAgentEconomy = agenteconomyEnabled()
   const [runs, snapshots] = await Promise.all([
     Promise.all(sources(includeAgentEconomy).map(runSource)),
@@ -155,7 +156,6 @@ export const getPulse = cache(async (): Promise<PulseData> => {
     for (const id of TRACKED_METRICS) {
       if (data[id]) data[id] = applyHistory(id, data[id], snapshots.rows)
     }
-    scheduleFirstWrite(data, snapshots.rows)
   }
 
   const metrics: Metric[] = []
@@ -188,4 +188,29 @@ export const getPulse = cache(async (): Promise<PulseData> => {
     generatedAt: new Date().toISOString(),
     agenteconomyEnabled: includeAgentEconomy,
   }
+}
+
+const PULSE_REVALIDATE_SECONDS = 120
+
+/**
+ * The one payload behind the page tiles, /api/pulse and the share card. It is built once per
+ * window and shared, so every consumer sees the same values, ranges and generatedAt, even when
+ * a source is down. A failed source shows as unavailable until the window rolls over.
+ */
+const getSharedPulse = unstable_cache(buildPulse, ['pulse', 'payload', 'v1'], {
+  revalidate: PULSE_REVALIDATE_SECONDS,
+  tags: ['pulse', 'pulse:payload'],
+})
+
+export const getPulse = cache(async (): Promise<PulseData> => {
+  const pulse = await getSharedPulse()
+
+  try {
+    const rows = await readTrackedSnapshots()
+    const byId = Object.fromEntries(pulse.metrics.map((metric) => [metric.id, metric]))
+    scheduleFirstWrite(byId, rows)
+  } catch {
+    // History is optional. The payload above is already complete without it.
+  }
+  return pulse
 })
