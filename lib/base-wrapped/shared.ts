@@ -1,3 +1,4 @@
+import { xIntentUrl } from '@/lib/share-text'
 import { TIER_NAMES, type Tier } from './tiers'
 
 export const BASE_WRAPPED_PATH = '/offchain/base-wrapped'
@@ -100,12 +101,11 @@ export const shareUrl = (wallet: string, period: Period) =>
   `${SITE_URL}${sharePath(wallet, period)}`
 
 export function tweetUrl(result: WrappedResult) {
-  const text = `My Base Wrapped ${periodLabel(result.period)}: ${formatTxs(result)} transactions, ${result.activeDays} active days, and I reached ${tierName(result.tier)} on @Based_Buddy's Base Wrapped 🟦\n\nWhat tier are you?`
-  const params = new URLSearchParams({
-    text,
-    url: shareUrl(result.wallet, result.period),
+  return xIntentUrl({
+    headline: `My Base Wrapped ${periodLabel(result.period)}: ${formatTxs(result)} transactions, ${result.activeDays} active days, and I reached ${tierName(result.tier)} on @Based_Buddy's Base Wrapped`,
+    question: 'What tier are you?',
+    link: shareUrl(result.wallet, result.period),
   })
-  return `https://twitter.com/intent/tweet?${params.toString()}`
 }
 
 export const ERROR_MESSAGES = {

@@ -105,10 +105,10 @@ export type CardData = {
 
 export const onchainCards: CardData[] = [
   {
-    tag: 'IN PROGRESS',
+    tag: 'IN DEVELOPMENT',
     title: 'AI Agents on Base',
     description:
-      'Agents with their own personalities running DeFi on autopilot.',
+      'AI agents with personalities, living on Base',
     entries: [
       {
         title: 'The agents build',
@@ -129,7 +129,7 @@ export const onchainCards: CardData[] = [
   },
   {
   title: 'Gifted Stock',
-  description: 'Onchain stocks and mystery boxes on Base, live.',
+  description: 'Quests and boxes from Gifted Stock, built on Base',
   href: '/onchain/gifted-stock',
   },
   ],

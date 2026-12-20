@@ -36,7 +36,9 @@ const c = {
   number: "#ffffff",
   text: "#e6ecff",
   muted: "#9fb0d8",
-  glassBorder: "rgba(255, 255, 255, 0.18)",
+  cardFill: "#1a1c20",
+  cardBorder: "#32353d",
+  secondary: "#b1b7c3",
 };
 
 const changeColor: Record<Direction, string> = {
@@ -87,7 +89,7 @@ function gridBackground() {
   );
 }
 
-/** Daily series as a glowing line with a soft area under it. The data is the tile's own series. */
+/** Daily series as a flat line. The data is the tile's own series. */
 function sparkline(
   series: number[],
   color: string,
@@ -110,18 +112,8 @@ function sparkline(
     .map(([x, y], i) => `${i === 0 ? "M" : "L"}${x} ${y}`)
     .join("");
   const [lastX, lastY] = points[points.length - 1];
-  const area = `${line}L${lastX} ${height}L${points[0][0]} ${height}Z`;
   return svgUri(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-      <defs>
-        <linearGradient id="a" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="${color}" stop-opacity="0.32"/>
-          <stop offset="1" stop-color="${color}" stop-opacity="0"/>
-        </linearGradient>
-        <filter id="g" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
-      </defs>
-      <path d="${area}" fill="url(#a)"/>
-      <path d="${line}" fill="none" stroke="${color}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity="0.5" filter="url(#g)"/>
       <path d="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
       <circle cx="${lastX}" cy="${lastY}" r="3.5" fill="${color}"/>
     </svg>`,
@@ -164,43 +156,6 @@ function Arrow({ dir, size }: { dir: Direction; size: number }) {
   );
 }
 
-const glassShadow =
-  "0 0 44px rgba(0, 82, 255, 0.28), 0 14px 40px rgba(0, 0, 0, 0.7)";
-const glassFill =
-  "linear-gradient(160deg, rgba(120, 160, 255, 0.14) 0%, rgba(10, 16, 36, 0.62) 38%, rgba(4, 8, 20, 0.78) 100%)";
-
-/** Soft top edge highlight, standing in for an inner shadow. */
-function TopHighlight() {
-  return (
-    <>
-      <div
-        style={{
-          display: "flex",
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: 64,
-          background:
-            "linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0) 100%)",
-        }}
-      />
-      <div
-        style={{
-          display: "flex",
-          position: "absolute",
-          top: 0,
-          left: 28,
-          right: 28,
-          height: 1,
-          background:
-            "linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 255, 255, 0) 100%)",
-        }}
-      />
-    </>
-  );
-}
-
 function Tile({
   metric,
   range,
@@ -240,13 +195,11 @@ function Tile({
         overflow: "hidden",
         width,
         height: 200,
-        background: glassFill,
-        border: `1px solid ${c.glassBorder}`,
+        background: c.cardFill,
+        border: `1px solid ${c.cardBorder}`,
         borderRadius: 24,
-        boxShadow: glassShadow,
       }}
     >
-      <TopHighlight />
       <div
         style={{
           display: "flex",
@@ -263,7 +216,7 @@ function Tile({
               display: "flex",
               fontSize: 14,
               letterSpacing: 2,
-              color: c.blueLight,
+              color: c.secondary,
               fontWeight: 700,
             }}
           >
@@ -275,7 +228,7 @@ function Tile({
               marginTop: 5,
               fontSize: 22,
               fontWeight: 700,
-              color: c.text,
+              color: c.number,
               overflow: "hidden",
               whiteSpace: "nowrap",
               textOverflow: "ellipsis",
@@ -335,7 +288,7 @@ function Tile({
               {formatPercent(change)}
             </div>
           </div>
-          <div style={{ display: "flex", color: c.muted }}>
+          <div style={{ display: "flex", color: c.secondary }}>
             {changeLabel(metric, range)}
           </div>
           <div
@@ -343,7 +296,7 @@ function Tile({
               display: "flex",
               marginLeft: "auto",
               fontSize: 14,
-              color: c.muted,
+              color: c.secondary,
             }}
           >
             {metric.scope ?? windowLabel(metric, range)}
@@ -501,18 +454,6 @@ export async function GET(request: NextRequest) {
           alignContent: "center",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            position: "absolute",
-            top: -30,
-            left: -40,
-            right: -40,
-            bottom: -30,
-            background:
-              "radial-gradient(ellipse at center, rgba(0, 82, 255, 0.3) 0%, rgba(0, 82, 255, 0.1) 45%, rgba(0, 0, 0, 0) 72%)",
-          }}
-        />
         {shown.length > 0 ? (
           shown.map((metric) => (
             <Tile
@@ -533,16 +474,14 @@ export async function GET(request: NextRequest) {
               justifyContent: "center",
               width: WIDTH - 80,
               height: 380,
-              background: glassFill,
-              border: `1px solid ${c.glassBorder}`,
+              background: c.cardFill,
+              border: `1px solid ${c.cardBorder}`,
               borderRadius: 24,
-              boxShadow: glassShadow,
               fontSize: 32,
               fontWeight: 700,
               color: c.number,
             }}
           >
-            <TopHighlight />
             Live Base stats on basedbuddy.dev
           </div>
         )}
