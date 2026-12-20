@@ -6,7 +6,7 @@ export function Hero() {
     <section className="px-6 pt-6 md:px-10 md:pt-8">
       <div className="relative h-[30vh] min-h-44 border border-line md:h-[42vh]">
         <Image
-          src="/images/banner.jpg"
+          src="/images/base-banner-new.png"
           alt="A highway at night with streaks of blue light running toward the horizon, captioned All Roads Lead to Base"
           fill
           priority

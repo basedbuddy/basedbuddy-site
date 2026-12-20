@@ -1,3 +1,5 @@
+import { xIntentUrl } from '@/lib/share-text'
+
 export const SITE_URL = 'https://basedbuddy.dev'
 export const PULSE_PATH = '/offchain/base-pulse'
 export const CARD_LIMIT = 6
@@ -336,20 +338,13 @@ export const shareUrl = (selection: string[], range: Range, version?: string | n
 export const cardPath = (selection: string[], range: Range, version?: string | null) =>
   `/api/pulse/card?${viewQuery(selection, range)}${versionSuffix(version)}`
 
-/** Ends with a blank line so the link X appends from the url parameter sits on its own line. */
-export const TWEET_TEXT = [
-  'Live Base stats from Base Pulse 🟦',
-  'Which number are you watching most?',
-  '',
-  '#Base #BasedBuddy',
-  '',
-  '',
-].join('\n')
-
 export function tweetUrl(selection: string[], range: Range, version?: string | null) {
-  const text = encodeURIComponent(TWEET_TEXT)
-  const url = encodeURIComponent(shareUrl(selection, range, version))
-  return `https://twitter.com/intent/tweet?text=${text}&url=${url}`
+  return xIntentUrl({
+    headline: 'Live Base stats from Base Pulse',
+    question: 'Which number are you watching most?',
+    hashtags: '#Base #BasedBuddy',
+    link: shareUrl(selection, range, version),
+  })
 }
 
 export function metricValue(metric: Metric, range: Range) {

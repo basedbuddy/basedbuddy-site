@@ -12,15 +12,15 @@ import {
   type Mode,
 } from '@/lib/base-iq/rules'
 import type { FinalResult } from '@/lib/base-iq/types'
+import { xIntentUrl } from '@/lib/share-text'
 import { cn } from '@/lib/utils'
 
 function tweetUrl(mode: Mode, final: FinalResult, roundId: string) {
-  const text =
+  const headline =
     mode === 'daily'
-      ? `I scored ${final.score} on today's Base IQ Daily Challenge on @Based_Buddy 🟦\n\nCan you beat me?`
-      : `I scored ${final.score} Base IQ and reached ${final.tierReached} on @Based_Buddy's Base IQ 🟦\n\nCan you beat me?`
-  const params = new URLSearchParams({ text, url: shareUrl(roundId) })
-  return `https://twitter.com/intent/tweet?${params.toString()}`
+      ? `I scored ${final.score} on today's Base IQ Daily Challenge on @Based_Buddy`
+      : `I scored ${final.score} Base IQ and reached ${final.tierReached} on @Based_Buddy's Base IQ`
+  return xIntentUrl({ headline, question: 'Can you beat me?', link: shareUrl(roundId) })
 }
 
 function Stat({ label, value }: { label: string; value: string }) {

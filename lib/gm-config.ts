@@ -1,4 +1,5 @@
 import { parseAbi } from 'viem'
+import { xIntentUrl } from '@/lib/share-text'
 
 /* -------------------------------------------------------------------------- */
 /* Network and contracts                                                      */
@@ -188,10 +189,9 @@ export function shareUrl(address: string, version?: string) {
 
 export function tweetUrl(address: string, player: Player, today: number) {
   const tier = tierInfo(tierFor(player.bestStreak))
-  const text = [
-    `gm Base 🟦 Day ${activeStreak(player, today)} on Buddy GM. ${tier ? tier.name : 'Early Bird'}.`,
-    'Say yours with @Based_Buddy 👇',
-  ].join('\n\n')
-  const params = new URLSearchParams({ text, url: shareUrl(address, cardVersion(player, today)) })
-  return `https://twitter.com/intent/tweet?${params.toString()}`
+  return xIntentUrl({
+    headline: `gm Base Day ${activeStreak(player, today)} on Buddy GM. ${tier ? tier.name : 'Early Bird'}.`,
+    question: 'Say yours with @Based_Buddy',
+    link: shareUrl(address, cardVersion(player, today)),
+  })
 }
